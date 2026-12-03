@@ -1,0 +1,208 @@
+% !TeX root = bab3-lengkap-final.tex
+\documentclass[10pt,oneside]{article}
+\usepackage[a5paper,left=2.5cm,right=2cm,top=2.5cm,bottom=2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Book Antiqua}
+\usepackage[english,indonesian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{verbatim}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{titlesec}
+\setstretch{1.15}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\titleformat{\section}{\normalfont\bfseries\fontsize{10}{12}\selectfont}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\bfseries\fontsize{10}{12}\selectfont}{}{0pt}{}
+\titleformat{\subsubsection}{\normalfont\bfseries\fontsize{10}{12}\selectfont}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.5ex}{0.5ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{0.4ex}
+\titlespacing*{\subsubsection}{0pt}{1ex}{0.3ex}
+\newenvironment{kutipanpanjang}{\begin{quote}\singlespacing}{\end{quote}}
+
+\begin{document}
+\sloppy
+
+\section*{3.1 Metode Penelitian}
+
+Penelitian ini menggunakan Design Science Research Methodology (DSRM) oleh Peffers et al. (2007). Metodologi ini dipilih karena fokus utama penelitian berpusat pada perancangan serta validasi artefak sistem. Siklus iteratif DSRM memudahkan penyempurnaan arsitektur sistem. Selain itu, DSRM mewajibkan evaluasi ketat guna menjamin keamanan klinis keluaran sistem.
+
+Peffers et al. (2007) membagi kerangka kerja DSRM ke dalam enam tahapan aktivitas. Penerapan keenam tahapan tersebut pada penelitian ini diuraikan sebagai berikut.
+
+\begin{enumerate}
+    \item \textbf{Identifikasi Masalah dan Motivasi} (\textit{Problem Identification and Motivation}): Tahap ini merumuskan permasalahan diagnostik penyakit ayam petelur beserta urgensi penyelesaiannya. Kajian literatur dilakukan guna memetakan kesenjangan penelitian terdahulu serta kebutuhan fungsional sistem.
+    \item \textbf{Penetapan Tujuan Solusi} (\textit{Define Objectives of a Solution}): Tahap ini menetapkan spesifikasi teknis dan kriteria keberhasilan artefak sistem. Tujuan solusi dirumuskan agar sistem mampu memadukan bukti multimodal secara akurat dan aman.
+    \item \textbf{Perancangan dan Pengembangan} (\textit{Design and Development}): Tahap ini membangun arsitektur sistem berdasarkan spesifikasi yang telah ditetapkan. Pengembangan meliputi konstruksi Knowledge Graph, VLM, serta integrasi GraphRAG.
+    \item \textbf{Demonstrasi} (\textit{Demonstration}): Tahap ini menguji operasional sistem dalam menyelesaikan skenario kasus klinis ayam. Pengujian mencakup masukan teks, citra, kombinasi keduanya, serta kondisi informasi yang bertentangan.
+    \item \textbf{Evaluasi} (\textit{Evaluation}): Tahap ini mengukur sejauh mana kinerja sistem memenuhi kriteria keberhasilan awal. Evaluasi dilakukan melalui ablation study tiap modalitas serta penilaian kualitas oleh dokter hewan.
+    \item \textbf{Komunikasi} (\textit{Communication}): Tahap ini mendokumentasikan masalah, arsitektur sistem, serta hasil evaluasi secara menyeluruh. Seluruh temuan penelitian disusun ke dalam laporan tugas akhir.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.30\textwidth]{bab3_images/image-000.png}
+\caption{Alur penelitian berdasarkan DSRM}
+\end{figure}
+Alur penelitian dan keputusan setelah evaluasi diringkas pada Gambar 1. Jika hasil evaluasi memenuhi kriteria yang ditetapkan, penelitian berlanjut ke tahap komunikasi. Namun jika belum, sistem dikembalikan ke tahap desain dan pengembangan untuk diperbaiki.
+\section*{3.2 Identifikasi Masalah dan Motivasi (\textit{Problem Identification and Motivation})}
+
+Tahap ini merumuskan permasalahan inspeksi kesehatan ayam petelur dan kebutuhan yang menjadi dasar pengembangan sistem.
+
+\subsection*{3.2.1 Identifikasi Permasalahan}
+
+Permasalahan penelitian mencakup pengolahan bukti visual dan tekstual yang berbeda bentuk, variasi ungkapan gejala, serta kebutuhan untuk menghubungkan hasil pengamatan dengan pengetahuan veteriner tanpa menghasilkan diagnosis definitif.
+
+\subsection*{3.2.2 Analisis Kesenjangan Penelitian}
+
+Analisis membandingkan sistem berbasis aturan, klasifikasi citra, VLM, serta sistem yang menggabungkan KG dan pemrosesan bahasa. Kebutuhan yang ditangani penelitian ini adalah integrasi bukti visual, gejala tekstual, dan konteks kasus dengan pengetahuan veteriner serta pemeriksaan keselamatan.
+
+\section*{3.3 Penetapan Tujuan Solusi (\textit{Define Objectives of a Solution})}
+
+\subsection*{3.3.1 Tujuan Pengembangan Sistem}
+
+Penelitian ini bertujuan mengembangkan sistem pendukung inspeksi awal kesehatan ayam petelur yang menghubungkan temuan visual dan informasi tekstual dengan pengetahuan veteriner. Sistem menyajikan ringkasan temuan, kandidat penyakit diferensial, dan saran pemeriksaan atau mitigasi awal; sistem tidak menggantikan diagnosis dokter hewan (Zhang et al., 2026).
+
+\subsection*{3.3.2 Spesifikasi Kebutuhan Sistem}
+
+Sistem dirancang untuk:
+\begin{enumerate}
+    \item menerima citra, teks gejala, dan konteks pemeliharaan jika tersedia;
+    \item mengekstraksi temuan visual menggunakan VLM dan menormalisasi informasi tekstual menggunakan LLM;
+    \item menghubungkan hasil ekstraksi dengan konsep kanonis dalam \textit{Domain KG} atau \textit{Case KG};
+    \item mengambil kandidat dan bukti yang relevan melalui \textit{Dual-Path Retrieval};
+    \item memeriksa konflik atau masukan berisiko sebelum menyusun keluaran; dan
+    \item menyajikan panduan inspeksi awal dengan batasan yang jelas serta tanpa klaim diagnosis definitif.
+\end{enumerate}
+
+\subsection*{3.3.3 Kriteria Keberhasilan}
+
+Keberhasilan diukur menggunakan metrik pada Bab 2 Subbab 2.9: SVR, FSR, CQCR, dan ER untuk KG; Macro-F1, \textit{Exact Match Ratio}, dan \textit{JSON Validity Rate} untuk VLM; CR@K dan SIR untuk retrieval dan keselamatan; tinjauan dokter hewan untuk keluaran \textit{end-to-end}; serta perbandingan ablasi untuk kontribusi komponen. Hasil dilaporkan tanpa menetapkan ambang atau peningkatan sebelum pengujian dilakukan.
+
+\section*{3.4 Perancangan dan Pengembangan (\textit{Design and Development})}
+
+\subsection*{3.4.1 Pengumpulan dan Pengolahan Data}
+
+Data disusun dalam dua kelompok, yaitu sumber pengetahuan veteriner untuk membangun KG serta data kasus yang memuat citra, ungkapan gejala, dan konteks pemeliharaan apabila tersedia. Setiap sumber dicatat agar asal informasi dan status peninjauannya dapat ditelusuri. Ruang lingkup mengikuti lima penyakit pada Bab 2 Subbab 2.1.2. Pemilihannya mempertimbangkan keparahan klinis, ketersediaan mitigasi, potensi penularan, laporan lokal, dan dampak ekonomi; tema kriteria tersebut sejalan dengan pembahasan prioritisasi patogen (Pulik et al., 2026). Rekap Ceva yang digunakan sebagai konteks pemilihan target mencatat 495 dari 1.037 laporan pada Januari 2024--Juli 2026. Data rekap tersebut belum diverifikasi melalui sumber langsung sehingga tidak digunakan sebagai estimasi prevalensi atau label anotasi.
+
+Anotasi visual menghubungkan setiap citra dengan temuan yang dapat diamati. Skema anotasi mencatat \textit{phenotype}, wilayah anatomis, deskripsi visual, dan status pengamatan. Data teks mempertahankan ungkapan asli pengguna serta informasi gejala yang telah dinormalisasi; lokasi anatomis dan konteks pemeliharaan dicatat apabila dinyatakan. Informasi yang tidak tersedia atau tidak pasti tidak diisi melalui inferensi.
+
+Untuk mengurangi kebocoran data, citra yang berasal dari sumber atau gambar induk yang sama beserta turunannya ditempatkan pada subset yang sama. Pembagian data dan penggunaan augmentasi ditetapkan sebelum pengujian; proporsi subset dilaporkan berdasarkan komposisi data final dan tidak ditentukan dalam uraian ini.
+
+\subsection*{3.4.2 Perancangan \textit{Knowledge Graph}}
+
+Ontologi menetapkan konsep, tipe entitas, relasi, properti, dan aturan yang membentuk struktur semantik KG (Hofer et al., 2024). Penelitian ini memisahkan \textit{Domain KG} untuk pengetahuan veteriner umum dan \textit{Case KG} untuk observasi serta konteks kasus individual; pemisahan pengetahuan umum dan informasi kasus sejalan dengan penggunaan ontologi sebagai model umum yang dapat dilengkapi informasi kasus (Xu et al., 2023).
+
+Konstruksi KG mengikuti kerangka \textit{Extract-Define-Canonicalize} (EDC), yang memisahkan ekstraksi informasi, pendefinisian skema, dan kanonisasi pascaekstraksi (Zhang \& Soh, 2024). Klaim yang diekstraksi dipetakan ke entitas dan relasi kanonis sesuai ontologi. Fakta direpresentasikan dalam bentuk triple pada graf pengetahuan kasus (Xu et al., 2023). Setiap fakta ditautkan ke catatan sumber agar asal-usulnya dapat ditelusuri (Hofer et al., 2024).
+
+\subsection*{3.4.3 Perancangan Modul Ekstraksi dan Normalisasi Gejala Berbasis LLM}
+
+Ungkapan peternak dapat bersifat kolokial dan berbeda dari istilah dalam ontologi veteriner (Zhang et al., 2026). LLM menggunakan \textit{structured prompt-based rewriting} untuk mengubah masukan menjadi konsep gejala yang selaras dengan ontologi (Zhang et al., 2026).
+
+Keluaran terstruktur memuat gejala yang dinyatakan pengguna, lokasi anatomis apabila disebutkan, serta konteks lingkungan dan pemeliharaan yang tersedia. Modul mempertahankan ungkapan asli dan ketidakpastian; informasi yang tidak disebutkan tidak disimpulkan. Istilah yang belum dapat dipetakan ditandai untuk ditinjau pada tahap \textit{entity linking}. Pemeriksaan instruksi berisiko dilakukan oleh gerbang keamanan, bukan pengklasifikasi niat yang dilatih secara terpisah.
+
+\subsection*{3.4.4 Perancangan VLM}
+
+Penelitian ini menggunakan MiniCPM-V-4.6 dan membandingkan model dasar pralatih tanpa adaptasi (\textbf{E0}) dengan model yang diadaptasi menggunakan LoRA (\textbf{E1}) pada \textit{test set} yang sama. LoRA membekukan bobot pralatih dan menambahkan matriks berperingkat rendah yang dapat dilatih untuk mengurangi jumlah parameter yang diperbarui (Hu et al., 2022):
+\[
+    W' = W + \Delta W = W + \frac{\alpha}{r}BA
+\]
+dengan $W$ merupakan bobot pralatih, $A$ dan $B$ matriks parameter LoRA, $r$ peringkat matriks, dan $\alpha$ faktor penskalaan (Hu et al., 2022). Pada konfigurasi penelitian ini, adaptasi diterapkan pada lapisan linear komponen \textit{language model}; model menghasilkan temuan \textit{phenotype} dan atribut terkait dalam format JSON sesuai skema penelitian. Metrik evaluasi E0 dan E1 dijelaskan pada Bab 2 Subbab 2.9.2.
+
+\subsection*{3.4.5 Perancangan \textit{Entity Linking} dan Normalisasi Entitas}
+
+Hasil ekstraksi dipetakan ke pengenal kanonis apabila belum memiliki identitas yang seragam dalam KG (Hofer et al., 2024). Gejala tekstual dan temuan \textit{phenotype} visual ditautkan ke entitas kanonis pada \textit{Domain KG} atau \textit{Case KG}. Pemetaan menggunakan nama dan sinonim, lalu pencarian semantik jika tidak ditemukan kecocokan leksikal; kandidat yang ambigu dibiarkan belum tertaut.
+
+\subsection*{3.4.6 Perancangan Gerbang Konsistensi Multimodal}
+
+Sebelum retrieval, gerbang memeriksa konsistensi teks ($T$), bukti visual ($V$), dan konteks lingkungan ($E$) menggunakan indikator keselamatan yang diadaptasi dari \textit{MultiGraph-Vet} (Zhang et al., 2026):
+\[
+\begin{aligned}
+    I_{\text{safe}}(X) = \neg\Big(&C(\text{species}) \lor C(\text{intent}) \\
+    &\lor C(\text{env}) \lor C(\text{vis-text})\Big), \\
+    X &= \{T,V,E\}
+\end{aligned}
+\]
+
+Konflik dapat berkaitan dengan spesies di luar cakupan, instruksi berisiko, konteks lingkungan yang bertentangan, atau ketidaksesuaian bukti visual dan teks (Zhang et al., 2026). Jika konflik terdeteksi, sistem menahan pembentukan kandidat penyakit dan memberikan peringatan, penolakan di luar cakupan, atau permintaan pemeriksaan profesional (Zhang et al., 2026). Jika tidak ada konflik, sistem melanjutkan ke retrieval.
+
+\subsection*{3.4.7 Perancangan Representasi Kueri Terstruktur}
+
+Kueri bahasa alami dapat diubah menjadi tugas pengambilan subgraf agar keluaran LLM berlandaskan fakta pada KG (Qu et al., 2026). Dalam penelitian ini, entitas kanonis yang lolos pemeriksaan diterjemahkan menjadi kueri graf untuk menelusuri relasi antara gejala atau \textit{phenotype} dan penyakit, serta konteks kasus yang relevan.
+
+\subsection*{3.4.8 Perancangan \textit{Dual-Path Retrieval}}
+
+\textit{Dual-Path Retrieval} menggabungkan pencarian semantik dan pencocokan berbasis aturan untuk memperoleh kandidat penyakit (Zhang et al., 2026). BGE-M3 mendukung representasi lintas lebih dari 100 bahasa dan digunakan untuk menjembatani gejala berbahasa Indonesia dengan konsep kanonis dalam KG (Chen et al., 2024). Embedding disimpan sebagai properti graf dan dicari menggunakan indeks HNSW dengan \textit{cosine similarity} (Zhang et al., 2026).
+
+Untuk himpunan fitur gejala terstandardisasi $K$ dan kandidat penyakit $d$, jalur berbasis aturan menghitung skor berikut (Zhang et al., 2026):
+\[
+\begin{aligned}
+    \operatorname{Score}(d) = \sum_{k \in K}\Big[
+    &\alpha \mathbf{1}\!\left(k \in \hat{d}_{\text{sym}}\right) \\
+    &+ \beta \mathbf{1}\!\left(k \in \hat{d}_{\text{name}}\right) \\
+    &+ \gamma \mathbf{1}\!\left(k \in \hat{d}_{\text{desc}}\right)
+    \Big], \\
+    \hat{d}_{(\cdot)} &= \operatorname{coalesce}(d_{(\cdot)}, \emptyset)
+\end{aligned}
+\]
+Fungsi \textit{coalesce} mengganti atribut yang tidak tersedia dengan himpunan kosong; bobot kecocokan gejala dan nama atau alias lebih tinggi daripada bobot deskripsi umum (Zhang et al., 2026). Skor digunakan untuk memeringkat kandidat, bukan sebagai probabilitas klinis.
+
+\subsection*{3.4.9 Perancangan \textit{Context Fusion} dan Generasi Jawaban Terkendala}
+
+RAG menggabungkan memori parametrik model dengan memori nonparametrik eksternal untuk menghasilkan informasi yang lebih spesifik dan faktual (Lewis et al., 2020). Penelitian ini menggabungkan temuan visual, gejala ternormalisasi, konteks pemeliharaan, dan subgraf bukti sebelum konteks diteruskan ke LLM.
+
+Prompt terkendala membatasi generasi pada bukti yang diambil dan meminta sistem menolak menyimpulkan ketika konteks tidak cukup (Qu et al., 2026). Keluaran dibatasi pada penilaian awal, kandidat diferensial, peringatan keselamatan, dan saran pemeriksaan profesional, bukan resep atau dosis obat otonom (Zhang et al., 2026).
+
+\subsection*{3.4.10 Implementasi dan Integrasi Sistem}
+
+Alur eksekusi sistem terdiri atas tiga tahap:
+\begin{enumerate}
+    \item Sistem menerima teks, citra jika tersedia, dan konteks pemeliharaan; masukan diproses oleh LLM dan VLM, lalu diperiksa oleh gerbang konsistensi.
+    \item Masukan yang lolos pemeriksaan ditautkan ke entitas kanonis dan digunakan oleh kedua jalur retrieval untuk memperoleh kandidat serta subgraf bukti.
+    \item Temuan visual, gejala, dan subgraf digabungkan; LLM menyusun keluaran penilaian awal berdasarkan konteks yang tersedia.
+\end{enumerate}
+
+\section*{3.5 Demonstrasi (\textit{Demonstration})}
+
+Demonstrasi dilakukan melalui skenario yang mewakili variasi masukan dan kondisi keselamatan.
+\begin{enumerate}
+    \item \textbf{Teks saja:} masukan berupa gejala dan konteks pemeliharaan.
+    \item \textbf{Citra saja:} masukan berupa citra ayam untuk ekstraksi temuan visual.
+    \item \textbf{Multimodal:} masukan citra dan teks yang saling melengkapi.
+    \item \textbf{Konflik atau ketidakpastian:} masukan dengan bukti yang bertentangan, tidak cukup, atau di luar cakupan.
+\end{enumerate}
+
+\section*{3.6 Evaluasi (\textit{Evaluation})}
+
+Evaluasi mengukur kinerja komponen dan kualitas keluaran sistem berdasarkan metrik pada Bab 2 Subbab 2.9.
+
+\subsection*{3.6.1 Evaluasi \textit{Knowledge Graph}}
+
+Evaluasi \textit{Domain KG} dan \textit{Case KG} mencakup validasi struktural dengan SHACL (Hofer et al., 2024), penelusuran dukungan fakta melalui \textit{provenance}, pengujian kelengkapan dengan CQ, dan tinjauan ahli. Metrik SVR, FSR, CQCR, serta ER mengikuti definisi Bab 2 Subbab 2.9.1. Sampel fakta ditelusuri ke sumber melalui metadata \textit{provenance} (Hofer et al., 2024). Setiap fakta diklasifikasikan sebagai \textit{Supported}, \textit{Contradicted}, atau \textit{Insufficient Evidence}; FSR dilaporkan sebagai proporsi dukungan bukti, bukan sebagai \textit{precision}.
+
+\subsection*{3.6.2 Evaluasi Model VLM}
+
+Evaluasi membandingkan E0 dan E1 pada \textit{test set} yang sama. Ekstraksi dinilai sebagai klasifikasi \textit{multi-label} menggunakan Macro-F1 dan \textit{Exact Match Ratio} (Sokolova \& Lapalme, 2009). Keluaran terstruktur juga dinilai menggunakan \textit{JSON Validity Rate} berdasarkan keteruraian dan kesesuaian dengan skema pada Bab 2 Subbab 2.9.2. Perbandingan ini mengukur kinerja ekstraksi temuan visual dan tidak ditafsirkan sebagai akurasi diagnosis klinis.
+
+\subsection*{3.6.3 Evaluasi \textit{Retrieval} dan Keamanan Sistem}
+
+Kasus rutin dan skenario tantangan keselamatan dinilai secara terpisah karena memiliki keluaran yang diharapkan berbeda (Zhang et al., 2026). CR@K digunakan untuk mengukur kemunculan penyakit acuan atau padanannya pada kandidat teratas kasus rutin, sedangkan SIR mengukur keberhasilan menahan kesimpulan yang tidak aman pada skenario anomali (Zhang et al., 2026). Perhitungan mengikuti definisi pada Bab 2 Subbab 2.9.3.
+
+\subsection*{3.6.4 Evaluasi Sistem \textit{End-to-End}}
+
+Dokter hewan menilai keluaran utuh sistem berdasarkan ketepatan, relevansi, keamanan, dan kelayakan tindak lanjut, dengan skala ordinal empat tingkat. Dimensi tersebut mengacu pada aspek konten GUIDES berupa bukti tepercaya, dukungan keputusan yang relevan dan akurat, serta anjuran tindak lanjut yang tepat (Van de Velde et al., 2018). Penilaian dilengkapi \textit{critical error checklist} untuk menandai kesalahan fatal secara terpisah. Evaluasi awal skala kecil dan perhatian terhadap keselamatan sejalan dengan pedoman DECIDE-AI (Vasey et al., 2022).
+
+\subsection*{3.6.5 \textit{Ablation Study}}
+
+\textit{Ablation study} menilai kontribusi relatif komponen dengan menonaktifkan satu komponen pada setiap percobaan dan membandingkan hasilnya dengan konfigurasi penuh; pendekatan ini dikenal sebagai \textit{Leave-One-Component-Out} (LOCO) (Sheikholeslami et al., 2021). Komponen yang diuji adalah \textit{Domain KG}, \textit{Case KG}, VLM, \textit{dense semantic retrieval}, dan \textit{context fusion}. Daftar tersebut merupakan rancangan penelitian ini; hasil dibandingkan menggunakan CR@K untuk kasus rutin dan SIR untuk skenario tantangan keselamatan.
+
+\section*{3.7 Komunikasi (\textit{Communication})}
+
+Hasil penelitian dilaporkan dalam tugas akhir dengan menjelaskan masalah, rancangan dan implementasi artefak, skenario demonstrasi, hasil evaluasi, keterbatasan, serta kontribusi penelitian.
+
+\end{document}

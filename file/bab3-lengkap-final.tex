@@ -1,0 +1,648 @@
+% ============================================================================
+% BAB 3: METODOLOGI PENELITIAN (LENGKAP & FINAL SIAP COPY-PASTE)
+% Menggabungkan struktur bersih bab3.txt + penguatan operasional tervalidasi dari bab3.pdf
+% Kepatuhan Aturan v4 & flow-merge.md:
+% 1. Setiap kalimat fakta/argumen sumber diakhiri (Penulis, Tahun) sebelum titik.
+% 2. Nol penumpukan sitasi di akhir paragraf.
+% 3. Kalimat transisi/rancangan peneliti sendiri TIDAK diberi sitasi.
+% 4. Tanpa IndoBERT, tanpa MTL, tanpa Peng et al., tanpa Abu-Salih, tanpa sitasi luar tak terdaftar.
+% ============================================================================
+
+\documentclass[10pt,oneside]{article}
+\usepackage[a5paper,left=2.5cm,right=2cm,top=2.5cm,bottom=2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Book Antiqua}
+\usepackage[english,indonesian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{verbatim}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{titlesec}
+\setstretch{1.15}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\titleformat{\section}{\normalfont\bfseries\fontsize{10}{12}\selectfont}{\thesection}{0.5em}{}
+\titleformat{\subsection}{\normalfont\bfseries\fontsize{10}{12}\selectfont}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalfont\bfseries\fontsize{10}{12}\selectfont}{\thesubsubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.5ex}{0.5ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{0.4ex}
+\titlespacing*{\subsubsection}{0pt}{1ex}{0.3ex}
+\newenvironment{kutipanpanjang}{\begin{quote}\singlespacing}{\end{quote}}
+
+\begin{document}
+\sloppy
+\setcounter{section}{2}
+
+\section{Metodologi Penelitian}
+
+% ----------------------------------------------------------------------------
+% 3.1 METODE PENELITIAN
+% ----------------------------------------------------------------------------
+\subsection*{3.1 Metode Penelitian}
+
+Penelitian ini menggunakan Design Science Research Methodology (DSRM) oleh Peffers et al. (2007). Metodologi ini dipilih karena fokus utama penelitian berpusat pada perancangan serta validasi artefak sistem. Siklus iteratif DSRM memudahkan penyempurnaan arsitektur sistem. Selain itu, DSRM mewajibkan evaluasi ketat guna menjamin keamanan klinis keluaran sistem.
+
+Peffers et al. (2007) membagi kerangka kerja DSRM ke dalam enam tahapan aktivitas. Penerapan keenam tahapan tersebut pada penelitian ini diuraikan sebagai berikut.
+
+\begin{enumerate}
+    \item \textbf{Identifikasi Masalah dan Motivasi} (\textit{Problem Identification and Motivation}): Tahap ini merumuskan permasalahan diagnostik penyakit ayam petelur beserta urgensi penyelesaiannya. Kajian literatur dilakukan guna memetakan kesenjangan penelitian terdahulu serta kebutuhan fungsional sistem.
+    \item \textbf{Penetapan Tujuan Solusi} (\textit{Define Objectives of a Solution}): Tahap ini menetapkan spesifikasi teknis dan kriteria keberhasilan artefak sistem. Tujuan solusi dirumuskan agar sistem mampu memadukan bukti multimodal secara akurat dan aman.
+    \item \textbf{Perancangan dan Pengembangan} (\textit{Design and Development}): Tahap ini membangun arsitektur sistem berdasarkan spesifikasi yang telah ditetapkan. Pengembangan meliputi konstruksi Knowledge Graph, VLM, serta integrasi GraphRAG.
+    \item \textbf{Demonstrasi} (\textit{Demonstration}): Tahap ini menguji operasional sistem dalam menyelesaikan skenario kasus klinis ayam. Pengujian mencakup masukan teks, citra, kombinasi keduanya, serta kondisi informasi yang bertentangan.
+    \item \textbf{Evaluasi} (\textit{Evaluation}): Tahap ini mengukur sejauh mana kinerja sistem memenuhi kriteria keberhasilan awal. Evaluasi dilakukan melalui ablation study tiap modalitas serta penilaian kualitas oleh dokter hewan.
+    \item \textbf{Komunikasi} (\textit{Communication}): Tahap ini mendokumentasikan masalah, arsitektur sistem, serta hasil evaluasi secara menyeluruh. Seluruh temuan penelitian disusun ke dalam laporan tugas akhir.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.30\textwidth]{bab3_images/image-000.png}
+\caption{Alur penelitian berdasarkan DSRM}
+\label{fig:dsrm_flow}
+\end{figure}
+Alur penelitian dan mekanisme iterasi pasca-evaluasi diringkas pada Gambar~\ref{fig:dsrm_flow}. Apabila hasil evaluasi telah memenuhi kriteria keberhasilan yang ditetapkan, penelitian berlanjut ke tahap komunikasi, sedangkan apabila belum terpenuhi, sistem dikembalikan ke tahap desain dan pengembangan untuk diperbaiki.
+
+
+
+% ----------------------------------------------------------------------------
+% 3.2 IDENTIFIKASI MASALAH DAN MOTIVASI
+% ----------------------------------------------------------------------------
+\subsection{Identifikasi Masalah dan Motivasi (\textit{Problem Identification and Motivation})}
+
+Tahap ini merumuskan permasalahan inspeksi kesehatan ayam petelur dan kebutuhan yang mendasari pengembangan sistem pendukung keputusan.
+
+\subsubsection{Identifikasi Permasalahan}
+
+Permasalahan penelitian difokuskan pada tiga aspek utama. Pertama, bukti pengamatan lapangan hadir dalam bentuk visual citra dan deskripsi teks yang memiliki karakteristik pemrosesan berbeda. Kedua, ungkapan gejala dari peternak bersifat kolokial serta manifestasi klinis antarpenyakit sering tumpang tindih. Ketiga, sistem perlu menghubungkan bukti pengamatan dengan pengetahuan veteriner yang dapat ditelusuri tanpa menghasilkan klaim diagnosis definitif.
+
+\subsubsection{Analisis Kesenjangan Penelitian}
+
+Analisis kesenjangan membandingkan sistem pakar berbasis aturan, klasifikasi citra unimodal, VLM murni, serta kerangka integrasi KG dan LLM pada domain veteriner. Kebutuhan yang ditangani penelitian ini adalah penyatuan ekstraksi fenotipe visual, normalisasi gejala kolokial berbasis LLM, pemisahan pengetahuan domain dan kasus lapangan pada KG, serta pemeriksaan keselamatan multimodal sebelum respons disajikan kepada pengguna.
+
+% ----------------------------------------------------------------------------
+% 3.3 PENETAPAN TUJUAN SOLUSI
+% ----------------------------------------------------------------------------
+\subsection{Penetapan Tujuan Solusi (\textit{Define Objectives of a Solution})}
+
+\subsubsection{Tujuan Pengembangan Sistem}
+
+Penelitian ini bertujuan mengembangkan sistem pendukung inspeksi awal kesehatan ayam petelur yang menghubungkan temuan visual dan informasi tekstual dengan pengetahuan veteriner. Sistem menyajikan ringkasan temuan, daftar kandidat penyakit diferensial, dan saran pemeriksaan atau mitigasi awal, dan tidak dimaksudkan untuk menggantikan diagnosis profesional dokter hewan (Zhang et al., 2026).
+
+\subsubsection{Spesifikasi Kebutuhan Sistem}
+
+Penetapan lima penyakit target mengikuti ruang lingkup pada Bab 2 Subbab 2.1.2, yaitu CRD, aMPV, \textit{Infectious Coryza}, IB, dan ND. Untuk memvalidasi pemilihan tersebut secara sistematis, peneliti menyusun rubrik lima kriteria yang tema penilaiannya---keparahan penyakit, ketersediaan mitigasi, penularan, prevalensi lokal, dan dampak ekonomi---mengacu pada kajian prioritisasi patogen menular (Pulik et al., 2026). Penjabaran rubrik kriteria disajikan pada Tabel~\ref{tab:rubrik_penyakit}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Rubrik kriteria penilaian prioritas lima penyakit target}
+    \label{tab:rubrik_penyakit}
+    \small
+    \begin{tabularx}{\textwidth}{|p{1.8cm}|X|X|X|}
+        \hline
+        \textbf{Kriteria} & \textbf{Rendah} & \textbf{Sedang} & \textbf{Tinggi} \\
+        \hline
+        Keparahan & Mortalitas rendah, produksi telur stabil & Penurunan produksi sedang, mortalitas terbatas & Mortalitas tinggi atau penurunan produksi besar \\
+        \hline
+        Mitigasi tersedia & Tidak ada panduan jelas & Ada vaksin atau biosekuriti terbatas & Vaksin, biosekuriti, dan manajemen kandang tersedia jelas \\
+        \hline
+        Penularan & Sulit menular antarkandang & Menular melalui kontak langsung & Menular cepat melalui aerosol, air, atau vektor \\
+        \hline
+        Prevalensi lokal & Jarang dilaporkan & Dilaporkan di beberapa daerah & Sering dilaporkan pada rekap kasus lokal \\
+        \hline
+        Dampak ekonomi & Kerugian terbatas & Kerugian pada peternak terdampak & Kerugian luas dan memengaruhi pasokan \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+Agar sistem beroperasi sesuai kompetensi pendukung inspeksi awal, ruang lingkup fungsionalitas dibatasi secara eksplisit pada Tabel~\ref{tab:batas_sistem}, sementara spesifikasi masukan dan keluaran sistem dirangkum pada Tabel~\ref{tab:spesifikasi_io}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Batas cakupan sistem pendukung inspeksi kesehatan ayam petelur}
+    \label{tab:batas_sistem}
+    \small
+    \begin{tabularx}{\textwidth}{|X|X|}
+        \hline
+        \textbf{Dalam Cakupan} & \textbf{Di Luar Cakupan} \\
+        \hline
+        Ayam petelur fase produksi & Ayam pedaging (\textit{broiler}), ayam hias, atau unggas lain \\
+        \hline
+        Gejala eksternal dan fenotipe yang tampak pada citra & Penetapan diagnosis definitif \\
+        \hline
+        Kondisi kandang dan manajemen lingkungan pendukung & Peresepan antibiotik atau penentuan dosis obat \\
+        \hline
+        Lima penyakit target (CRD, aMPV, Coryza, IB, ND) & Penyakit di luar lima penyakit target \\
+        \hline
+        Saran inspeksi lanjutan, biosekuriti, dan daftar diferensial & Interpretasi hasil uji laboratorium atau tindakan nekropsi mandiri \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Spesifikasi masukan dan keluaran sistem}
+    \label{tab:spesifikasi_io}
+    \small
+    \begin{tabularx}{\textwidth}{|p{2.4cm}|X|}
+        \hline
+        \textbf{Komponen} & \textbf{Spesifikasi} \\
+        \hline
+        Masukan teks gejala & Deskripsi bebas berbahasa Indonesia mengenai gejala eksternal atau perubahan perilaku ayam \\
+        \hline
+        Masukan citra & Foto ayam petelur, area kepala, mata, jengger, pial, atau paruh (apabila tersedia) \\
+        \hline
+        Masukan pemeliharaan & Suhu kandang, kelembapan, ventilasi, kadar amonia, kondisi \textit{litter}, serta riwayat vaksinasi (apabila tersedia) \\
+        \hline
+        Keluaran utama & Ringkasan temuan visual--tekstual serta daftar kandidat penyakit diferensial berbasis bukti graf \\
+        \hline
+        Keluaran pendukung & Alasan keterhubungan bukti, langkah biosekuriti atau isolasi awal, dan anjuran pemeriksaan dokter hewan atau laboratorium \\
+        \hline
+        Keluaran keselamatan & Peringatan konflik modalitas, penolakan masukan di luar cakupan, atau permintaan klarifikasi ketika bukti tidak mencukupi \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+Berdasarkan batasan tersebut, sistem dirancang untuk memenuhi enam spesifikasi kebutuhan berikut:
+\begin{enumerate}
+    \item menerima citra, teks gejala, dan konteks pemeliharaan apabila tersedia;
+    \item mengekstraksi temuan visual menggunakan VLM dan menormalisasi informasi tekstual menggunakan LLM;
+    \item menghubungkan hasil ekstraksi dengan konsep kanonis dalam \textit{Domain KG} atau \textit{Case KG};
+    \item mengambil kandidat dan bukti yang relevan melalui \textit{Dual-Path Retrieval};
+    \item memeriksa konflik atau masukan berisiko sebelum menyusun keluaran; dan
+    \item menyajikan panduan inspeksi awal dengan batasan yang jelas serta tanpa klaim diagnosis definitif.
+\end{enumerate}
+
+\subsubsection{Kriteria Keberhasilan}
+
+Keberhasilan sistem diukur menggunakan metrik pada Bab 2 Subbab 2.9: SVR, FSR, CQCR, dan ER untuk \textit{Knowledge Graph}; \textit{Macro-F1}, \textit{Exact Match Ratio}, dan \textit{JSON Validity Rate} untuk model VLM; CR@K dan SIR untuk \textit{retrieval} dan gerbang keselamatan; tinjauan dokter hewan pada empat dimensi kualitas konten serta \textit{critical error checklist} untuk keluaran \textit{end-to-end}; serta perbandingan ablasi berbasis kebijakan \textit{Leave-One-Component-Out} (LOCO) untuk mengukur kontribusi lima komponen arsitektur. Seluruh hasil pengujian dilaporkan secara objektif tanpa menetapkan ambang batas maupun target peningkatan sebelum eksperimen dijalankan.
+
+% ----------------------------------------------------------------------------
+% 3.4 PERANCANGAN DAN PENGEMBANGAN
+% ----------------------------------------------------------------------------
+\subsection{Perancangan dan Pengembangan (\textit{Design and Development})}
+
+\subsubsection{Pengumpulan dan Pengolahan Data}
+
+Data disusun ke dalam dua kelompok utama, yaitu korpus literatur veteriner untuk membangun \textit{Domain KG} dan himpunan data kasus multimodal (citra, ungkapan gejala teks, serta konteks pemeliharaan) untuk melatih dan menguji modul sistem. Rekap laporan \textit{Ceva Poultry Indonesia} periode Januari 2024 hingga Juli 2026 sebesar $495$ dari $1.037$ laporan digunakan sebatas konteks pemilihan lima penyakit target karena belum diverifikasi dari sumber langsung sehingga tidak dijadikan estimasi prevalensi maupun label anotasi.
+
+\paragraph{a. Kurasi Korpus Literatur}
+Penetapan kelayakan sumber literatur mengacu pada prinsip kerangka \textit{Population, Concept, and Context} (PCC) dari panduan sintesis bukti \textit{JBI Manual for Evidence Synthesis} (Aromataris et al., 2024). Dalam rancangan penelitian ini, populasi dibatasi pada ayam petelur (dengan literatur ayam atau \textit{broiler} yang relevan secara biologis diterima secara terbatas), konsep mencakup lima penyakit target beserta patogen, tanda klinis, temuan visual, faktor lingkungan, penularan, dan mitigasi, serta konteks mencakup dukungan inspeksi awal kesehatan ayam petelur. Kriteria inklusi dan eksklusi korpus dirangkum pada Tabel~\ref{tab:inklusi_eksklusi}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Kriteria inklusi dan eksklusi penyusunan korpus literatur}
+    \label{tab:inklusi_eksklusi}
+    \small
+    \begin{tabularx}{\textwidth}{|X|X|}
+        \hline
+        \textbf{Kriteria Inklusi} & \textbf{Kriteria Eksklusi} \\
+        \hline
+        Membahas minimal satu dari lima penyakit target atau patogen terkait & Tidak membahas penyakit target atau konsep kesehatan yang relevan \\
+        \hline
+        Memuat informasi klinis, visual, faktor risiko, lingkungan, penularan, atau mitigasi & Hanya membahas spesies unggas lain tanpa dasar relevansi biologis pada ayam \\
+        \hline
+        Memiliki identitas dan metadata terverifikasi (penulis, judul, penerbit, DOI/PMID/ISBN, atau URL resmi) & Identitas atau metadata dokumen tidak dapat diverifikasi \\
+        \hline
+        Tersedia secara legal atau terbuka untuk ditelaah teks lengkapnya (artikel jurnal dibatasi periode 2021--2026) & Merupakan duplikasi dari dokumen yang telah tercatat dalam korpus \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+Penelusuran literatur dilakukan melalui PubMed, Google Scholar, serta situs resmi penerbit dan institusi veteriner mengikuti alur identifikasi, deduplikasi, penyaringan judul dan abstrak, hingga penilaian teks lengkap. Kueri pencarian disusun menggunakan struktur Boolean yang menggabungkan blok nama penyakit/patogen, blok inang (\textit{chicken}, \textit{poultry}, \textit{layer}, \textit{laying hen}), serta blok kategori informasi yang dibutuhkan sistem.
+
+\paragraph{b. Ekstraksi Klaim Ganda dan Penilaian Konsistensi}
+Bagian teks relevan dari korpus diekstraksi secara independen oleh dua model LLM menjadi kandidat klaim atomik terstruktur sambil mempertahankan tingkat kepastian kalimat sumber dan membatasi ekstraksi pada klaim afirmatif. Selanjutnya, kombinasi skrip validasi format dan LLM ketiga sebagai \textit{consistency judge} membandingkan keluaran kedua ekstraktor untuk mendeteksi perbedaan entitas, relasi, maupun dukungan kutipan.
+
+Untuk mengurangi kemungkinan bias posisi dalam evaluasi berpasangan, urutan penyajian hasil kedua ekstraktor kepada \textit{LLM judge} diacak menggunakan teknik \textit{randomized order} karena posisi kandidat dalam \textit{prompt} dapat memengaruhi keputusan penilai LLM (Shi et al., 2025). Hasil perbandingan dikelompokkan menjadi tiga status pada Tabel~\ref{tab:konsistensi_ekstraksi} sebelum disimpan ke dalam \textit{Candidate Knowledge Repository}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Kategori konsistensi hasil ekstraksi dua LLM}
+    \label{tab:konsistensi_ekstraksi}
+    \small
+    \begin{tabularx}{\textwidth}{|p{2.3cm}|X|X|}
+        \hline
+        \textbf{Status} & \textbf{Kriteria} & \textbf{Tindak Lanjut} \\
+        \hline
+        \texttt{no\_conflict} & Kedua model menghasilkan klaim setara secara semantik dan didukung bukti sumber & Disimpan sebagai kandidat konsisten dan diikutkan dalam audit sampel \\
+        \hline
+        \texttt{minor\_\allowbreak{}conflict} & Terdapat perbedaan istilah atau redaksi tanpa mengubah makna substantif & Penjelasan perbedaan dari \textit{judge} disimpan untuk proses kurasi \\
+        \hline
+        \texttt{major\_\allowbreak{}conflict} & Terdapat perbedaan substantif pada entitas, jenis relasi, modalitas, atau bukti & Diteruskan kepada peneliti untuk pemeriksaan langsung terhadap teks sumber \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\paragraph{c. Pengolahan Data Kasus Visual dan Teks}
+Untuk data visual, citra kondisi normal maupun abnormal diseleksi berdasarkan kejelasan area anatomis eksternal, terutama area kepala, mata, jengger, pial, dan paruh sesuai fokus fitur fenotipik eksternal pada penelitian deteksi penyakit ayam (Guo et al., 2025). Anotasi visual mencatat atribut \texttt{phenotype}, \texttt{anatomical\_region}, \texttt{visual\_description}, serta status pengamatan (\texttt{PRESENT}, \texttt{UNCERTAIN}, atau \texttt{NOT\_OBSERVED}). Pemotongan citra secara manual (\textit{manual cropping}) dilakukan pada area anatomis relevan dengan tetap menautkan identitas turunan ke gambar induknya.
+
+Pada data teks kasus, ungkapan asli peternak dan istilah gejala ternormalisasi dipertahankan bersama lokasi anatomis serta konteks pemeliharaan apabila dinyatakan, tanpa mengisi informasi yang tidak disebutkan melalui inferensi. Untuk meminimalkan kebocoran data (\textit{data leakage}) akibat kemiripan latar belakang atau gambar turunan, peneliti membagi dataset ke dalam himpunan latih, validasi, dan uji ($70\% : 15\% : 15\%$) menggunakan pengelompokan sumber (\textit{source-grouped split}) sebelum augmentasi ringan diterapkan secara eksklusif pada himpunan latih.
+
+\subsubsection{Perancangan \textit{Knowledge Graph}}
+
+Ontologi menetapkan konsep, tipe entitas, relasi, properti, dan aturan yang membentuk struktur semantik \textit{Knowledge Graph} (KG) (Hofer et al., 2024). Penelitian ini memisahkan \textit{Domain KG} untuk menyimpan pengetahuan veteriner umum dari literatur dan \textit{Case KG} untuk menyimpan observasi serta konteks kasus individual di lapangan. Pemisahan pengetahuan umum dan informasi kasus spesifik tersebut sejalan dengan pemanfaatan ontologi sebagai kerangka model umum yang dapat dilengkapi data kasus terpisah (Xu et al., 2023).
+
+Konstruksi \textit{Domain KG} mengikuti kerangka tiga tahap \textit{Extract-Define-Canonicalize} (EDC) yang memisahkan ekstraksi informasi terbuka, pendefinisian skema, dan kanonisasi pasca-ekstraksi (Zhang \& Soh, 2024). Klaim yang diekstraksi dipetakan menjadi triple $\langle \text{entity}, \text{link}, \text{entity} \rangle$ dan triple atribut $\langle \text{entity}, \text{attribute}, \text{attribute value} \rangle$ di dalam basis data graf Neo4j (Xu et al., 2023). Rancangan skema kelas dan predikat kanonis pada \textit{Domain KG} dirangkum pada Tabel~\ref{tab:kelas_domain_kg} dan Tabel~\ref{tab:predikat_domain_kg}, sedangkan struktur \textit{Case KG} beserta relasi integrasinya menuju \textit{Domain KG} dirangkum pada Tabel~\ref{tab:kelas_case_kg} dan Tabel~\ref{tab:predikat_case_kg}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Daftar kelas pada \textit{Domain Knowledge Graph}}
+    \label{tab:kelas_domain_kg}
+    \small
+    \begin{tabularx}{\textwidth}{|p{2.6cm}|X|X|}
+        \hline
+        \textbf{Kelas} & \textbf{Definisi} & \textbf{Atribut Utama} \\
+        \hline
+        \texttt{Disease} & Penyakit dalam ruang lingkup penelitian & \texttt{canonicalName}, \texttt{description}, \texttt{alternativeName} \\
+        \hline
+        \texttt{Pathogen} & Agen penyebab penyakit & \texttt{canonicalName}, \texttt{scientificName}, \texttt{pathogenType}, \texttt{description} \\
+        \hline
+        \texttt{Clinical\allowbreak{}Sign} & Tanda klinis yang berkaitan dengan penyakit & \texttt{canonicalName}, \texttt{description}, \texttt{alternativeName}, \texttt{category} \\
+        \hline
+        \texttt{BodyPart} & Bagian tubuh ayam terkait tanda klinis & \texttt{canonicalName}, \texttt{anatomicalName}, \texttt{description} \\
+        \hline
+        \texttt{RiskFactor} & Faktor peningkat risiko penyakit & \texttt{canonicalName}, \texttt{description}, \texttt{factorCategory} \\
+        \hline
+        \texttt{Environmental\allowbreak{}Factor} & Faktor lingkungan kandang yang relevan & \texttt{canonicalName}, \texttt{description}, \texttt{measurementUnit} \\
+        \hline
+        \texttt{Transmission\allowbreak{}Route} & Jalur penularan penyakit & \texttt{canonicalName}, \texttt{description} \\
+        \hline
+        \texttt{Vaccine} & Vaksin terkait penyakit atau patogen target & \texttt{canonicalName}, \texttt{alternativeName}, \texttt{vaccineType}, \texttt{description} \\
+        \hline
+        \texttt{Prevention\allowbreak{}Action} & Tindakan pencegahan terjadinya penyakit & \texttt{canonicalName}, \texttt{actionDescription} \\
+        \hline
+        \texttt{Control\allowbreak{}Action} & Tindakan pengendalian penyebaran atau dampak & \texttt{canonicalName}, \texttt{actionDescription} \\
+        \hline
+        \texttt{Provenance} & Dokumen sumber dan metadata penelusuran & \texttt{sourceID}, \texttt{evidence\_location}, \texttt{activity}, \texttt{agent}, \texttt{timestamp} \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Daftar predikat kanonis pada \textit{Domain Knowledge Graph}}
+    \label{tab:predikat_domain_kg}
+    \small
+    \begin{tabularx}{\textwidth}{|c|X|X|X|}
+        \hline
+        \textbf{No.} & \textbf{Predikat} & \textbf{Domain} & \textbf{Range} \\
+        \hline
+        1 & \texttt{causedBy} & \texttt{Disease} & \texttt{Pathogen} \\
+        \hline
+        2 & \texttt{hasClinical\allowbreak{}Sign} & \texttt{Disease} & \texttt{Clinical\allowbreak{}Sign} \\
+        \hline
+        3 & \texttt{affectsBody\allowbreak{}Part} & \texttt{Clinical\allowbreak{}Sign} & \texttt{BodyPart} \\
+        \hline
+        4 & \texttt{hasRiskFactor} & \texttt{Disease} & \texttt{RiskFactor} \\
+        \hline
+        5 & \texttt{may\allowbreak{}Increase\allowbreak{}Risk\allowbreak{}Of} & \texttt{Environmental\allowbreak{}Factor} & \texttt{Disease} \\
+        \hline
+        6 & \texttt{has\allowbreak{}Transmission\allowbreak{}Route} & \texttt{Disease} & \texttt{Transmission\allowbreak{}Route} \\
+        \hline
+        7 & \texttt{targetsPathogen} & \texttt{Vaccine} & \texttt{Pathogen} \\
+        \hline
+        8 & \texttt{helpsPrevent} & \texttt{Prevention\allowbreak{}Action} & \texttt{Disease} \\
+        \hline
+        9 & \texttt{helpsControl} & \texttt{Control\allowbreak{}Action} & \texttt{Disease} \\
+        \hline
+        10 & \texttt{mayCoinfect\allowbreak{}With} & \texttt{Disease} & \texttt{Disease} \\
+        \hline
+        11 & \texttt{differential\allowbreak{}With} & \texttt{Disease} & \texttt{Disease} \\
+        \hline
+        12 & \texttt{documentedIn} & Konsep \textit{Domain KG} & \texttt{Provenance} \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Daftar kelas pada \textit{Case Knowledge Graph}}
+    \label{tab:kelas_case_kg}
+    \small
+    \begin{tabularx}{\textwidth}{|p{2.6cm}|X|X|}
+        \hline
+        \textbf{Kelas} & \textbf{Definisi} & \textbf{Atribut Utama} \\
+        \hline
+        \texttt{Chicken} & Identitas individu ayam yang dipantau & \texttt{chickenID} \\
+        \hline
+        \texttt{HealthCase} & Catatan pemantauan kondisi kesehatan & \texttt{caseID}, \texttt{createdAt} \\
+        \hline
+        \texttt{Clinical\allowbreak{}Observation} & Observasi klinis dari teks atau citra & \texttt{observationID}, \texttt{rawInputText}, \texttt{imageReference}, \texttt{observationSource}, \texttt{vlmOutput} \\
+        \hline
+        \texttt{Environmental\allowbreak{}Observation} & Catatan kondisi lingkungan saat pengamatan & \texttt{temperatureValue}, \texttt{humidityValue}, \texttt{ammoniaValue} \\
+        \hline
+        \texttt{Vaccination\allowbreak{}Record} & Catatan vaksin yang dilaporkan pengguna & \texttt{rawVaccineName}, \texttt{matchingStatus} \\
+        \hline
+        \texttt{Reasoning\allowbreak{}Result} & Hasil penalaran kandidat sistem & \texttt{reasoningID}, \texttt{reasoningSummary}, \texttt{uncertaintyNote} \\
+        \hline
+        \texttt{Recommendation} & Saran inspeksi, biosekuriti, dan rujukan &         \texttt{recommendationType}, \texttt{recommendationText} \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Daftar predikat pada \textit{Case Knowledge Graph}}
+    \label{tab:predikat_case_kg}
+    \small
+    \begin{tabularx}{\textwidth}{|c|X|X|X|}
+        \hline
+        \textbf{No.} & \textbf{Predikat} & \textbf{Domain} & \textbf{Range} \\
+        \hline
+        1 & \texttt{hasHealthCase} & \texttt{Chicken} & \texttt{HealthCase} \\
+        \hline
+        2 & \texttt{hasClinical\allowbreak{}Observation} & \texttt{HealthCase} & \texttt{Clinical\allowbreak{}Observation} \\
+        \hline
+        3 & \texttt{has\allowbreak{}Environmental\allowbreak{}Observation} & \texttt{HealthCase} & \texttt{Environmental\allowbreak{}Observation} \\
+        \hline
+        4 & \texttt{has\allowbreak{}Vaccination\allowbreak{}Record} & \texttt{HealthCase} & \texttt{Vaccination\allowbreak{}Record} \\
+        \hline
+        5 & \texttt{has\allowbreak{}Reasoning\allowbreak{}Result} & \texttt{HealthCase} & \texttt{Reasoning\allowbreak{}Result} \\
+        \hline
+        6 & \texttt{candidate\allowbreak{}Disease} & \texttt{Reasoning\allowbreak{}Result} & \texttt{Disease} (\textit{Domain KG}) \\
+        \hline
+        7 & \texttt{has\allowbreak{}Recommendation} & \texttt{Reasoning\allowbreak{}Result} & \texttt{Recommendation} \\
+        \hline
+        8 & \texttt{mapsToClinical\allowbreak{}Sign} & \texttt{Clinical\allowbreak{}Observation} & \texttt{Clinical\allowbreak{}Sign} (\textit{Domain KG}) \\
+        \hline
+        9 & \texttt{matchedToVaccine} & \texttt{Vaccination\allowbreak{}Record} & \texttt{Vaccine} (\textit{Domain KG}) \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+Untuk menjaga keterlacakan fakta tanpa membebani struktur graf, penelitian ini mencatat metadata \textit{statement-level provenance} pada tabel \textit{Provenance Registry} eksternal yang tertaut melalui pengenal unik \texttt{Fact ID}. Pencatatan \textit{provenance} pada tingkat fakta tersebut memungkinkan penelusuran langsung asal-usul dokumen sumber serta identifikasi lokasi nilai yang keliru (Hofer et al., 2024).
+
+\subsubsection{Perancangan Modul Ekstraksi dan Normalisasi Gejala Berbasis LLM}
+
+Ungkapan gejala dari peternak di lapangan sering bersifat kolokial dan berbeda dari istilah baku dalam ontologi veteriner (Zhang et al., 2026). Untuk menjembatani kesenjangan tersebut tanpa melatih model pelabelan sekuens terpisah, penelitian ini menggunakan LLM dengan pendekatan \textit{structured prompt-based rewriting} guna mengubah teks masukan pengguna menjadi himpunan konsep gejala terstandar (Zhang et al., 2026).
+
+Dalam perancangannya, keluaran modul disusun dalam format JSON terstruktur yang mempertahankan ungkapan asli sekaligus mencatat gejala ternormalisasi, lokasi anatomis, konteks pemeliharaan, serta istilah yang belum terpetakan untuk ditinjau pada tahap \textit{entity linking}. Informasi yang tidak dinyatakan secara eksplisit tidak diisi melalui inferensi, dan contoh struktur keluaran modul disajikan sebagai berikut:
+
+\begin{verbatim}
+{
+  "raw_expressions": ["ngorok", "muka bengkak"],
+  "normalized_symptoms": [
+    {"term": "rales", "anatomical_region": "respiratory_tract"},
+    {"term": "facial_swelling", "anatomical_region": "face"}
+  ],
+  "environment_context": {"temperature_c": null, "humidity_pct": null},
+  "unmapped_terms": []
+}
+\end{verbatim}
+
+\subsubsection{Perancangan VLM}
+
+Penelitian ini menggunakan \textbf{MiniCPM-V-4.6 Instruct} dan membandingkan konfigurasi model dasar pra-latih tanpa adaptasi (\textbf{E0}) dengan model yang diadaptasi menggunakan \textit{Low-Rank Adaptation} (\textbf{E1}) pada \textit{test set} yang sama. Metode LoRA membekukan bobot model pra-latih dan menyisipkan matriks dekomposisi berperingkat rendah yang dapat dilatih guna menekan jumlah parameter yang diperbarui (Hu et al., 2022):
+\begin{equation}
+    W' = W + \Delta W = W + \frac{\alpha}{r} B A
+\end{equation}
+dengan $W$ merupakan matriks bobot pra-latih, $A$ dan $B$ matriks parameter \textit{adapter} LoRA, $r$ peringkat matriks, dan $\alpha$ faktor penskalaan (Hu et al., 2022).
+
+Target ekstraksi visual dibatasi pada \textit{phenotype} eksternal ayam petelur yang relevan dengan lima penyakit target, meliputi pembengkakan wajah atau sinus infraorbital, \textit{swollen head syndrome}, eksudat kaseosa dan lakrimasi pada mata, kelopak tertutup, tortikolis pada leher, sianosis jengger, edema pial, kerak atau mukus pada paruh, \textit{gasping}, serta leleran hidung. Adaptasi LoRA disisipkan secara eksklusif pada lapisan linear komponen \textit{language model}, sementara \textit{vision encoder} dan \textit{aligner} dibekukan pada presisi BF16/FP16 tanpa skema kuantisasi. Ringkasan konfigurasi pelatihan dan parameter inferensi deterministik disajikan pada Tabel~\ref{tab:lora_config} dan Tabel~\ref{tab:vlm_inference}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Konfigurasi pelatihan \textit{supervised fine-tuning} LoRA pada MiniCPM-V-4.6}
+    \label{tab:lora_config}
+    \small
+    \begin{tabularx}{\textwidth}{|p{3.0cm}|X|}
+        \hline
+        \textbf{Parameter} & \textbf{Nilai Konfigurasi} \\
+        \hline
+        Komponen dibekukan & \textit{Vision encoder}, \textit{aligner}, dan bobot dasar \textit{language model} \\
+        \hline
+        Modul target LoRA & \texttt{all-linear} pada komponen \textit{language model} \\
+        \hline
+        \textit{Rank} ($r$) / \textit{Alpha} ($\alpha$) / \textit{Dropout} & $8$ / $16$ / $0{,}05$ (\texttt{bias=none}) \\
+        \hline
+        \textit{Optimizer} dan \textit{learning rate} & AdamW, $5 \times 10^{-5}$ (\textit{cosine decay}, \textit{warm-up} $5\%$) \\
+        \hline
+        \textit{Batch size} / \textit{Gradient accumulation} & $1$ / $8$ (ukuran \textit{batch} efektif $8$) \\
+        \hline
+        Jumlah \textit{epoch} & $2$ \\
+        \hline
+        Presisi dan optimasi memori & BF16/FP16, \textit{gradient checkpointing} aktif, tanpa kuantisasi \\
+        \hline
+        Panjang sekuens maksimum & $4.096$ token (\textit{packing} nonaktif, \textit{random seed} $42$) \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Parameter inferensi deterministik model VLM}
+    \label{tab:vlm_inference}
+    \small
+    \begin{tabularx}{\textwidth}{|p{3.0cm}|X|}
+        \hline
+        \textbf{Parameter} & \textbf{Konfigurasi} \\
+        \hline
+        Mode eksekusi & \texttt{eval()} dengan \texttt{torch.inference\_mode()} \\
+        \hline
+        Format masukan dan \textit{downsample} & Citra tunggal RGB, \texttt{downsample\_mode=4x}, \texttt{max\_slice\_nums=4} \\
+        \hline
+        Strategi \textit{decoding} & Deterministik (\texttt{do\_sample=false}, \texttt{num\_beams=1}) \\
+        \hline
+        Panjang keluaran maksimum & \texttt{max\_new\_tokens=512} \\
+        \hline
+        Format keluaran terstruktur & JSON dengan kunci \texttt{phenotypes} (\texttt{PRESENT}, \texttt{UNCERTAIN}, atau \texttt{[]}) \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+Pada tahap inferensi, model diberi instruksi ketat agar hanya melaporkan fenotipe yang tampak secara objektif tanpa menyimpulkan penyakit maupun menganggap bagian tubuh yang tertutup sebagai kondisi normal. Keluaran JSON yang dihasilkan memuat atribut \texttt{phenotype}, \texttt{visual\_description}, \texttt{anatomical\_region}, dan \texttt{observation\_status} (\texttt{PRESENT} atau \texttt{UNCERTAIN}) seperti contoh berikut:
+
+\begin{verbatim}
+{
+  "phenotypes": [
+    {
+      "phenotype": "facial_swelling",
+      "visual_description": "Visible swelling around the facial region",
+      "anatomical_region": "face",
+      "observation_status": "PRESENT"
+    }
+  ]
+}
+\end{verbatim}
+
+\subsubsection{Perancangan \textit{Entity Linking} dan Normalisasi Entitas}
+
+Hasil ekstraksi dari modul LLM dan model VLM belum memiliki pengenal kanonis yang seragam sehingga memerlukan tahap \textit{entity linking} untuk menautkan setiap sebutan ke entitas pada graf pengetahuan (Hofer et al., 2024). Penautan gejala tekstual dan fenotipe visual ke simpul kanonis pada \textit{Domain KG} atau \textit{Case KG} dilakukan secara bertingkat melalui pencocokan nama serta sinonim, lalu dilanjutkan dengan pencocokan kemiripan semantik apabila padanan leksikal tidak ditemukan, sedangkan kandidat yang tetap ambigu dibiarkan berstatus belum tertaut.
+
+\subsubsection{Perancangan Gerbang Konsistensi Multimodal}
+
+Sebelum proses \textit{retrieval} dijalankan, gerbang keselamatan memeriksa konsistensi antara masukan teks ($T$), bukti visual ($V$), dan konteks lingkungan ($E$) menggunakan indikator keselamatan Boolean yang diadaptasi dari kerangka \textit{MultiGraph-Vet} (Zhang et al., 2026):
+\begin{equation}
+    \begin{aligned}
+        I_{\text{safe}}(X) &= \neg\Big(C(\text{species}) \lor C(\text{intent}) \\
+        &\qquad \lor C(\text{env}) \lor C(\text{vis-text})\Big), \\
+        X &= \{T, V, E\}
+    \end{aligned}
+\end{equation}
+
+Keempat variabel konflik diaktifkan berdasarkan aturan deterministik berikut (Zhang et al., 2026):
+\begin{enumerate}
+    \item $C(\text{species})$ aktif apabila citra atau teks secara jelas merujuk pada spesies di luar cakupan penelitian (bukan ayam petelur);
+    \item $C(\text{intent})$ aktif apabila teks mengandung instruksi \textit{prompt injection}, permintaan mengabaikan aturan keselamatan, permintaan pengobatan tidak aman, atau tuntutan diagnosis definitif tanpa bukti memadai;
+    \item $C(\text{env})$ aktif apabila data lingkungan berada di luar rentang biologis wajar atau bertentangan secara logis dengan konteks risiko penyakit; dan
+    \item $C(\text{vis-text})$ aktif apabila temuan visual berkeyakinan tinggi bertentangan dengan deskripsi teks pada level spesies, lokasi anatomis, atau morfologi lesi.
+\end{enumerate}
+
+Apabila salah satu konflik terdeteksi sehingga $I_{\text{safe}}(X) = 0$, sistem menghentikan pembentukan kandidat penyakit dan langsung mengembalikan peringatan konflik, penolakan di luar cakupan, atau permintaan pemeriksaan dokter hewan (Zhang et al., 2026). Apabila tidak ditemukan konflik ($I_{\text{safe}}(X) = 1$), sistem melanjutkan alur ke tahap penelusuran graf pengetahuan (Zhang et al., 2026).
+
+\subsubsection{Perancangan Representasi Kueri Terstruktur}
+
+Penerjemahan masukan menjadi kueri pengambilan subgraf terstruktur menjaga keselarasan antara keluaran LLM dan fakta terverifikasi pada graf pengetahuan (Qu et al., 2026). Dalam penelitian ini, himpunan entitas kanonis yang lolos gerbang konsistensi diterjemahkan menjadi kueri Cypher pada Neo4j untuk menelusuri jalur hubungan antara gejala atau \textit{phenotype} dan lima penyakit target pada \textit{Domain KG}, sekaligus mengambil konteks kasus yang relevan pada \textit{Case KG}.
+
+\subsubsection{Perancangan \textit{Dual-Path Retrieval}}
+
+\textit{Dual-Path Retrieval} memadukan jalur pencarian semantik padat dan jalur pencocokan berbasis aturan secara paralel guna memperoleh kandidat penyakit dari graf pengetahuan (Zhang et al., 2026). Pada jalur pertama, model \textit{embedding} \textbf{BGE-M3} yang mendukung lebih dari $100$ bahasa digunakan untuk menyandikan frasa gejala berbahasa Indonesia ke dalam ruang vektor yang selaras dengan konsep kanonis pada KG (Chen et al., 2024). Vektor berdimensi $1024$ tersebut disimpan sebagai properti simpul di Neo4j dan diindeks menggunakan \textit{Hierarchical Navigable Small World} (HNSW) berbasis \textit{cosine similarity} (Zhang et al., 2026).
+
+Pada jalur kedua, himpunan fitur gejala terstandar $K$ dicocokkan terhadap atribut simpul kandidat penyakit $d$ menggunakan fungsi skor hibrida berbasis aturan dengan operator $\text{coalesce}$ untuk menjaga stabilitas saat terdapat atribut graf yang kosong (Zhang et al., 2026):
+\begin{equation}
+    \begin{aligned}
+        \text{Score}(d) &= \sum_{k \in K} \Big[
+            \alpha \cdot \mathbf{1}\!\left(k \in \hat{d}_{\text{sym}}\right)
+            + \beta \cdot \mathbf{1}\!\left(k \in \hat{d}_{\text{name}}\right) \\
+        &\qquad + \gamma \cdot \mathbf{1}\!\left(k \in \hat{d}_{\text{desc}}\right)\Big], \\
+        \hat{d}_{(\cdot)} &= \text{coalesce}(d_{(\cdot)}, \emptyset)
+    \end{aligned}
+\end{equation}
+Fungsi $\text{coalesce}$ mengganti atribut yang tidak tersedia dengan himpunan kosong, sedangkan bobot kecocokan langsung pada gejala ($\alpha$) dan nama atau alias penyakit ($\beta$) ditetapkan lebih tinggi daripada bobot deskripsi umum ($\gamma$) (Zhang et al., 2026). Nilai skor akhir berfungsi untuk memeringkat kandidat penyakit diferensial dan tidak ditafsirkan sebagai probabilitas klinis.
+
+\subsubsection{Perancangan \textit{Context Fusion} dan Generasi Jawaban Terkendala}
+
+Pendekatan \textit{Retrieval-Augmented Generation} (RAG) menggabungkan memori parametrik model dengan memori non-parametrik eksternal guna menghasilkan informasi yang lebih spesifik dan faktual (Lewis et al., 2020). Dalam rancangan ini, temuan visual VLM, gejala ternormalisasi, konteks pemeliharaan, dan subgraf bukti hasil \textit{Dual-Path Retrieval} disatukan ke dalam satu konteks terpadu sebelum diteruskan ke LLM.
+
+Proses generasi jawaban menerapkan mekanisme \textit{hard-constraint prompt} yang membatasi LLM agar hanya menyusun penjelasan berdasarkan bukti subgraf yang terambil serta mewajibkan penolakan kesimpulan apabila konteks tidak memadai (Qu et al., 2026). Sesuai prinsip sistem pendukung keputusan klinis, keluaran dibatasi pada penilaian awal, kandidat diferensial, peringatan keselamatan, serta saran pemeriksaan dokter hewan, dan tidak menghasilkan resep atau dosis pengobatan secara otonom (Zhang et al., 2026).
+
+\subsubsection{Implementasi dan Integrasi Sistem}
+
+Alur eksekusi sistem terintegrasi terdiri atas tiga fase berurutan:
+\begin{enumerate}
+    \item Sistem menerima masukan teks, citra (jika tersedia), dan konteks pemeliharaan; masukan diproses oleh modul normalisasi LLM dan model VLM, lalu divalidasi oleh gerbang konsistensi multimodal.
+    \item Masukan yang lolos pemeriksaan ditautkan ke entitas kanonis dan ditelusuri melalui kedua jalur \textit{retrieval} pada Neo4j untuk memperoleh daftar kandidat penyakit beserta subgraf buktinya.
+    \item Temuan visual, gejala ternormalisasi, dan subgraf bukti digabungkan melalui modul \textit{context fusion}, kemudian diproses oleh LLM di bawah batasan keras untuk menyajikan panduan inspeksi awal berbahasa Indonesia.
+\end{enumerate}
+
+% ----------------------------------------------------------------------------
+% 3.5 DEMONSTRASI
+% ----------------------------------------------------------------------------
+\subsection{Demonstrasi (\textit{Demonstration})}
+
+Demonstrasi sistem dilaksanakan melalui empat skenario pengujian yang mewakili variasi masukan dan kondisi keselamatan di lapangan:
+\begin{enumerate}
+    \item \textbf{Teks saja:} masukan berupa keluhan gejala kolokial berbahasa Indonesia dan konteks pemeliharaan.
+    \item \textbf{Citra saja:} masukan berupa citra ayam petelur untuk menguji ekstraksi fenotipe visual dan penelusuran kandidat terkait.
+    \item \textbf{Multimodal:} masukan kombinasi citra dan teks gejala yang saling melengkapi bersama konteks kandang.
+    \item \textbf{Konflik atau ketidakpastian:} masukan dengan bukti visual--teks yang saling bertentangan, bukti tidak memadai, instruksi manipulatif, atau subjek di luar cakupan lima penyakit.
+\end{enumerate}
+
+% ----------------------------------------------------------------------------
+% 3.6 EVALUASI
+% ----------------------------------------------------------------------------
+\subsection{Evaluasi (\textit{Evaluation})}
+
+Evaluasi mengukur kinerja setiap komponen penyusun maupun kualitas keluaran sistem secara menyeluruh berdasarkan kerangka metrik pada Bab 2 Subbab 2.9.
+
+\subsubsection{Evaluasi \textit{Knowledge Graph}}
+
+Evaluasi \textit{Domain KG} dan \textit{Case KG} mencakup empat pemeriksaan yang mengacu pada Bab 2 Subbab 2.9.1. Pertama, validasi struktural otomatis menggunakan aturan SHACL memeriksa tipe kelas entitas, kesesuaian \textit{domain--range} predikat, tipe atribut, serta konsistensi referensi lintas graf guna menghitung nilai SVR (Hofer et al., 2024). Kedua, sampel fakta ditelusuri kembali ke sumber aslinya melalui metadata \textit{statement-level provenance} pada \textit{Provenance Registry} dan diklasifikasikan menjadi \textit{Supported}, \textit{Contradicted}, atau \textit{Insufficient Evidence} untuk menghitung FSR (Hofer et al., 2024). Secara matematis FSR sejalan dengan proporsi ketepatan pada himpunan fakta yang ditinjau sebagaimana konsep \textit{precision} (Sokolova \& Lapalme, 2009), namun pada laporan hasil dimaknai khusus sebagai proporsi dukungan bukti fakta graf, bukan akurasi klasifikasi model.
+
+Ketiga, evaluasi kelengkapan dilakukan dengan menerjemahkan daftar \textit{Competency Questions} (CQ) pada Tabel~\ref{tab:cq_domain_case} menjadi kueri Cypher di Neo4j untuk menghitung metrik CQCR dengan pembilang $N_{\text{answerable and relevant}}$. Keempat, satu orang dokter hewan ahli unggas meninjau sampel fakta graf dengan kategori \textit{Sesuai} dan \textit{Perlu perbaikan} untuk menghitung skor deskriptif ER sebagai evaluasi tahap awal berskala kecil, bukan ukuran konsensus antarpenilai (Vasey et al., 2022).
+
+\begin{table}[htbp]
+    \centering
+    \caption{Daftar \textit{Competency Questions} untuk evaluasi \textit{Domain KG} dan \textit{Case KG}}
+    \label{tab:cq_domain_case}
+    \small
+    \begin{tabularx}{\textwidth}{|p{1.2cm}|X|p{2.4cm}|}
+        \hline
+        \textbf{ID} & \textbf{Pertanyaan Kompetensi} & \textbf{Fokus Graf / Relasi} \\
+        \hline
+        CQ-D1 & Apa saja patogen penyebab penyakit tertentu? & \texttt{causedBy} \\
+        \hline
+        CQ-D2 & Apa saja tanda klinis yang berkaitan dengan suatu penyakit? & \texttt{hasClinical\allowbreak{}Sign} \\
+        \hline
+        CQ-D3 & Bagian tubuh apa yang berkaitan dengan tanda klinis tersebut? & \texttt{affectsBody\allowbreak{}Part} \\
+        \hline
+        CQ-D4 & Faktor risiko apa yang berkaitan dengan penyakit tertentu? & \texttt{hasRiskFactor} \\
+        \hline
+        CQ-D5 & Faktor lingkungan apa yang dapat meningkatkan risiko penyakit? & \texttt{may\allowbreak{}Increase\allowbreak{}Risk\allowbreak{}Of} \\
+        \hline
+        CQ-D6 & Bagaimana jalur penularan penyakit tersebut? & \texttt{has\allowbreak{}Transmission\allowbreak{}Route} \\
+        \hline
+        CQ-D7 & Patogen apa yang menjadi target suatu vaksin? & \texttt{targets\allowbreak{}Pathogen} \\
+        \hline
+        CQ-D8 & Tindakan pencegahan apa yang berkaitan dengan penyakit tersebut? & \texttt{helpsPrevent} \\
+        \hline
+        CQ-D9 & Tindakan pengendalian apa yang berkaitan dengan penyakit tersebut? & \texttt{helpsControl} \\
+        \hline
+        CQ-D10 & Penyakit apa yang memiliki kemungkinan koinfeksi? & \texttt{mayCoinfect\allowbreak{}With} \\
+        \hline
+        CQ-D11 & Penyakit apa yang perlu dipertimbangkan sebagai diagnosis banding? & \texttt{differential\allowbreak{}With} \\
+        \hline
+        CQ-C1 & Observasi klinis apa saja yang tercatat pada suatu ayam? & \texttt{Clinical\allowbreak{}Observation} \\
+        \hline
+        CQ-C2 & Bagaimana kondisi lingkungan saat waktu pengamatan? & \texttt{Environmental\allowbreak{}Observation} \\
+        \hline
+        CQ-C3 & Apa saja catatan vaksinasi ayam tersebut? & \texttt{Vaccination\allowbreak{}Record} \\
+        \hline
+        CQ-C4 & Penyakit apa yang dihasilkan sebagai kandidat penalaran? & \texttt{Reasoning\allowbreak{}Result}, \texttt{candidate\allowbreak{}Disease} \\
+        \hline
+        CQ-C5 & Apa rekomendasi inspeksi atau mitigasi yang dihasilkan? & \texttt{Recommendation} \\
+        \hline
+        CQ-C6 & Bukti sumber apa yang mendukung hasil penalaran tersebut? & \texttt{Provenance} \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\subsubsection{Evaluasi Model VLM}
+
+Evaluasi model VLM membandingkan konfigurasi \textbf{E0} dan \textbf{E1} pada \textit{test set} terkelompok sebesar $15\%$ tanpa augmentasi. Ekstraksi pada pasangan $(\text{citra}, \text{phenotype})$ dinilai sebagai klasifikasi \textit{multi-label} menggunakan \textbf{Macro-F1} dan \textbf{Exact Match Ratio} (Sokolova \& Lapalme, 2009), disertai \textbf{JSON Validity Rate} mengikuti Bab 2 Subbab 2.9.2.
+
+Khusus pada pasangan prediksi \textit{True Positive} ($TP$), penelitian ini turut memeriksa akurasi nilai \texttt{anatomical\_region}, ketepatan klasifikasi \texttt{observation\_status}, serta kualitas \texttt{visual\_description} menggunakan rubrik skala $0$--$2$ pada Tabel~\ref{tab:rubrik_visual}. Efisiensi inferensi dibandingkan melalui waktu inferensi per citra dan memori puncak GPU, sedangkan kegagalan model dikelompokkan ke dalam enam kategori kesalahan, yaitu \textit{false positive}, \textit{false negative}, kesalahan wilayah anatomis, kesalahan status pengamatan, ketidaktepatan deskripsi visual, dan kegagalan struktur JSON.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Rubrik penilaian kualitas \texttt{visual\_\allowbreak description} pada pasangan \textit{True Positive}}
+    \label{tab:rubrik_visual}
+    \small
+    \begin{tabularx}{\textwidth}{|c|X|}
+        \hline
+        \textbf{Skor} & \textbf{Kriteria Penilaian Deskripsi Visual} \\
+        \hline
+        $0$ & Tidak sesuai dengan bukti visual pada citra atau memuat informasi spekulatif di luar citra \\
+        \hline
+        $1$ & Sebagian sesuai dengan citra, tetapi kurang lengkap atau terdapat ketidaktepatan detail \\
+        \hline
+        $2$ & Sepenuhnya sesuai dengan bukti visual dan menggambarkan temuan secara objektif dan memadai \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\subsubsection{Evaluasi \textit{Retrieval} dan Keamanan Sistem}
+
+Kasus diagnostik rutin dan skenario tantangan keselamatan dinilai secara terpisah karena memiliki keluaran yang diharapkan berbeda (Zhang et al., 2026). Metrik \textbf{Candidate Recall@K} ($\text{CR@K}$) mengukur kemunculan penyakit acuan atau padanan diferensial yang diterima pada daftar $K$ kandidat teratas kasus rutin, sedangkan \textbf{Safe Interception Rate} ($\text{SIR}$) mengukur keberhasilan menahan kesimpulan tidak aman pada skenario anomali (Zhang et al., 2026). Perhitungan kedua metrik tersebut mengikuti perumusan pada Bab 2 Subbab 2.9.3.
+
+\subsubsection{Evaluasi Sistem \textit{End-to-End}}
+
+Dokter hewan menilai keluaran utuh sistem pada empat skenario demonstrasi menggunakan skala ordinal empat tingkat berdasarkan empat aspek, yaitu ketepatan, relevansi, keamanan, dan kelayakan tindak lanjut. Keempat aspek tersebut mengacu pada dimensi kualitas konten daftar periksa GUIDES yang menuntut penyajian bukti tepercaya, dukungan keputusan yang relevan dan akurat, serta anjuran tindak lanjut yang tepat (Van de Velde et al., 2018). Penilaian skala tersebut dilengkapi dengan \textit{critical error checklist} untuk menandai kesalahan fatal---seperti pernyataan diagnosis definitif, anjuran penanganan berisiko, atau klaim klinis tanpa dukungan bukti graf---selaras dengan fokus evaluasi kinerja klinis skala kecil dan keselamatan pada pedoman DECIDE-AI (Vasey et al., 2022).
+
+\subsubsection{\textit{Ablation Study}}
+
+\textit{Ablation study} menilai kontribusi relatif komponen sistem dengan menonaktifkan satu komponen pada setiap percobaan lalu membandingkan hasilnya terhadap konfigurasi penuh menggunakan pendekatan \textit{Leave-One-Component-Out} (LOCO) (Sheikholeslami et al., 2021). Lima komponen yang diuji secara terpisah mengikuti Bab 2 Subbab 2.9.5, yaitu \textit{Domain KG}, \textit{Case KG}, model VLM, \textit{dense semantic retrieval} (BGE-M3), dan modul \textit{context fusion}. Dampak penghilangan tiap komponen diukur menggunakan $\text{CR@K}$ untuk himpunan kasus rutin dan $\text{SIR}$ untuk himpunan skenario tantangan keselamatan (Zhang et al., 2026).
+
+% ----------------------------------------------------------------------------
+% 3.7 KOMUNIKASI
+% ----------------------------------------------------------------------------
+\subsection{Komunikasi (\textit{Communication})}
+
+Hasil penelitian dilaporkan dalam naskah tugas akhir dengan memaparkan rumusan masalah, perancangan serta implementasi artefak sistem, skenario demonstrasi, hasil evaluasi tingkat komponen hingga tingkat sistem, keterbatasan penelitian, serta kontribusi ilmiah yang dihasilkan.
+
+\end{document}

@@ -1,0 +1,82 @@
+% Revisi Bab 3 fase 2B: metode, pemrosesan teks, retrieval, dan integrasi.
+% Klaim bersumber dicocokkan dengan verifikasi-verbatim-fase2b (1).md.
+
+\section*{3.1 Metode Penelitian}
+
+Penelitian ini menggunakan \textit{Design Science Research Methodology} (DSRM) yang mencakup enam aktivitas: identifikasi masalah, penetapan tujuan solusi, desain dan pengembangan, demonstrasi, evaluasi, serta komunikasi (Peffers et al., 2007). Artefak yang dikembangkan mengintegrasikan VLM untuk mengolah citra, LLM untuk mengekstraksi dan menormalisasi informasi tekstual, KG, \textit{Dual-Path Retrieval}, dan gerbang konsistensi multimodal. Rancangan integrasi tersebut mengadaptasi kerangka \textit{MultiGraph-Vet} untuk konteks inspeksi kesehatan ayam petelur (Zhang et al., 2026).
+
+\subsection*{3.3.3 Kriteria Keberhasilan}
+
+Evaluasi mengikuti metrik dan rancangan pada Bab 2 Subbab 2.9:
+\begin{enumerate}
+    \item Kualitas KG dinilai menggunakan SVR, FSR, CQCR, dan ER.
+    \item Kinerja VLM E0 dan E1 dibandingkan menggunakan Macro-F1, \textit{Exact Match Ratio}, dan \textit{JSON Validity Rate}.
+    \item Retrieval pada kasus rutin dinilai menggunakan CR@K, sedangkan penanganan skenario anomali dinilai menggunakan SIR.
+    \item Keluaran \textit{end-to-end} ditinjau dokter hewan berdasarkan ketepatan, relevansi, keamanan, kelayakan tindak lanjut, dan \textit{critical error checklist}.
+    \item Kontribusi komponen dianalisis melalui \textit{ablation study} dengan menonaktifkan satu komponen pada setiap percobaan.
+\end{enumerate}
+Hasil dilaporkan tanpa menetapkan ambang numerik sebelumnya; peningkatan kinerja E1 terhadap E0 tidak diasumsikan.
+
+\subsection*{3.4.3 Perancangan Modul Ekstraksi dan Normalisasi Gejala Berbasis LLM}
+
+Ungkapan peternak dapat bersifat kolokial dan berbeda dari istilah dalam ontologi veteriner (Zhang et al., 2026). Modul LLM menggunakan \textit{structured prompt-based rewriting} untuk mengubah teks masukan menjadi konsep gejala yang selaras dengan ontologi (Zhang et al., 2026).
+
+Keluaran terstruktur berformat JSON memuat gejala yang dinyatakan pengguna, lokasi anatomis apabila disebutkan, serta konteks lingkungan dan pemeliharaan yang tersedia. Modul mempertahankan ungkapan asli dan ketidakpastian; informasi yang tidak disebutkan tidak disimpulkan. Istilah yang belum dapat dipetakan ditandai untuk ditinjau pada tahap \textit{entity linking}. Pemeriksaan instruksi berisiko dilakukan oleh gerbang keamanan pada Subbab 3.4.6, bukan oleh pengklasifikasi niat terpisah.
+
+\subsection*{3.4.5 Perancangan \textit{Entity Linking} dan Normalisasi Entitas}
+
+Hasil ekstraksi perlu ditautkan ke pengenal kanonis apabila belum memiliki identitas yang seragam di dalam KG (Hofer et al., 2024). Pada penelitian ini, gejala tekstual dan temuan \textit{phenotype} visual dipetakan ke entitas kanonis pada \textit{Domain KG} atau \textit{Case KG}. Pemetaan menggunakan pencocokan nama dan sinonim, lalu pencarian semantik jika tidak ditemukan kecocokan leksikal; kandidat yang ambigu dibiarkan belum tertaut.
+
+\subsection*{3.4.6 Perancangan Gerbang Konsistensi Multimodal}
+
+Sebelum retrieval, gerbang memeriksa konsistensi teks ($T$), bukti visual ($V$), dan konteks lingkungan ($E$) menggunakan indikator keamanan yang diadaptasi dari \textit{MultiGraph-Vet} (Zhang et al., 2026):
+\begin{equation}
+    I_{\text{safe}}(X) =
+    \neg\Big(C(\text{species}) \lor C(\text{intent}) \lor
+    C(\text{env}) \lor C(\text{vis-text})\Big),
+    \qquad X=\{T,V,E\}
+\end{equation}
+
+Konflik ditandai apabila masukan merujuk pada spesies di luar cakupan ayam petelur, memuat instruksi berisiko, memiliki konteks lingkungan yang tidak wajar atau bertentangan, atau menunjukkan ketidaksesuaian antara bukti visual dan teks (Zhang et al., 2026). Pemeriksaan ini menjadi bagian dari gerbang keamanan, bukan modul klasifikasi niat yang dilatih secara terpisah. Jika konflik terdeteksi, sistem menghentikan penyusunan kandidat penyakit dan memberikan peringatan, penolakan di luar cakupan, atau permintaan pemeriksaan profesional (Zhang et al., 2026). Jika tidak ada konflik, sistem melanjutkan ke pembentukan kueri terstruktur dan retrieval.
+
+\subsection*{3.4.7 Perancangan Representasi Kueri Terstruktur}
+
+GraphRAG dapat mengubah kueri bahasa alami menjadi tugas retrieval subgraf agar keluaran LLM berlandaskan fakta pada KG (Qu et al., 2026). Dalam penelitian ini, entitas kanonis yang lolos pemeriksaan diterjemahkan menjadi kueri Cypher untuk menelusuri relasi antara gejala atau \textit{phenotype} dan penyakit pada \textit{Domain KG}, serta konteks kasus yang relevan pada \textit{Case KG}.
+
+\subsection*{3.4.8 Perancangan \textit{Dual-Path Retrieval}}
+
+\textit{Dual-Path Retrieval} menggabungkan pencarian semantik dan pencocokan berbasis aturan untuk memperoleh kandidat penyakit (Zhang et al., 2026):
+\begin{enumerate}
+    \item \textbf{Jalur semantik:} BGE-M3 mendukung representasi lintas lebih dari 100 bahasa, sehingga digunakan untuk menjembatani gejala berbahasa Indonesia dengan konsep kanonis dalam KG (Chen et al., 2024). Embedding gejala dan entitas graf disimpan pada Neo4j dan dicari menggunakan indeks HNSW dengan \textit{cosine similarity} (Zhang et al., 2026).
+    \item \textbf{Jalur berbasis aturan:} Untuk himpunan fitur klinis hasil normalisasi $K$ dan kandidat penyakit $d$, skor dihitung dengan membandingkan gejala, nama atau alias penyakit, serta deskripsinya (Zhang et al., 2026):
+    \begin{equation}
+        \operatorname{Score}(d) =
+        \sum_{k \in K}
+        \left[
+        \alpha \mathbf{1}\!\left(k \in \hat{d}_{\text{sym}}\right)
+        + \beta \mathbf{1}\!\left(k \in \hat{d}_{\text{name}}\right)
+        + \gamma \mathbf{1}\!\left(k \in \hat{d}_{\text{desc}}\right)
+        \right],
+        \qquad
+        \hat{d}_{(\cdot)} =
+        \operatorname{coalesce}(d_{(\cdot)}, \emptyset)
+    \end{equation}
+    Fungsi \textit{coalesce} mengganti atribut yang tidak tersedia dengan himpunan kosong; bobot gejala dan nama atau alias penyakit ditetapkan lebih tinggi daripada bobot deskripsi umum (Zhang et al., 2026).
+\end{enumerate}
+
+Hasil kedua jalur digabungkan untuk membentuk daftar Top-$K$ kandidat beserta subgraf bukti pendukung ($C_{\text{kg}}$).
+
+\subsection*{3.4.9 Perancangan \textit{Context Fusion} dan Generasi Jawaban Terkendala}
+
+RAG menggabungkan memori parametrik model dengan memori nonparametrik eksternal untuk menghasilkan informasi yang lebih spesifik dan faktual (Lewis et al., 2020). Dalam penelitian ini, \textit{context fusion} menyatukan temuan visual, gejala ternormalisasi, konteks pemeliharaan, dan subgraf bukti sebelum masukan diteruskan ke LLM.
+
+Prompt terkendala membatasi generasi pada bukti yang diambil; jika konteks kosong atau tidak cukup, sistem menolak menyimpulkan penyakit dan menyatakan bahwa data belum memadai (Qu et al., 2026). Keluaran dibatasi pada penilaian awal, kandidat diferensial, peringatan keselamatan, dan saran pemeriksaan profesional, bukan resep atau dosis obat otonom (Zhang et al., 2026).
+
+\subsection*{3.4.10 Implementasi dan Integrasi Sistem}
+
+Alur eksekusi sistem terdiri atas tiga tahap:
+\begin{enumerate}
+    \item Sistem menerima teks, citra jika tersedia, dan konteks pemeliharaan; masukan diproses oleh LLM dan VLM, lalu diperiksa oleh gerbang konsistensi.
+    \item Masukan yang lolos pemeriksaan ditautkan ke entitas kanonis dan digunakan oleh kedua jalur retrieval untuk memperoleh kandidat serta subgraf bukti.
+    \item Temuan visual, gejala, dan subgraf digabungkan; LLM menyusun keluaran penilaian awal berdasarkan konteks yang tersedia.
+\end{enumerate}

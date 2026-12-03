@@ -1,0 +1,81 @@
+% ============================================================================
+% BAB 2 - FASE 3 LANJUTAN: SUB-BAB 2.5, 2.6, 2.7, & 2.10 (FINAL SIAP COPY-PASTE)
+% Menyelesaikan Tracker: T3.3, T3.4, T3.5 (Error Log: E8, E9, E10, E11)
+% Aturan Sitasi v4:
+% 1. Setiap kalimat fakta/argumen sumber diakhiri (Penulis, Tahun) sebelum titik.
+% 2. Dilarang menumpuk beberapa sitasi di akhir paragraf.
+% 3. Kalimat transisi/rancangan peneliti sendiri TIDAK diberi sitasi.
+% 4. Peng et al. DIHAPUS; Chen et al. (2024) DIPERTAHANKAN; IndoBERT/MTL DIHAPUS.
+% ============================================================================
+
+% ----------------------------------------------------------------------------
+% 2.5 KORPUS DAN SINTESIS BUKTI
+% ----------------------------------------------------------------------------
+\subsection{Korpus dan Sintesis Bukti}
+
+Pembangunan \textit{Knowledge Graph} memerlukan perencanaan yang cermat dan pengambilan keputusan strategis dalam memilih serta mengintegrasikan berbagai sumber data yang relevan (Hofer et al., 2024). Secara umum, graf pengetahuan mengintegrasikan sumber data heterogen yang mencakup data tidak terstruktur maupun semi-terstruktur dari beragam modalitas seperti teks dan gambar (Hofer et al., 2024). Untuk menjaga kelayakan serta transparansi penyaringan literatur ilmiah pada tahap penyusunan korpus, penelitian ini mengacu pada prinsip sintesis bukti dalam panduan \textit{JBI Manual for Evidence Synthesis} yang mencakup perencanaan, pencarian literatur, ekstraksi data, dan pelaporan bukti (Aromataris et al., 2024). Korpus terkurasi tersebut selanjutnya menjadi sumber akuisisi pengetahuan guna membangun \textit{Domain Knowledge Graph} kesehatan ayam petelur.
+
+% ----------------------------------------------------------------------------
+% 2.6 KNOWLEDGE GRAPH
+% ----------------------------------------------------------------------------
+\subsection{\textit{Knowledge Graph}}
+
+\subsubsection{Konsep dan Representasi \textit{Knowledge Graph}}
+
+\textit{Knowledge Graph} (KG) merupakan struktur graf data yang terdiri atas entitas yang dideskripsikan secara semantik beserta relasi berbagai jenis yang diintegrasikan dari beragam sumber (Hofer et al., 2024). Setiap entitas di dalam graf memiliki pengenal unik agar keterhubungan antarkonsep dapat ditelusuri secara eksplisit pada koleksi data yang kompleks (Hogan et al., 2022). Secara operasional, pengetahuan pada basis data graf Neo4j dapat direpresentasikan dalam dua bentuk triple dasar, yaitu triple relasi $\langle \text{entity}, \text{link}, \text{entity} \rangle$ dan triple atribut $\langle \text{entity}, \text{attribute}, \text{attribute value} \rangle$ (Xu et al., 2023). Representasi relasional tersebut memungkinkan sistem menyimpan hubungan antarpenyakit, patogen, gejala klinis, dan faktor pemeliharaan secara terstruktur.
+
+\subsubsection{Ontologi dan Skema \textit{Knowledge Graph}}
+
+Ontologi mendefinisikan konsep, relasi, dan aturan yang mengatur struktur semantik di dalam suatu \textit{Knowledge Graph}, termasuk tipe dan properti dari setiap entitas serta hubungannya (Hofer et al., 2024). Kehadiran skema dan identitas entitas yang jelas memastikan graf pengetahuan tidak sekadar menjadi kumpulan simpul lepas tanpa batasan makna (Hogan et al., 2022). Dalam rancangan penelitian ini, setiap relasi pada ontologi dilengkapi batasan \textit{domain} untuk kelas subjek dan \textit{range} untuk kelas objek---seperti relasi \textit{causedBy} yang menghubungkan kelas \textit{Disease} ke \textit{Pathogen}---serta atribut \textit{canonicalName} untuk menjaga keseragaman identitas konsep.
+
+\subsubsection{Konstruksi dan Akuisisi Pengetahuan \textit{Knowledge Graph}}
+
+Proses konstruksi \textit{Knowledge Graph} dari teks tidak terstruktur melibatkan tugas utama berupa pengenalan entitas, penautan entitas (\textit{entity linking}), serta ekstraksi relasi (Hofer et al., 2024). Dalam pendekatan berbasis LLM modern, kerangka tiga tahap \textit{Extract-Define-Canonicalize} (EDC) memisahkan ekstraksi informasi terbuka dari pendefinisian skema dan kanonisasi pasca-ekstraksi agar kualitas triple tetap terjaga (Zhang \& Soh, 2024). Pada penelitian ini, akuisisi pengetahuan dilakukan melalui ekstraksi klaim oleh LLM terhadap korpus terkurasi, yang kemudian dipetakan dan divalidasi secara ketat terhadap skema ontologi yang telah ditetapkan.
+
+\subsubsection{\textit{Domain KG}, \textit{Case KG}, dan \textit{Provenance}}
+
+Ontologi menyediakan model data umum yang menangkap sifat serta hubungan bersama pada tingkat tipe konsep tanpa memuat informasi individu spesifik (Xu et al., 2023). Dengan memanfaatkan ontologi sebagai kerangka dasar, informasi kasus individual yang spesifik dapat ditambahkan secara terpisah untuk membentuk graf pengetahuan kasus (Xu et al., 2023). Mengikuti pemisahan tersebut, penelitian ini membagi basis pengetahuan menjadi \textit{Domain KG} yang menyimpan pengetahuan veteriner baku dari literatur dan \textit{Case KG} yang merekam temuan pengamatan serta konteks kasus individual di lapangan.
+
+Selain pemisahan graf, setiap fakta pada entitas, relasi, maupun properti di dalam KG dapat dilengkapi dengan metadata \textit{statement-level provenance} yang mencatat asal-usul artefak sumber pembentuknya (Hofer et al., 2024). Pencatatan \textit{provenance} pada tingkat fakta ini memudahkan penelusuran balik ke dokumen rujukan serta identifikasi sumber kekeliruan nilai tanpa mengulang seluruh proses pembangunan graf (Hofer et al., 2024).
+
+% ----------------------------------------------------------------------------
+% 2.7 GRAPH RETRIEVAL-AUGMENTED GENERATION (GRAPHRAG)
+% ----------------------------------------------------------------------------
+\subsection{\textit{Graph Retrieval-Augmented Generation} (GraphRAG)}
+
+\subsubsection{Konsep \textit{Retrieval-Augmented Generation} dan GraphRAG}
+
+Pendekatan \textit{Retrieval-Augmented Generation} (RAG) menggabungkan memori parametrik model bahasa pra-latih dengan memori non-parametrik eksternal guna menghasilkan keluaran bahasa yang lebih spesifik dan faktual (Lewis et al., 2020). Meskipun efektif mengurangi kekeliruan faktual, metode RAG konvensional umumnya kurang mampu melakukan penalaran terstruktur karena hanya mengambil potongan teks tidak terstruktur tanpa memanfaatkan konteks relasional (Osipjan et al., 2025). Untuk mengatasi keterbatasan tersebut, paradigma \textit{GraphRAG} memadukan kekuatan pencarian RAG dengan struktur semantik \textit{Knowledge Graph} sehingga hubungan antarkonsep dapat ditelusuri secara eksplisit (Osipjan et al., 2025).
+
+Selain penelusuran jalur graf, penerjemahan kueri bahasa alami menjadi tugas penelusuran subgraf terstruktur membantu menjaga keselarasan keluaran LLM dengan fakta veteriner yang terverifikasi (Qu et al., 2026). Pada tahap pembangkitan jawaban, mekanisme injeksi batasan keras (\textit{hard-constraint}) memaksa LLM untuk hanya menyimpulkan berdasarkan konteks graf yang tersedia dan menolak menjawab apabila bukti tidak mencukupi (Qu et al., 2026).
+
+\subsubsection{\textit{Dense Semantic Retrieval}}
+
+Pencarian semantik padat memetakan teks kueri dan entitas pengetahuan ke dalam ruang vektor numerik sehingga kemiripan makna dapat dihitung menggunakan metrik jarak seperti \textit{cosine similarity} (Zhang et al., 2026). Dalam penelitian ini, vektorisasi teks menggunakan model \textit{embedding} \textbf{BGE-M3} yang mendukung lebih dari seratus bahasa secara seragam sekaligus mencakup fungsi \textit{dense}, \textit{sparse}, dan \textit{multi-vector retrieval} pada berbagai panjang teks (Chen et al., 2024). Pada implementasi kerangka \textit{MultiGraph-Vet}, BGE-M3 menyandikan frasa gejala ke dalam vektor berdimensi $1024$ yang disimpan sebagai properti simpul di Neo4j dan diindeks dengan \textit{Hierarchical Navigable Small World} (HNSW) untuk mempercepat pencarian tetangga terdekat (Zhang et al., 2026). Dukungan multibahasa tersebut dimanfaatkan peneliti untuk menghubungkan keluhan peternak berbahasa Indonesia dengan simpul konsep veteriner pada graf pengetahuan.
+
+\subsubsection{\textit{Rule-Guided Hybrid Matching}}
+
+Pencarian vektor padat secara mandiri masih rentan terhadap tumpang tindih kata di permukaan sehingga berisiko memprioritaskan kandidat penyakit yang kurang tepat ketika gejala bersifat umum (Zhang et al., 2026). Untuk meningkatkan ketangguhan pencarian saat nama gejala, nama penyakit, lokasi anatomis, atau petunjuk lesi muncul secara eksplisit, kerangka \textit{MultiGraph-Vet} menerapkan pencocokan hibrida berbasis aturan terhadap atribut simpul kandidat penyakit (Zhang et al., 2026). Dalam mekanisme tersebut, operator $\text{coalesce}$ digunakan untuk mengganti atribut graf yang kosong menjadi kontribusi nol agar perhitungan skor tetap stabil (Zhang et al., 2026). Pencocokan langsung pada gejala maupun nama atau alias penyakit diberi bobot prioritas lebih tinggi dibandingkan teks deskriptif umum karena memberikan bukti klinis yang lebih spesifik (Zhang et al., 2026).
+
+\subsubsection{\textit{Dual-Path Retrieval} dan Pembatasan Penalaran}
+
+Strategi \textit{Dual-Path Retrieval} dalam kerangka \textit{MultiGraph-Vet} menggabungkan jalur pencarian vektor semantik padat dan jalur pencocokan hibrida berbasis aturan secara paralel untuk menyaring kandidat penyakit dari \textit{Knowledge Graph} (Zhang et al., 2026). Kombinasi kedua jalur tersebut menjaga keseimbangan antara fleksibilitas pemahaman makna semantik dan ketepatan pencocokan fitur klinis eksplisit (Zhang et al., 2026). Mengadopsi strategi tersebut, penelitian ini memadukan \textit{Dual-Path Retrieval} dengan gerbang konsistensi multimodal (\textit{logic-collision}) dan pembatasan konteks keluaran agar setiap kandidat penyakit yang disajikan kepada pengguna tetap dapat dipertanggungjawabkan secara bukti.
+
+% ----------------------------------------------------------------------------
+% 2.10 PENELITIAN TERDAHULU (TANPA INDOBERT & MTL; CHICKVLM & GRAPHRAG-VET VALID)
+% ----------------------------------------------------------------------------
+\subsection{Penelitian Terdahulu}
+
+Kajian penelitian terdahulu dilakukan untuk menelaah perkembangan sistem pendukung keputusan dan kecerdasan buatan pada domain kesehatan unggas maupun bidang veteriner yang relevan, serta memposisikan kebaruan pendekatan yang dikembangkan. Fokus tinjauan mencakup sistem pakar konvensional, klasifikasi citra dan fusi multimodal pada ayam, adaptasi \textit{Vision-Language Model} (VLM), konstruksi \textit{Knowledge Graph}, serta kerangka \textit{GraphRAG} multimodal berbasis LLM tanpa modul pelabelan sekuens terpisah.
+
+Pada pendekatan berbasis aturan konvensional, sistem pakar dengan metode \textit{Forward Chaining} telah dikembangkan dalam bentuk aplikasi web untuk mendiagnosis penyakit ayam berdasarkan pencocokan gejala (Suranta et al., 2024). Pendekatan serupa juga diimplementasikan pada platform Android untuk membantu identifikasi dini penyakit ayam petelur guna menekan risiko penyebaran penyakit di peternakan (Veliyanti \& Sasmoko, 2024). Meskipun mudah ditelusuri, sistem pakar statis belum mampu memproses masukan bahasa alami yang bervariasi maupun bukti visual dari citra lapangan.
+
+Pada pendekatan berbasis visi komputer dan pembelajaran mendalam, model CNN arsitektur \textit{InceptionV3} diterapkan pada $8.067$ citra feses ayam untuk mengklasifikasikan empat kelas kondisi dengan akurasi tertinggi sebesar $94{,}05\%$ pada skenario $100$ \textit{epoch} (Ahsan et al., 2023). Untuk pengamatan fitur fenotipik eksternal pada tubuh ayam, model \textit{DOSA-YOLO} berbasis YOLOv11 dengan modul atensi MSDA, MDJA, dan SEAM mampu mendeteksi empat penyakit ayam dan kondisi sehat pada $8.052$ citra dengan capaian \textit{mean Average Precision} (mAP) sebesar $97{,}2\%$ dan \textit{F1-score} sebesar $95{,}0\%$ (Guo et al., 2025). Selanjutnya, model \textit{MMCD} menggabungkan fitur citra ResNet50 dan fitur teks BERT menggunakan \textit{Gated Cross-Attention} pada $8.067$ citra feses, yang terbukti meningkatkan akurasi sebesar $8{,}69\%$ dan skor F1 sebesar $8{,}72\%$ dibandingkan model unimodal (Yang et al., 2025).
+
+Di ranah \textit{Vision-Language Model} khusus unggas, \textit{ChickVLM} dikembangkan berbasis arsitektur \textit{Qwen2.5-VL-7B} melalui tiga tahap pelatihan---meliputi \textit{continued pre-training}, \textit{concept alignment}, dan \textit{instruction fine-tuning}---dengan adaptasi parameter efisien LoRA pada $9.000$ pasangan dialog multimodal dataset CMDD (He et al., 2026). \textit{ChickVLM} mencapai akurasi klasifikasi sebesar $85{,}3\%$ dan skor F1 sebesar $0{,}827$ pada tujuh penyakit ayam sekaligus menghasilkan penjelasan diagnostik interaktif (He et al., 2026). Fondasi efisiensi adaptasi tersebut bertumpu pada metode \textit{Low-Rank Adaptation} (LoRA) yang membekukan bobot pra-latih dan menyisipkan matriks berperingkat rendah yang dapat dilatih (Hu et al., 2022). Namun, model VLM murni tanpa integrasi graf pengetahuan eksternal masih berisiko mengalami halusinasi atau kesulitan melakukan penelusuran silang terhadap konteks pemeliharaan di lapangan.
+
+Pada sisi pengelolaan pengetahuan terstruktur dan penalaran berbasis graf, kerangka \textit{Extract-Define-Canonicalize} (EDC) memanfaatkan LLM untuk mengekstraksi triple dari teks secara terbuka lalu mendefinisikan skema dan melakukan kanonisasi entitas pasca-ekstraksi (Zhang \& Soh, 2024). Sementara itu, integrasi \textit{Knowledge Graph} di Neo4j dengan \textit{Case-Based Reasoning} (CBR) menunjukkan efektivitas pemisahan pengetahuan domain umum dari rekaman kasus historis untuk penelusuran kasus serupa (Xu et al., 2023). Pada tingkat penelusuran graf yang lebih kompleks, kerangka \textit{GraphTrace} memadukan ekstraksi entitas, pencarian jalur terpendek Cypher, dekomposisi kueri, dan pemeringkatan jalur semantik untuk meningkatkan ketepatan jawaban \textit{multi-hop} (Osipjan et al., 2025).
+
+Integrasi paling dekat pada bidang veteriner ditunjukkan oleh \textit{GraphRAG-Vet} dan \textit{MultiGraph-Vet} pada domain penyakit sapi perah. \textit{GraphRAG-Vet} membangun graf pengetahuan veteriner berisi $2.500$ elemen dan $3.000$ relasi, lalu memadukan model NER berbasis \textit{BERT-base-uncased}, protokol \textit{Semantic-to-Cypher}, LLM \textit{Qwen-2-7B-Chat}, serta mekanisme \textit{Hard Constraint Injection} hingga mencapai akurasi $100\%$ pada penyakit inti dan $88\%$ pada pengujian batas (Qu et al., 2026). Lebih lanjut, \textit{MultiGraph-Vet} mengintegrasikan graf pengetahuan veteriner, penguraian lesi visual VLM, agen normalisasi gejala kolokial berbasis LLM, fusi konteks lingkungan, gerbang keselamatan multimodal (\textit{logic-collision}), dan \textit{Dual-Path KG Retrieval} berbasis BGE-M3 serta pencocokan aturan (Zhang et al., 2026). Kerangka \textit{MultiGraph-Vet} tersebut berhasil mencapai akurasi diagnostik $80{,}36\%$, \textit{Candidate Recall@K} $87{,}27\%$, dan \textit{Safe Interception Rate} $96{,}83\%$ dengan tingkat halusinasi hanya $3{,}35\%$ (Zhang et al., 2026).
+
+Berdasarkan pemetaan penelitian terdahulu tersebut, belum ditemukan sistem pendukung keputusan kesehatan khusus ayam petelur yang memadukan adaptasi VLM berbasis LoRA untuk ekstraksi fenotipe visual, normalisasi gejala kolokial berbahasa Indonesia berbasis LLM (tanpa modul NLP terpisah), pemisahan \textit{Domain KG} dan \textit{Case KG} dengan keterlacakan \textit{provenance}, serta gerbang konsistensi multimodal dan \textit{Dual-Path Retrieval}. Berbeda dari sistem yang berorientasi pada penetapan diagnosis otomatis, penelitian ini memosisikan sistem secara ketat sebagai pendukung inspeksi awal, penyedia kandidat diferensial berbasis bukti graf, dan panduan mitigasi serta rujukan pemeriksaan dokter hewan.

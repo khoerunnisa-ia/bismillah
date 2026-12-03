@@ -1,0 +1,3701 @@
+3.1 Metode Penelitian
+
+Penelitian ini menggunakan pendekatan Design Science Research Methodology (DSRM)
+yang diperkenalkan oleh Peffers et al. (2007). DSRM merupakan metodologi penelitian yang
+digunakan untuk menghasilkan dan mengevaluasi sistem sebagai solusi terhadap
+permasalahan yang telah diidentifikasi. Metodologi ini dipilih karena sesuai dengan
+karakteristik penelitian yang berfokus pada perancangan, implementasi, dan evaluasi chatbot
+decision support system kesehatan ayam petelur. Sistem yang dikembangkan
+mengintegrasikan Vision-Language Model (VLM), IndoBERT untuk ekstraksi entitas dari
+teks, Knowledge Graph, dan Graph Retrieval-Augmented Generation (GraphRAG).
+
+DSRM terdiri atas enam aktivitas utama, yaitu: (1) Problem Identification and Motivation,
+untuk mengidentifikasi permasalahan dan urgensi penelitian; (2) Define Objectives of a
+Solution, untuk menetapkan tujuan serta kriteria solusi berdasarkan permasalahan yang
+ditemukan; (3) Design and Development, untuk merancang dan mengembangkan sistem (4)
+Demonstration, untuk memperlihatkan penggunaan sistem dalam menyelesaikan
+permasalahan melalui skenario yang relevan (5) Evaluation, untuk menilai kinerja dan
+kesesuaian sistem terhadap tujuan yang ditetapkan, serta (6) Communication untuk
+menyampaikan proses dan hasil penelitian kepada pihak yang berkepentingan (Peffers et al.,
+2007). Dalam penelitian ini, keenam aktivitas tersebut diterapkan secara berurutan sebagai
+berikut.
+
+   1.​ Problem Identification and Motivation
+
+       Merupakan aktivitas untuk mengidentifikasi dan merumuskan permasalahan
+       penelitian secara spesifik, serta menjelaskan alasan dan pentingnya permasalahan
+       tersebut untuk diselesaikan. Aktivitas identifikasi masalah dilakukan melalui studi
+       literatur dan analisis penelitian terdahulu untuk merumuskan permasalahan,
+       kesenjangan penelitian, serta kebutuhan sistem.
+
+   2.​ Define Objectives of a Solution
+
+       Aktivitas ini menetapkan tujuan solusi berdasarkan permasalahan yang telah
+       dirumuskan. Hasil dari identifikasi masalah sebelumnya digunakan pada tahap ini
+       untuk menentukan fungsi, spesifikasi, dan kriteria keberhasilan sistem.
+
+   3.​ Design and Development
+
+       Merupakan aktivitas perancangan dan pengembangan sistem berdasarkan tujuan
+       solusi yang telah ditetapkan. Tahap perancangan dan pengembangan mencakup
+       penyusunan sumber data, perancangan Knowledge Graph, pengembangan IndoBERT
+       NER dan VLM, serta implementasi mekanisme GraphRAG hingga seluruh komponen
+       terintegrasi.
+
+   4.​ Demonstration
+      Merupakan aktivitas untuk memperlihatkan penggunaan sistem dalam menyelesaikan
+      permasalahan. Demonstrasi pada sistem ini, dilakukan melalui skenario pemrosesan
+      masukan teks, gambar, kombinasi keduanya, serta kondisi konflik dan ketidakpastian
+      informasi.
+
+   5.​ Evaluation
+
+      Merupakan aktivitas untuk mengamati dan mengukur sejauh mana sistem mampu
+      mendukung penyelesaian permasalahan. Evaluasi dilakukan dengan membandingkan
+      tujuan solusi yang telah ditetapkan dengan hasil aktual dari penggunaan sistem
+      terhadap demonstrasi. Evaluasi dilakukan melalui ablation study untuk menganalisis
+      kontribusi masing-masing modalitas dan penilaian kualitas keluaran oleh dokter
+      hewan.
+
+   6.​ Communication
+
+      Merupakan aktivitas untuk mengkomunikasikan permasalahan dan urgensinya, sistem
+      yang dihasilkan, manfaat dan kebaruannya, proses perencanaannya, serta hasil
+      evaluasi kepada peneliti maupun pihak lain yang relevan. Komunikasi diwujudkan
+      melalui dokumentasi proses pengembangan, hasil pengujian, dan temuan penelitian
+      dalam laporan tugas akhir..
+
+Penerapan DSRM dalam penelitian ini mengikuti alur utama yang ditunjukkan pada Gambar
+3.1. Meskipun aktivitas disusun secara berurutan, evaluasi dapat menghasilkan kebutuhan
+perbaikan terhadap sistem. Apabila kriteria keberhasilan belum terpenuhi, proses dapat
+kembali ke tahap perancangan dan pengembangan untuk melakukan penyempurnaan sebelum
+evaluasi ulang.
+             Gambar 3.1. Alur Design Science Research Methodology (DSRM)
+
+3.2 Identifikasi Masalah dan Motivasi (Problem Identification and Motivation)
+
+Tahap identifikasi masalah dan motivasi dilakukan untuk merumuskan permasalahan yang
+menjadi dasar pengembangan sistem serta mengidentifikasi kesenjangan yang hendak diatasi
+melalui penelitian. Proses ini dilakukan melalui analisis permasalahan inspeksi kesehatan
+ayam petelur dan kajian terhadap penelitian terdahulu. Hasil dari tahap ini digunakan sebagai
+landasan dalam menentukan kebutuhan sistem yang dikembangkan.
+
+3.2.1 Identifikasi Permasalahan
+
+Identifikasi permasalahan difokuskan pada tiga aspek, yaitu pengolahan temuan visual dan
+tekstual yang memiliki karakteristik berbeda, interpretasi temuan klinis yang dapat bersifat
+ambigu dan saling tumpang tindih, serta keterhubungan informasi pengamatan dengan
+pengetahuan veteriner untuk mendukung inspeksi lanjutan. Ketiga aspek tersebut menjadi
+dasar perumusan kebutuhan sistem pendukung inspeksi kesehatan ayam petelur berbasis
+multimodal.
+
+3.2.2 Analisis Kesenjangan Penelitian
+
+Analisis kesenjangan dilakukan dengan membandingkan pendekatan dan karakteristik
+penelitian terdahulu yang relevan, khususnya sistem decision support penyakit berdasarkan
+gejala, penggunaan VLM dalam ekstraksi konteks citra, serta pendekatan multimodal dan
+berbasis Knowledge Graph. Perbandingan difokuskan pada jenis masukan, metode
+pengolahan informasi, pemanfaatan pengetahuan veteriner, dan bentuk keluaran sistem. Hasil
+analisis digunakan untuk mengidentifikasi keterbatasan pendekatan yang ada serta
+menentukan aspek yang perlu dikembangkan dalam penelitian ini, yaitu integrasi temuan
+visual dan tekstual dengan pengetahuan veteriner untuk mendukung inspeksi kesehatan ayam
+petelur.
+
+3.3 Penetapan Tujuan Solusi
+
+Tahap penetapan tujuan solusi dilakukan berdasarkan hasil identifikasi permasalahan dan
+analisis kebutuhan sistem. Tahap ini bertujuan menentukan sasaran pengembangan artefak,
+spesifikasi sistem yang harus dipenuhi, serta kriteria yang digunakan untuk menilai
+keberhasilan solusi.
+
+3.3.1 Tujuan Pengembangan Sistem
+
+Pengembangan sistem bertujuan menghasilkan sistem decision support kesehatan ayam
+petelur berbasis multimodal yang mengintegrasikan VLM, IndoBERT NER, Knowledge
+Graph, dan GraphRAG. Sistem dirancang untuk mengolah temuan visual dan informasi
+tekstual, menghubungkannya dengan pengetahuan veteriner, serta menyajikan informasi
+kondisi kesehatan yang relevan, panduan inspeksi lanjutan, dan rekomendasi mitigasi awal.
+Sistem tidak dimaksudkan untuk menghasilkan diagnosis definitif, melainkan sebagai sarana
+pendukung pemeriksaan awal.
+
+3.3.2 Spesifikasi Kebutuhan Sistem
+
+Justifikasi Pemilihan Penyakit
+
+pemilihan 5 penyakit didasarkan pada studi referensi dari sumber WOAH dan FOA, dan
+kategori disusun mengacu pada https://pmc.ncbi.nlm.nih.gov/articles/PMC13169742/
+
+rubrik penetapan
+
+
+ Kriteria          Rendah               Sedang                Tinggi
+                Mortalitas rendah,   Penurunan              Mortalitas tinggi atau
+Keparahan       produksi telur       produksi sedang,       penurunan produksi
+                stabil               mortalitas terbatas    besar
+
+
+
+                                                            Vaksin, biosekuriti, dan
+Mitigasi        Tidak ada panduan    Ada vaksin atau
+                                                            manajemen kandang
+tersedia        jelas                biosekuriti terbatas
+                                                            tersedia jelas
+
+
+
+                Sulit menular        Menular melalui        Menular cepat melalui
+Penularan
+                antarkandang         kontak langsung        aerosol, air, atau vektor
+
+
+
+Prevalensi                           Dilaporkan di          Sering dilaporkan di
+                Jarang dilaporkan
+lokal                                beberapa daerah        banyak daerah
+
+
+
+                                     Kerugian pada          Kerugian luas,
+Dampak
+                Kerugian terbatas    peternak               memengaruhi pasokan
+ekonomi
+                                     terdampak              atau perdagangan
+
+
+
+
+                                                                           Dampak
+                             Kesiapsia    Penulara
+                                                       Prevalensi/insi     sosial
+Penyakit     Keparahan       gaan dan     n dan
+                                                       densi               dan
+                             mitigasi     wabah
+                                                                           ekonomi
+
+
+
+             Sedang —        Tinggi —                                      Sedang
+                                          Sedang
+             Merck           Merck                                         — Merck
+                                          — Merck      Belum dinilai
+CRD/M.       Veterinary      Veterinary                                    Veterinary
+                                          Veterinary   — data Ceva
+gallisepti   Manual,         Manual,                                       Manual,
+                                          Manual,      2024–2026
+cum          Mycoplasma      bagian                                        bagian
+                                          bagian       belum tersedia
+             gallisepticum   Treatment,                                    Clinical
+                                          Epidemiol
+             Infection in    Control,                                      Findings
+                                          ogy and
+             Poultry,        and                                           and
+            bagian         Prevention.   Transmissi                    Lesions.
+            Clinical       Link          on. Link                      Link
+            Findings and
+            Lesions.
+            Link
+
+
+
+            Tinggi —
+                           Tinggi —      Tinggi —
+            Merck                                                      Sedang
+                           Merck         Merck
+            Veterinary                                                 — Merck
+                           Veterinary    Veterinary
+            Manual,                                   Belum dinilai    Veterinary
+                           Manual,       Manual,
+Infectiou   Infectious                                — data Ceva      Manual,
+                           bagian        bagian
+s coryza    Coryza,                                   2024–2026        bagian
+                           Control       Epidemiol
+            bagian                                    belum tersedia   Clinical
+                           and           ogy and
+            Clinical                                                   Findings.
+                           Treatment.    Transmissi
+            Findings.                                                  Link
+                           Link          on. Link
+            Link
+
+
+
+            Tinggi —
+            Merck
+                                                                       Tinggi —
+            Veterinary
+                                                                       Merck
+            Manual,        Tinggi —      Tinggi —
+                                                                       Veterinary
+            Avian          Merck         Merck
+                                                                       Manual,
+            Metapneum      Veterinary    Veterinary
+                                                      Belum dinilai    bagian
+            ovirus         Manual,       Manual,
+                                                      — data Ceva      Host
+aMPV        Infection,     bagian        bagian
+                                                      2024–2026        Species,
+            bagian Host    Prevention    Transmissi
+                                                      belum tersedia   Pathogen
+            Species,       and           on and
+                                                                       esis, and
+            Pathogenesi    Treatment.    Epidemiol
+                                                                       Clinical
+            s, and         Link          ogy. Link
+                                                                       Findings.
+            Clinical
+                                                                       Link
+            Findings.
+            Link
+               Tinggi —
+               Merck           Tinggi —       Tinggi —
+                                                                                Tinggi —
+               Veterinary      Merck          Merck
+                                                                                Merck
+               Manual,         Veterinary     Veterinary
+ Infectiou                                                   Belum dinilai      Veterinary
+               Infectious      Manual,        Manual,
+ s                                                           — data Ceva        Manual,
+               Bronchitis in   bagian         bagian
+ bronchiti                                                   2024–2026          bagian
+               Chickens,       Treatment      Etiology
+ s                                                           belum tersedia     Clinical
+               bagian          and            and
+                                                                                Findings.
+               Clinical        Control.       Epidemiol
+                                                                                Link
+               Findings.       Link           ogy. Link
+               Link
+
+
+
+               Tinggi —
+                               Tinggi —       Tinggi —
+               WOAH                                                             Tinggi —
+                               WOAH           WOAH
+               Technical                                                        WOAH
+                               Technical      Technical
+               Disease                                                          Technical
+                               Disease        Disease        Belum dinilai
+ Newcastl      Card,                                                            Disease
+                               Card,          Card,          — data Ceva
+ e             Newcastle                                                        Card,
+                               bagian         bagian         2024–2026
+ disease       Disease,                                                         bagian
+                               Prevention     Epidemiol      belum tersedia
+               bagian                                                           Clinical
+                               and            ogy–Trans
+               Clinical                                                         diagnosis.
+                               Control.       mission.
+               diagnosis.                                                       PDF
+                               PDF            PDF
+               PDF
+
+
+
+3. Tetapkan batas sistem
+Tuliskan secara eksplisit apa yang termasuk dan tidak termasuk.
+
+
+               Dalam cakupan                           Di luar cakupan
+
+
+Ayam petelur                                 Broiler, ayam hias, unggas lain
+
+
+Gejala eksternal yang dapat dilihat          Diagnosis definitif
+
+
+Kondisi    kandang       dan     manajemen
+                                             Resep antibiotik atau dosis obat
+lingkungan
+Lima penyakit yang ditetapkan               Penyakit di luar lima penyakit
+
+
+Saran inspeksi lanjutan                     Interpretasi hasil laboratorium
+
+
+                                            Tindakan     bedah    atau    necropsy
+Mitigasi awal dan biosekuriti
+                                            mandiri
+
+
+Daftar diagnosis diferensial                Klaim kepastian diagnosis
+
+
+Batas ini penting agar chatbot tidak melampaui kompetensinya dan tidak dianggap sebagai
+pengganti dokter hewan.
+
+
+4. Spesifikasi input dan output
+Definisikan input dan output secara rinci sebelum merancang percakapan.
+
+
+ Komponen                                     Spesifikasi
+
+
+             Checkbox gejala eksternal: lesu, bulu kusam, nafsu makan turun, diare,
+Input gejala sekresi hidung, sekresi mata, pembengkakan wajah, bersin, batuk, sesak,
+             pucat jengger, pincang, lumpuh, penurunan produksi telur
+
+
+Input gambar Foto ayam, kepala, mata, jengger, feses, atau kandang
+
+
+Input         Kepadatan, ventilasi, suhu, kelembapan, litter, kebersihan air, riwayat
+kandang       vaksinasi
+
+
+Output utama Daftar diagnosis diferensial, bukan diagnosis tunggal
+
+
+Output        Tingkat keyakinan, alasan, saran inspeksi lanjutan, mitigasi awal, saran
+tambahan      manajemen lingkungan
+
+
+Output
+              Tanda bahaya yang memerlukan dokter hewan segera
+peringatan
+Output
+             Hasil bukan diagnosis definitif dan perlu konfirmasi laboratorium
+disclaimer
+
+
+
+5. Rancang alur percakapan
+activity diagram
+
+
+
+
+6. kriteria penerimaan
+Tentukan apa yang membuat sistem dianggap layak.
+
+   ●​ Sistem tidak pernah menyatakan diagnosis definitif.
+   ●​ Sistem selalu menampilkan lebih dari satu kemungkinan penyakit bila gejala tumpang
+      tindih.
+   ●​ Sistem memberi fallback bila data tidak lengkap.
+   ●​ Sistem menyarankan pemeriksaan laboratorium atau dokter hewan bila ada tanda
+      bahaya.
+   ●​ Sistem menolak pertanyaan di luar cakupan lima penyakit.
+   ●​ Sistem menampilkan sumber atau dasar rekomendasi.
+
+Spesifikasi sistem ditetapkan berdasarkan kebutuhan yang telah diidentifikasi pada tahap
+sebelumnya. Spesifikasi tersebut mencakup:
+
+       1. Masukan sistem: menerima gambar, teks, atau kombinasi keduanya yang
+       menggambarkan temuan klinis pada individu ayam petelur.
+
+       2. Ekstraksi informasi: menggunakan VLM untuk mengekstraksi temuan visual dan
+       IndoBERT NER untuk mengenali informasi klinis dari teks berbahasa Indonesia.
+
+       3. Normalisasi informasi: memetakan hasil ekstraksi ke entitas dan istilah kanonis
+       dalam Knowledge Graph melalui mekanisme entity linking dan kamus bilingual
+       Indonesia–Inggris.
+
+       4. Pengambilan pengetahuan: menggunakan GraphRAG dengan pendekatan hybrid
+       retrieval untuk mengambil informasi veteriner yang relevan dari Knowledge Graph
+       dan sumber pengetahuan terkait.
+
+       5. Keluaran sistem: menyajikan informasi kondisi kesehatan yang relevan, panduan
+       inspeksi lanjutan, dan rekomendasi mitigasi awal berdasarkan konteks yang diperoleh.
+
+       6. Penanganan ketidakpastian: mempertahankan informasi yang belum pasti atau
+       bertentangan dan tidak memaksakan satu kesimpulan penyakit.
+
+       7. Keterlacakan informasi: memastikan informasi yang disajikan memiliki keterkaitan
+       dengan sumber pengetahuan veteriner yang digunakan.
+
+3.3.3 Kriteria Keberhasilan
+
+Keberhasilan pendekatan yang dikembangkan dievaluasi berdasarkan kinerja setiap
+komponen dan kualitas integrasi multimodal. Kriteria evaluasi meliputi:
+
+   1.​ Knowledge Graph mampu merepresentasikan pengetahuan veteriner secara terstruktur
+       dengan hubungan antar entitas yang valid dan dapat ditelusuri ke sumbernya.
+   2.​ IndoBERT NER mampu mengekstraksi entitas klinis dari teks berbahasa Indonesia
+       berdasarkan evaluasi Precision, Recall, dan F1-score.
+   3.​ VLM mampu mengekstraksi temuan visual yang relevan, dengan mempertimbangkan
+       ketepatan hasil dan efisiensi komputasi pada konfigurasi model yang diuji.
+   4.​ Mekanisme entity normalization mampu memetakan istilah hasil ekstraksi ke entitas
+       kanonis secara tepat.
+   5.​ GraphRAG mampu mengambil informasi veteriner yang relevan berdasarkan evaluasi
+       kualitas hasil retrieval.
+   6.​ Integrasi multimodal mampu memanfaatkan informasi visual dan tekstual secara
+       terpadu, dengan kontribusi masing-masing modalitas dianalisis melalui ablation
+       study.
+   7.​ Kualitas keluaran sistem memperoleh penilaian yang memadai dari dokter hewan
+       berdasarkan aspek relevansi, ketepatan, keamanan, dan kelayakan panduan inspeksi
+       serta mitigasi awal.
+
+3.4 Perancangan dan Pengembangan (Design and Development)
+
+3.4.1 Pengumpulan dan Pengolahan Data
+
+Tahap 0: Corpus Construction
+
+0.1 Define KG purpose and scope
+
+Knowledge graph dikembangkan dari sumber literatur veteriner. Kriteria kelayakan sumber
+disusun menggunakan kerangka Population, Concept, and Context (PCC) berdasarkan
+panduan Joanna Briggs Institute (JBI). Kerangka ini digunakan untuk memastikan bahwa
+pemilihan literatur selaras dengan tujuan dan ruang lingkup penelitian.
+
+
+Kompone
+                                          Batasan penelitian
+   n
+
+
+           Ayam petelur sebagai populasi utama penelitian. Literatur yang membahas
+           ayam secara umum atau broiler dapat digunakan secara terbatas apabila
+Population pengetahuan penyakit yang disajikan relevan dan dapat diterapkan pada ayam
+           petelur. Literatur tentang spesies unggas lain hanya dapat dipertimbangkan
+           apabila relevansi biologisnya terhadap ayam dapat dipertanggungjawabkan.
+
+
+           Pengetahuan mengenai CRD, Infectious Coryza, aMPV, Infectious Bronchitis
+           (IB), dan Newcastle Disease (ND), termasuk patogen, patogenesis, tanda
+Concept
+           klinis, temuan visual, lesi, faktor risiko, faktor lingkungan, transmisi, inspeksi,
+           pencegahan, mitigasi, dan pengelolaan penyakit.
+            Pengetahuan veteriner yang mendukung inspeksi awal, pemahaman kondisi
+Context
+            kesehatan, serta pencegahan dan pengelolaan penyakit pada ayam petelur.
+
+
+Pengetahuan terkait ayam petelur yang direpresentasikan mencakup penyakit, patogen, tanda
+klinis, temuan visual, lesi, lokasi anatomis, faktor risiko dan lingkungan, jalur penularan,
+tindakan inspeksi, tindakan mitigasi, serta informasi bukti dan sumber pengetahuan.
+Pengetahuaan antara tanda klinis, temuan visual, dan lesi dibedakan karena ketiganya
+memiliki karakteristik observasi yang berbeda. Temuan visual yang diekstraksi melalui VLM
+dibatasi pada karakteristik yang dapat diamati dari citra dan tidak dianggap sebagai
+konfirmasi terhadap kondisi yang tidak terlihat.
+
+Selain pengetahuan umum mengenai penyakit, sistem juga merepresentasikan informasi
+spesifik dari kasus yang diberikan pengguna. Untuk itu, pengetahuan dibagi menjadi dua
+bagian, yaitu Domain KG dan Case KG. Domain KG menyimpan pengetahuan veteriner
+umum yang diperoleh dari literatur dan sumber pengetahuan tervalidasi, sedangkan Case KG
+menyimpan temuan dan konteks kasus, termasuk usia ayam dan status vaksinasi, serta
+informasi lingkungan apabila tersedia. Kedua KG dikelola secara terpisah, tetapi
+dihubungkan melalui proses entity linking, normalisasi, dan mekanisme retrieval agar
+informasi kasus dapat digunakan bersama pengetahuan veteriner. Pemisahan ini juga menjaga
+agar temuan dari suatu kasus tidak secara otomatis dianggap sebagai pengetahuan umum atau
+fakta veteriner.
+
+Knowledge Graph menggunakan konsep kanonis berbahasa Inggris sebagai representasi
+internal, sedangkan interaksi sistem dengan pengguna dilakukan dalam bahasa Indonesia.
+Dengan demikian, istilah atau ungkapan pengguna perlu dinormalisasi dan dihubungkan
+dengan konsep kanonis yang sesuai sebelum digunakan dalam proses retrieval. Setiap
+pengetahuan dan relasi yang dimasukkan ke dalam Domain KG juga perlu memiliki
+keterlacakan terhadap sumber atau bukti pendukungnya. Relasi antarkondisi, termasuk
+hubungan yang berkaitan dengan koinfeksi atau komplikasi, hanya direpresentasikan apabila
+didukung oleh sumber veteriner yang relevan.
+
+Dari sisi pengembangan, Knowledge Graph dirancang secara modular agar penambahan
+penyakit atau pengetahuan baru dapat dilakukan melalui perluasan konsep dan relasi yang
+relevan tanpa harus mengubah keseluruhan arsitektur sistem. Dengan demikian knowledge
+graph diharapkan menjadi representasi pengetahuan yang terstruktur, dapat dikembangkan,
+dan mendukung proses retrieval serta penyusunan keluaran sistem secara terarah.
+
+0.2 Define source types
+
+Sumber pengetahuan untuk pembangunan Knowledge Graph diperoleh dari enam jenis
+referensi berbahasa Inggris, yaitu buku teks veteriner, atlas penyakit unggas, artikel ilmiah,
+dokumen resmi World Organisation for Animal Health (WOAH), dokumen Food and
+Agriculture Organization (FAO), dan Merck Veterinary Manual. Buku teks veteriner
+digunakan untuk memperoleh pengetahuan dasar mengenai karakteristik penyakit,
+patogenesis, tanda klinis, lesi, dan diagnosis diferensial. Atlas penyakit unggas digunakan
+sebagai referensi visual untuk memperoleh gambar dan deskripsi gejala klinis maupun
+perubahan patologis. Artikel ilmiah digunakan untuk melengkapi pengetahuan berdasarkan
+hasil penelitian dan kajian ilmiah terkait penyakit ayam petelur. Dokumen WOAH digunakan
+sebagai acuan standar dan terminologi veteriner, sedangkan dokumen FAO digunakan untuk
+memperoleh informasi mengenai manajemen peternakan, pencegahan, biosecurity, dan
+pengendalian penyakit. Merck Veterinary Manual digunakan sebagai referensi klinis
+tambahan yang menyediakan informasi mengenai penyakit dan manajemen kesehatan hewan.
+
+Penelusuran literatur ilmiah dilakukan melalui PubMed, Google Scholar, dan FAO. Setiap
+dokumen dipertimbangkan berdasarkan relevansi terhadap ruang lingkup penelitian,
+kredibilitas penerbit atau institusi, kompetensi penulis atau penyusun, serta kemutakhiran
+informasi. Pengetahuan yang diperoleh dari berbagai sumber digunakan secara komplementer
+sesuai dengan jenis informasi yang direpresentasikan dalam Knowledge Graph. Setiap
+informasi yang diekstraksi dicatat keterkaitannya dengan dokumen sumber dan bagian yang
+mendukungnya untuk menjaga keterlacakan bukti pengetahuan.
+
+Setiap sumber dipertimbangkan berdasarkan relevansi terhadap ruang lingkup penelitian,
+kredibilitas penerbit atau institusi, kompetensi penulis atau penyusun, serta kemutakhiran
+informasi. Pengetahuan yang diperoleh dari sumber-sumber tersebut digunakan secara
+komplementer sesuai dengan jenis informasi yang direpresentasikan dalam Knowledge
+Graph. Setiap informasi yang diekstraksi juga dicatat keterkaitannya dengan sumber asal
+untuk menjaga keterlacakan bukti pengetahuan.
+
+Tabel 3.x. Jenis dan Pemanfaatan Sumber Pengetahuan
+
+
+   Jenis sumber          Informasi yang diekstraksi                Fungsi dalam KG
+
+
+                      Patogenesis, tanda klinis, lesi,
+Buku teks veteriner                                      Pengetahuan klinis dasar
+                      diagnosis diferensial, terminologi
+
+
+                      Gambar, caption, gejala visual,
+Atlas penyakit                                             Bukti visual dan referensi validasi
+                      lesi, organ terdampak, konteks
+unggas                                                     temuan VLM
+                      gambar
+
+
+                      Temuan penelitian, manifestasi
+                                                           Bukti ilmiah spesifik dan
+Artikel ilmiah        klinis, faktor risiko, lingkungan,
+                                                           pengayaan pengetahuan
+                      koinfeksi, mitigasi
+                      Definisi penyakit, etiologi, standar
+                                                           Acuan standar veteriner
+Dokumen WOAH          diagnosis, surveilans, terminologi,
+                                                           internasional
+                      biosecurity
+
+
+                      Manajemen peternakan,
+                      pencegahan, biosecurity,           Pengetahuan manajemen dan
+Dokumen FAO
+                      pengendalian penyakit, konteks     lingkungan
+                      produksi
+
+
+                      Tanda klinis, patogenesis,
+Merck Veterinary
+                      diagnosis, faktor risiko,          Referensi klinis tambahan
+Manual
+                      pencegahan, pengendalian
+
+
+
+
+0.3 Define corpus inclusion/exclusion criteria
+
+Kriteria inklusi dan eksklusi ditetapkan untuk menentukan kelayakan dokumen yang
+digunakan sebagai sumber pengetahuan dalam pembangunan Knowledge Graph. Penetapan
+kriteria mengacu pada kerangka Population, Concept, and Context (PCC) dari Joanna Briggs
+Institute (JBI). Komponen Population dibatasi pada ayam petelur, sedangkan literatur yang
+membahas ayam secara umum atau broiler dapat digunakan apabila informasi penyakit yang
+disajikan relevan dan dapat diterapkan pada ayam petelur. Komponen Concept mencakup
+pengetahuan mengenai lima penyakit target beserta patogenesis, tanda klinis, temuan visual,
+lesi, faktor risiko, faktor lingkungan, transmisi, serta tindakan inspeksi dan pengelolaan
+penyakit. Sementara itu, komponen Context mencakup pengetahuan veteriner yang
+mendukung inspeksi awal dan pengelolaan kesehatan ayam petelur.
+
+Dokumen yang dipertimbangkan harus membahas setidaknya satu penyakit target atau
+konsep pengetahuan yang relevan, memiliki identitas dan metadata yang dapat diverifikasi,
+diterbitkan dalam bahasa Inggris, serta tersedia secara open access. Jenis dokumen yang
+diterima meliputi buku teks veteriner, atlas penyakit unggas, artikel ilmiah, dokumen resmi
+WOAH dan FAO, serta Merck Veterinary Manual. Khusus artikel jurnal, publikasi dibatasi
+pada periode 2021–2026, sedangkan sumber lainnya dinilai berdasarkan relevansi dan
+validitas informasinya tanpa batas tahun publikasi yang seragam.
+
+Penyaringan dilakukan melalui pemeriksaan judul dan abstrak, dilanjutkan dengan penilaian
+teks lengkap berdasarkan kriteria yang telah ditetapkan. Dokumen yang tidak memenuhi
+kriteria dikeluarkan dari korpus, sedangkan dokumen yang relevansinya belum dapat
+dipastikan ditinjau kembali sebelum keputusan akhir. Setiap keputusan penyaringan beserta
+alasan eksklusi dicatat untuk menjaga transparansi dan keterlacakan proses seleksi literatur.
+ Kriteria Inklusi                               Kriteria Eksklusi
+
+ Dokumen membahas setidaknya satu               Dokumen tidak membahas penyakit target,
+ penyakit target atau patogen yang berkaitan    patogen terkait, atau konsep pengetahuan
+ dengan 5 penyakit subjek                       yang relevan dengan penelitian
+
+ Dokumen memuat informasi yang relevan          Dokumen hanya membahas populasi atau
+ dengan konsep penelitian, seperti              spesies yang tidak relevan dengan ayam
+ patogenesis, tanda klinis, temuan visual,      petelur dan tidak memiliki dasar yang
+ lesi, faktor risiko, faktor lingkungan,        memadai untuk menerapkan
+ transmisi, inspeksi, pencegahan, mitigasi,     pengetahuannya pada ayam petelur.
+ atau pengelolaan penyakit.
+
+ Dokumen membahas ayam petelur atau             Dokumen merupakan duplikasi dari sumber
+ pengetahuan veteriner mengenai ayam yang       lain yang telah tercatat dalam korpus.
+ relevan dan dapat diterapkan pada ayam
+ petelur.
+
+ Dokumen memiliki identitas dan metadata       Identitas, metadata, penerbit, atau institusi
+ yang dapat diverifikasi, seperti penulis atau penerbit dokumen tidak dapat diverifikasi.
+ institusi, judul, penerbit, DOI, PMID, ISBN,
+ atau URL resmi, serta bagian informasi
+ yang dapat ditelusuri.
+
+ Dokumen tersedia secara open access            Dokumen tidak tersedia secara open access
+ sehingga teks lengkap dapat diakses secara     atau teks lengkapnya tidak dapat diakses
+ legal.                                         secara legal.
+
+Flowchart :
+
+Identification
+
+Penelusuran dokumen melalui PubMed, Google Scholar, FAO AGRIS, serta situs resmi
+penerbit dan institusi
+
+Deduplication
+
+Identifikasi dan penghapusan dokumen duplikat
+
+Title and Abstract Screening
+
+Pemeriksaan judul, abstrak, dan kesesuaian awal terhadap PCC
+
+Full-text Assessment
+
+Pemeriksaan teks lengkap berdasarkan seluruh kriteria inklusi dan eksklusi
+
+Final Literature Corpus
+Kumpulan dokumen yang memenuhi kriteria untuk Tahap 2
+
+Setiap pencarian menggunakan struktur Boolean yang terdiri dari blok penyakit, blok host,
+dan blok kategori informasi. Blok penyakit memuat nama penyakit, sinonim, dan nama
+patogen terkait. Blok host memuat istilah seperti chicken, poultry, layer, dan laying hen. Blok
+kategori informasi menyesuaikan tujuan pencarian. Strategi pencarian dirancang per penyakit
+target dan dikategorikan berdasarkan jenis informasi yang dibutuhkan oleh sistem, meliputi
+gejala klinis, biosekuriti, mitigasi, dan koinfeksi.
+
+Secara umum, setiap query mengikuti pola:
+
+text
+
+(DISEASE_BLOCK)
+
+AND (HOST_BLOCK)
+
+AND (CATEGORY_BLOCK)
+
+[perlu define ekstraksi kategori nya apa saja, bukan per sumber tapi keseluruhan]
+
+Tahap 2: Knowledge Acquisition and Curation
+
+Pengumpulan pengetahuan dilakukan melalui ekstraksi informasi dari dokumen yang telah
+lolos proses kurasi pada tahap sebelumnya. Proses ekstraksi menggunakan large language
+model (LLM) dengan pendekatan prompt-based information extraction untuk
+mengidentifikasi klaim yang dinyatakan secara eksplisit dalam teks. Pendekatan ini
+memisahkan proses ekstraksi informasi dari penetapan skema dan pemetaan relasi ke dalam
+Knowledge Graph, sebagaimana pendekatan bertahap dalam konstruksi KG berbasis LLM
+(Zhang & Soh, 2024).
+
+Penelusuran dilakukan dengan memeriksa daftar isi, indeks, judul bab dan subbab, serta
+bagian lain seperti tabel, gambar, dan keterangan gambar (figure captions). Pencarian juga
+menggunakan nama penyakit, sinonim, singkatan, nama patogen, dan istilah yang berkaitan
+dengan karakteristik penyakit. Bagian relevan kemudian disimpan dengan identitas sumber,
+judul bagian, nomor halaman, serta identitas paragraf, tabel, atau gambar untuk
+mempertahankan keterlacakan informasi.
+
+Untuk gambar yang relevan, peneliti mencatat identitas gambar, sumber, halaman, caption,
+konteks pembahasan, dan jenis gambar. Gambar disimpan sebagai material visual beserta
+metadata dan informasi hak penggunaannya. Pada tahap ini, gambar tidak diproses oleh LLM
+ekstraktor teks untuk menghasilkan temuan visual. Ekstraksi karakteristik visual dari gambar
+dilakukan secara terpisah menggunakan VLM pada tahap pengembangan model visual.
+
+Ekstraksi pengetahuan dilakukan menggunakan dua LLM yang bekerja secara independen.
+LLM pertama dijalankan secara lokal (local model), sedangkan LLM kedua diakses melalui
+layanan Application Programming Interface (API). Kedua model menerima paragraf sumber
+yang sama, instruksi ekstraksi, dan skema keluaran yang sama. Hasil ekstraksi dari satu
+model tidak diberikan kepada model lainnya sehingga masing-masing menghasilkan ekstraksi
+berdasarkan pemahamannya sendiri terhadap sumber.
+
+Ekstraksi menggunakan pendekatan prompt-based structured information extraction. Kedua
+model diarahkan untuk mengidentifikasi klaim pengetahuan yang dinyatakan secara eksplisit
+dalam teks, kemudian menyusunnya menjadi klaim atomik beserta entitas, kandidat relasi,
+kategori pengetahuan, dan kutipan asli (verbatim quote) sebagai bukti. Kategori pengetahuan
+yang menjadi target ekstraksi meliputi identitas penyakit dan patogen, patogenesis, tanda
+klinis, temuan visual yang dijelaskan dalam teks, lesi, lokasi anatomis, faktor risiko dan
+lingkungan, penularan, hubungan antarkondisi, metode diagnosis dan inspeksi, serta
+pencegahan dan pengendalian.
+
+Setiap klaim harus mempertahankan makna dan tingkat kepastian yang digunakan oleh
+sumber. Model tidak diperbolehkan menambahkan pengetahuan eksternal, menyimpulkan
+hubungan sebab-akibat yang tidak dinyatakan secara eksplisit, atau menggeneralisasi temuan
+dari broiler menjadi karakteristik khusus ayam petelur. Ekstraksi juga dibatasi pada klaim
+afirmatif. Pernyataan negatif dan hubungan yang dinegasikan tidak dimasukkan sebagai
+kandidat pengetahuan, sedangkan ketiadaan informasi tidak ditafsirkan sebagai bukti negatif.
+Jika paragraf tidak memuat klaim afirmatif yang relevan, model mengembalikan status
+no_relevant_claim.
+
+Keluaran kedua model disimpan secara terpisah agar hasil asli setiap ekstraksi tetap tersedia
+untuk pemeriksaan. Metadata yang dicatat mencakup identitas model dan versinya,
+konfigurasi pemrosesan, versi prompt, waktu ekstraksi, identitas sumber, serta identitas
+paragraf. Pencatatan tersebut diperlukan untuk mendukung keterlacakan dan pengulangan
+proses ekstraksi.
+
+c. Perbandingan hasil ekstraksi menggunakan kode dan LLM judge
+
+Setelah kedua model menghasilkan keluaran, dilakukan proses perbandingan untuk
+mengidentifikasi kesesuaian dan perbedaan antarklaim. Proses ini menggunakan kombinasi
+pemeriksaan berbasis kode dan LLM ketiga sebagai consistency judge. Kode digunakan
+untuk memeriksa validitas struktur JSON, kelengkapan atribut, normalisasi format, dan
+pencocokan awal klaim berdasarkan kesamaan entitas serta kandidat relasi. Klaim yang
+identik secara struktural dapat ditandai sebagai pasangan yang cocok, sedangkan klaim yang
+berbeda atau tidak memiliki pasangan diteruskan untuk penilaian semantik.
+
+LLM ketiga bertugas membandingkan klaim yang belum dapat diputuskan melalui
+pencocokan struktural. Model ini menerima paragraf sumber, klaim dari kedua ekstraktor,
+serta kutipan bukti masing-masing klaim. Penilaian dilakukan dengan memperhatikan
+kesesuaian entitas, jenis relasi, makna klaim, modalitas atau tingkat kepastian, dan dukungan
+kutipan terhadap pernyataan yang diekstraksi. Dengan demikian, penilaian tidak hanya
+didasarkan pada kemiripan redaksi, tetapi juga pada kesetaraan makna dan kesesuaiannya
+dengan teks sumber.
+
+Untuk mengurangi kemungkinan position bias, urutan penyajian hasil ekstraksi kepada LLM
+judge diacak menggunakan teknik randomized order. Dengan demikian, hasil salah satu
+ekstraktor tidak selalu ditempatkan pada posisi pertama atau kedua dalam proses penilaian.
+Urutan yang digunakan pada setiap perbandingan dicatat dalam log agar proses penilaian
+dapat ditelusuri. Pengacakan ini digunakan sebagai upaya mitigasi bias posisi, bukan jaminan
+bahwa penilaian model sepenuhnya bebas bias. Risiko bias posisi dalam evaluasi
+berpasangan oleh LLM telah dibahas oleh Shi et al. (2025).
+
+Hasil perbandingan dikategorikan menjadi tiga status sebagai berikut.
+
+Tabel 3.x. Kategori konsistensi hasil ekstraksi
+
+
+    Status                     Kriteria                          Tindak lanjut
+
+
+           Kedua model menghasilkan klaim
+                                           Disimpan sebagai hasil yang
+no_conflic yang setara secara semantik dan
+                                           konsisten dan tetap menjadi bagian
+t          didukung oleh bukti sumber yang
+                                           dari audit sampel.
+           sesuai.
+
+
+                                                     LLM judge memberikan penjelasan
+                Terdapat perbedaan istilah, redaksi,
+minor_conf                                           perbedaan; kedua hasil dan
+                atau tingkat perincian yang tidak
+lict                                                 penjelasan disimpan untuk proses
+                mengubah makna substantif klaim.
+                                                     kurasi.
+
+
+           Terdapat perbedaan substantif pada
+major_conf entitas, jenis relasi, makna, modalitas, Diteruskan kepada peneliti untuk
+lict       konteks populasi, atau dukungan pemeriksaan terhadap teks sumber.
+           bukti.
+
+
+Klaim yang hanya dihasilkan oleh salah satu model dan tidak memiliki pasangan pada hasil
+model lainnya diperlakukan sebagai perbedaan yang memerlukan pemeriksaan peneliti.
+Kategori tersebut menunjukkan tingkat perbedaan antara hasil ekstraksi, bukan tingkat
+kebenaran klinis suatu klaim. Oleh karena itu, kesepakatan kedua ekstraktor maupun
+keputusan LLM judge tidak dianggap sebagai validasi klinis. Peneliti memeriksa hasil yang
+memiliki konflik mayor dan melakukan audit sampel terhadap hasil yang dinilai konsisten.
+Validasi klinis dan penetapan relasi final dilakukan pada tahap perancangan Knowledge
+Graph.
+
+d. Penyimpanan kandidat pengetahuan
+Hasil ekstraksi dan perbandingan disimpan dalam Candidate Knowledge Repository
+menggunakan format JSON. Setiap kandidat pengetahuan memuat identitas kandidat,
+identitas sumber dan paragraf, klaim atomik, kategori pengetahuan, entitas yang
+teridentifikasi, kandidat relasi, kutipan bukti, hasil ekstraksi masing-masing model, status
+konsistensi, serta penjelasan hasil penilaian apabila terdapat perbedaan. Informasi mengenai
+model, versi prompt, waktu ekstraksi, dan catatan pemeriksaan peneliti juga disimpan sebagai
+metadata.
+
+Keluaran tahap ini selanjutnya digunakan pada tahap perancangan Knowledge Graph untuk
+menjalani pemetaan terhadap skema KG, validasi klinis, pemeriksaan konsistensi relasi, dan
+validasi provenance. Pemisahan ekstraksi kandidat dari validasi dan integrasi KG bertujuan
+agar informasi yang dihasilkan model tidak langsung dianggap sebagai pengetahuan veteriner
+yang telah tervalidasi.
+
+Tahap 3: Knowledge Graph Construction
+
+3.1 Map repository to ontology
+
+Langkah 1 — Memeriksa skema ontologi
+
+Perancangan skema ontologi merupakan tahap awal dalam pembangunan Knowledge Graph
+(KG) yang bertujuan untuk menentukan struktur konseptual pengetahuan yang akan
+direpresentasikan di dalam sistem. Pada penelitian ini, ontologi dirancang untuk mendukung
+sistem pendukung keputusan kesehatan ayam yang meliputi diagnosis differential,
+kemungkinan koinfeksi, saran inspeksi, mitigasi dan pencegahan awal.
+
+Pendekatan yang digunakan adalah schema-based knowledge graph construction, yaitu
+pembangunan KG dengan menggunakan skema ontologi yang telah ditentukan sebagai acuan
+dalam merepresentasikan entitas dan relasi antar entitas. Perancangan dilakukan dengan
+pendekatan bottom-up, yaitu struktur kelas dan relasi disusun berdasarkan kebutuhan serta
+ruang lingkup penelitian, kemudian digunakan sebagai acuan dalam pemetaan pengetahuan
+dari sumber literatur dan data kasus. Pendekatan ini memungkinkan proses pembentukan KG
+memiliki struktur yang konsisten tanpa membatasi penambahan konsep yang relevan selama
+proses pemetaan pengetahuan. Penggunaan skema sebagai dasar pembangunan KG sejalan
+dengan pembahasan mengenai pendekatan konstruksi KG dalam Abu-Salih et al. (2023).
+
+Berdasarkan kebutuhan sistem, struktur ontologi dibagi menjadi dua lapisan pengetahuan,
+yaitu Domain Knowledge Graph dan Case Knowledge Graph. Domain KG
+merepresentasikan pengetahuan umum mengenai kesehatan ayam yang diperoleh dari
+literatur ilmiah dan sumber tepercaya. Sementara itu, Case KG merepresentasikan informasi
+spesifik mengenai kondisi kesehatan setiap individu ayam yang diperoleh dari proses
+pemantauan. Pemisahan ini dilakukan karena kedua lapisan memiliki karakteristik dan
+sumber data yang berbeda. Domain KG bersifat relatif stabil, sedangkan Case KG bersifat
+dinamis karena dapat bertambah seiring masuknya observasi baru pada ayam yang sama.
+1.1 Perancangan Domain Knowledge KG
+
+Domain Knowledge KG dirancang sebagai representasi pengetahuan yang digunakan sebagai
+dasar proses penalaran sistem. Pengetahuan yang direpresentasikan mencakup hubungan
+antara penyakit dengan patogen penyebab, tanda klinis, bagian tubuh yang berkaitan, faktor
+lingkungan, jalur penularan, vaksin, serta tindakan pencegahan dan pengendalian.
+Konsep-konsep tersebut dipilih berdasarkan kebutuhan sistem dalam menghubungkan
+informasi observasi ayam dengan pengetahuan penyakit yang diperoleh dari literatur.
+
+A. Tabel kelas Domain KG
+
+       Kelas                      Definisi                         Atribut
+
+
+                     Penyakit yang termasuk dalam canonicalName,             description,
+Disease
+                     ruang lingkup penelitian     alternativeName
+
+
+                                                       canonicalName, scientificName,
+Pathogen             Agen penyebab penyakit
+                                                       pathogenType, description
+
+
+                     Tanda klinis yang berkaitan canonicalName,       description,
+ClinicalSign
+                     dengan kondisi penyakit     alternativeName, category
+                       Bagian tubuh ayam yang berkaitan canonicalName,
+BodyPart
+                       dengan tanda klinis              anatomicalName, description
+
+
+                       Faktor yang dapat meningkatkan canonicalName,             description,
+RiskFactor
+                       risiko terjadinya penyakit     factorCategory
+
+
+EnvironmentalF Faktor lingkungan yang relevan canonicalName,                     description,
+actor          dengan kondisi kesehatan ayam measurementUnit
+
+
+TransmissionRo
+                       Jalur penularan penyakit            canonicalName, description
+ute
+
+
+                                                           canonicalName,
+                       Vaksin yang relevan        dengan
+Vaccine                                                    alternativeName,    vaccineType,
+                       penyakit atau patogen
+                                                           description
+
+
+PreventionActi Tindakan   untuk     mengurangi canonicalName,
+on             kemungkinan terjadinya penyakit actionDescription
+
+
+                       Tindakan untuk mengendalikan canonicalName,
+ControlAction
+                       penyebaran atau dampak penyakit actionDescription
+
+
+                                                           sourceID,       evidence_location,
+Provenance             Dokumen sumber pengetahuan
+                                                           activity, agent, timestamp
+
+
+Kelas   utama   pada     Domain     Knowledge     KG   meliputi      Disease,     Pathogen,
+ClinicalSign,            BodyPart,         RiskFactor,            EnvironmentalFactor,
+TransmissionRoute, Vaccine, PreventionAction, dan ControlAction.
+Kelas Disease merepresentasikan penyakit yang menjadi ruang lingkup penelitian,
+sedangkan Pathogen merepresentasikan agen penyebab penyakit. Kelas ClinicalSign
+digunakan untuk merepresentasikan tanda klinis yang berkaitan dengan penyakit, dan
+BodyPart merepresentasikan bagian tubuh yang berkaitan dengan tanda tersebut. Kelas
+RiskFactor dan EnvironmentalFactor digunakan untuk merepresentasikan faktor
+yang berkaitan dengan risiko penyakit dan kondisi lingkungan yang relevan terhadap
+kesehatan ayam.
+Selain itu, kelas TransmissionRoute digunakan untuk merepresentasikan jalur
+penularan penyakit. Kelas Vaccine merepresentasikan vaksin yang relevan dengan patogen
+atau penyakit tertentu. Sementara itu, PreventionAction dan ControlAction
+digunakan untuk membedakan tindakan pencegahan penyakit dari tindakan pengendalian
+ketika penyakit atau risiko telah ditemukan. Pemisahan kedua kelas tindakan tersebut
+bertujuan agar rekomendasi yang dihasilkan sistem memiliki konteks penggunaan yang jelas.
+
+Tabel Relasi pada Domain Knowledge KG
+
+
+No
+          Predikat             Domain                           Range
+ .
+
+
+1    causedBy            Disease              Pathogen
+
+
+2    hasClinicalSign Disease                  ClinicalSign
+
+
+3    affectsBodyPart ClinicalSign             BodyPart
+
+
+4    hasRiskFactor       Disease              RiskFactor
+
+
+     mayIncreaseRisk
+5                        EnvironmentalFactor Disease
+     Of
+
+
+     hasTransmission
+6                        Disease              TransmissionRoute
+     Route
+
+
+7    targetsPathogen Vaccine                  Pathogen
+
+
+8    helpsPrevent        PreventionAction     Disease
+
+
+9    helpsControl        ControlAction        Disease
+
+
+10 mayCoinfectWith Disease                    Disease
+     differentialWit
+11                       Disease                 Disease
+     h
+
+
+12 documentedIn          Konsep Domain KG Provenance
+
+
+Tabel ini berfungsi sebagai controlled vocabulary predikat. Artinya, relasi yang akan
+dimasukkan ke Domain KG harus dapat direpresentasikan menggunakan predikat yang
+tersedia dan memenuhi batasan Domain serta Range-nya. Relasi differentialWith dan
+mayCoinfectWith berbeda, dimana differentialWith adalah relasi yang menghubungkan
+penyakit dengan gejala klinis yang mirip, sementara mayCoinfectWith adalah kemungkinan
+infeksi sekunder dari penyakit yang ada.
+
+Untuk menjaga keterlacakan informasi, Domain Knowledge KG juga menggunakan kelas
+provenance yang merepresentasikan keterlacakan sumber pengetahuan dari dokumen, seperti
+kutipan, bagian, atau halaman yang relevan. Mekanisme ini diperlukan agar informasi yang
+digunakan dalam proses penalaran dapat ditelusuri kembali ke sumber asalnya.
+
+Seluruh hubungan pengetahuan tersebut tidak ditetapkan hanya berdasarkan asumsi atau
+keterkaitan nama konsep. Setiap klaim harus memiliki dasar bukti yang dapat ditelusuri.
+Dengan demikian, keberadaan suatu relasi dalam Domain Knowledge KG bergantung pada
+dukungan sumber literatur yang relevan.
+
+1.2 Perancangan Case Knowledge KG
+
+Case Knowledge KG dirancang untuk menyimpan informasi pemantauan kesehatan ayam
+secara individual. Unit kasus dalam penelitian ini adalah satu ekor ayam, sehingga setiap
+ayam direpresentasikan sebagai entitas Chicken yang memiliki satu atau lebih catatan
+pemantauan dalam kelas HealthCase. Pemisahan antara Chicken dan HealthCase
+memungkinkan identitas ayam tetap konsisten ketika terdapat penambahan observasi pada
+waktu yang berbeda.
+
+Table case KG
+
+
+          Kelas                       Definisi                      Atribut
+
+
+                          Identitas individu ayam yang
+Chicken                                                chickenID
+                          dipantau
+                           Catatan pemantauan kondisi
+HealthCase                                            caseID, createdAt
+                           kesehatan seekor ayam
+
+
+                                                observationID,
+                   Observasi     klinis    yang rawInputText,
+ClinicalObservatio
+                   diperoleh dari teks pengguna imageReference,
+n
+                   atau foto                    observationSource,
+                                                vlmOutput
+
+
+                                              temperatureValue,
+EnvironmentalObser Catatan kondisi lingkungan
+                                              humidityValue,
+vation             saat pemantauan
+                                              ammoniaValue
+
+
+                           Catatan nama vaksin yang rawVaccineName,
+VaccinationRecord
+                           dilaporkan telah diberikan matchingStatus
+
+
+                           Hasil   penalaran    sistem reasoningID,
+ReasoningResult            berdasarkan observasi dan reasoningSummary,
+                           pengetahuan domain          uncertaintyNote
+
+
+                                                       recommencationType
+                                                       (inspection,     prevention,
+                           Rekomendasi tindak lanjut
+Recommendation                                         control,
+                           berdasarkan hasil reasoning
+                                                       veterinery_escalation),
+                                                       recommendationText
+
+
+Kelas HealthCase berfungsi sebagai wadah yang menghubungkan berbagai informasi
+terkait kondisi ayam selama proses pemantauan. Informasi tersebut meliputi observasi klinis,
+kondisi lingkungan, catatan vaksinasi, hasil penalaran, dan rekomendasi. Observasi klinis
+direpresentasikan melalui kelas ClinicalObservation, yang dapat berasal dari
+deskripsi teks pengguna maupun hasil pengamatan visual menggunakan Vision-Language
+Model (VLM). Informasi asli dari pengguna dan hasil interpretasi model disimpan secara
+terpisah agar keluaran model tidak menggantikan data observasi awal.
+
+Pada ClinicalObservation, hasil pengamatan visual dapat disimpan sebagai fitur atau
+temuan visual, kemudian dipetakan ke konsep ClinicalSign pada Domain Knowledge
+KG apabila terdapat kesesuaian konsep yang dapat dipertanggungjawabkan. Dengan
+demikian, fitur visual hasil model tidak secara otomatis dianggap sebagai tanda klinis yang
+telah terkonfirmasi.
+Kondisi lingkungan direpresentasikan melalui kelas EnvironmentalObservation,
+yang menyimpan parameter suhu, kelembapan, dan kadar gas amonia. Informasi ini
+digunakan sebagai konteks tambahan dalam proses penalaran, bukan sebagai penentu tunggal
+suatu penyakit. Nilai yang tidak tersedia tetap diperlakukan sebagai informasi yang tidak
+diketahui dan tidak diasumsikan berada dalam kondisi normal.
+
+Informasi vaksinasi direpresentasikan melalui kelas VaccinationRecord. Data vaksinasi
+diperoleh dari nama vaksin yang dimasukkan oleh pengguna dalam bentuk teks bebas. Nama
+tersebut disimpan sebagai informasi asli, kemudian diproses untuk dicocokkan dengan entitas
+Vaccine pada Domain KG. Hasil penalaran sistem direpresentasikan melalui kelas
+ReasoningResult. Kelas ini digunakan untuk menyimpan kandidat penyakit,
+kemungkinan adanya keterkaitan koinfeksi, serta informasi pendukung dan keterbatasan hasil
+penalaran. Kandidat penyakit dihubungkan dengan entitas Disease pada Domain
+Knowledge KG melalui relasi candidateDisease. Relasi tersebut menunjukkan hasil
+inferensi sistem, bukan pernyataan bahwa ayam telah terdiagnosis penyakit tertentu.
+
+Selanjutnya, hasil penalaran dapat dihubungkan dengan kelas Recommendation untuk
+menyimpan rekomendasi tindak lanjut. Rekomendasi tersebut mencakup saran inspeksi lebih
+lanjut serta tindakan pencegahan dan pengendalian awal yang relevan. Dengan demikian,
+Case Knowledge KG tidak hanya menyimpan data observasi, tetapi juga merepresentasikan
+hasil pengolahan informasi yang dihasilkan oleh sistem.
+
+Masing-masing kelas kemudian di petakan atribut nya. Atribut berikut merupakan rancangan
+awal yang disesuaikan dengan kelas Domain KG dan informasi yang perlu diekstraksi dari
+Candidate Knowledge Repository.
+
+
+
+
+1.3 Integrasi Domain Knowledge KG dan Case Knowledge KG
+
+Kedua lapisan KG dihubungkan melalui referensi terhadap konsep yang telah didefinisikan
+dalam Domain KG. Integrasi ini memungkinkan informasi spesifik dari suatu kasus
+diinterpretasikan menggunakan pengetahuan umum yang berasal dari literatur. Sebagai
+contoh, observasi klinis yang diperoleh dari teks pengguna atau hasil interpretasi gambar
+dapat dipetakan ke entitas ClinicalSign pada Domain KG. Selanjutnya, hubungan antara
+tanda klinis dan penyakit dapat digunakan sebagai salah satu dasar dalam proses penalaran.
+
+Table relasi pada Case KG
+
+
+ No.           Predikat                Domain                       Range
+1     hasHealthCase               Chicken            HealthCase
+
+
+      hasClinicalObserva
+2                                 HealthCase         ClinicalObservation
+      tion
+
+
+      hasEnvironmentalOb
+3                                 HealthCase         EnvironmentalObservation
+      servation
+
+
+      hasVaccinationReco
+4                                 HealthCase         VaccinationRecord
+      rd
+
+
+5     hasReasoningResult HealthCase                  ReasoningResult
+
+
+6     candidateDisease            ReasoningResult    Disease (Domain KG)
+
+
+7     hasRecommendation           ReasoningResult    Recommendation
+
+
+                                  ClinicalObservatio
+8     mapsToClinicalSign                             ClinicalSign (Domain KG)
+                                  n
+
+
+9     matchedToVaccine            VaccinationRecord Vaccine (Domain KG)
+
+
+Selain itu, informasi vaksinasi yang dimasukkan pengguna dapat dicocokkan dengan entitas
+Vaccine pada Domain Knowledge KG untuk memperoleh informasi mengenai target
+patogen atau penyakit yang didukung oleh literatur. Hasil penalaran kemudian
+menghubungkan kasus dengan kandidat penyakit melalui entitas Disease yang sama pada
+Domain Knowledge KG. Dengan pendekatan ini, konsep penyakit, tanda klinis, patogen, dan
+vaksin tidak perlu dibuat ulang untuk setiap kasus karena dapat digunakan sebagai referensi
+bersama.
+
+Integrasi kedua lapisan tersebut juga memungkinkan beberapa kasus individu disimpan dalam
+satu struktur graf tanpa menggabungkan identitas atau riwayat observasinya. Setiap kasus
+tetap memiliki hubungan dengan ayam dan catatan observasinya masing-masing. Hubungan
+kemiripan antarkasus dapat dikembangkan untuk mendukung analisis lebih lanjut, tetapi
+pembentukannya perlu didasarkan pada metode pengukuran kemiripan yang ditentukan
+secara terpisah.
+
+Secara keseluruhan, rancangan ini menghasilkan struktur pengetahuan yang memisahkan
+pengetahuan umum dan informasi spesifik kasus, sekaligus memungkinkan keduanya
+digunakan secara terintegrasi dalam proses penalaran. Rancangan skema ontologi tersebut
+selanjutnya menjadi acuan dalam tahap pemetaan entitas, konsep, dan relasi dari sumber
+pengetahuan maupun data kasus.
+
+Langkah 2 — Pemetaan entitas
+
+Pemetaan entitas atau konsep merupakan tahap untuk menghubungkan kandidat entitas yang
+diperoleh dari Candidate Knowledge Repository dengan konsep kanonis yang telah
+ditentukan dalam skema ontologi. Tahap ini bertujuan untuk memastikan bahwa setiap entitas
+yang akan direpresentasikan dalam Domain KG memiliki identitas dan klasifikasi konseptual
+yang konsisten. Proses ini diperlukan karena informasi yang diperoleh dari berbagai sumber
+literatur dapat menggunakan istilah, singkatan, sinonim, atau variasi penulisan yang berbeda
+untuk merujuk pada konsep yang sama.
+
+Kandidat entitas yang digunakan pada tahap ini diperoleh dari proses ekstraksi pengetahuan
+menggunakan dua Large Language Model (LLM) secara independen. Hasil ekstraksi tersebut
+telah disimpan dalam Candidate Knowledge Repository. Hasil kedua model juga telah
+dibandingkan untuk mengidentifikasi kesesuaian maupun perbedaan semantik antar klaim.
+
+Pendekatan ini mengikuti pemisahan proses ekstraksi pada tingkat entitas dan relasi
+sebagaimana dijelaskan dalam taksonomi konstruksi Healthcare Knowledge Graph oleh
+Abu-Salih et al. (2023). Pada tingkat entitas, proses identifikasi dan penghubungan entitas
+dapat melibatkan Named Entity Recognition (NER), Named Entity Disambiguation (NED),
+dan Named Entity Linking (NEL). NER digunakan untuk mengidentifikasi entitas yang
+disebutkan dalam teks, NED untuk menentukan makna entitas berdasarkan konteks,
+sedangkan NEL untuk menghubungkan entitas yang telah diidentifikasi dengan representasi
+entitas yang sesuai dalam Knowledge Graph. Dalam penelitian ini, identifikasi kandidat
+entitas telah dilakukan pada tahap ekstraksi berbasis LLM, sehingga proses pemetaan
+difokuskan pada normalisasi, disambiguasi, klasifikasi, dan penghubungan kandidat entitas
+terhadap konsep kanonis dalam ontologi (Abu-Salih et al., 2023).
+2.1 Identifikasi Kandidat Entitas dari Repository
+
+Proses diawali dengan mengambil kandidat entitas yang tersimpan dalam Candidate Knowledge
+Repository. Kandidat tersebut diperoleh dari klaim pengetahuan yang diekstraksi dari dokumen
+literatur dan dikelompokkan berdasarkan kategori pengetahuan.
+
+Setiap kandidat entitas tetap mempertahankan istilah asli (surface form) sebagaimana ditemukan pada
+sumber, termasuk konteks kalimat atau paragraf, identitas dokumen, dan bukti yang mendukung
+kemunculannya. Penyimpanan istilah asli diperlukan agar proses normalisasi tidak menghilangkan
+informasi kontekstual yang dapat mempengaruhi interpretasi entitas. Selain itu, kandidat yang
+dihasilkan oleh masing-masing model tetap dapat ditelusuri ke hasil ekstraksi asalnya.
+
+Pada tahap ini, kandidat yang memiliki kesamaan penulisan dapat dikelompokkan untuk mengurangi
+duplikasi awal. Namun, pengelompokan tersebut belum dianggap sebagai keputusan bahwa seluruh
+kandidat merujuk pada entitas yang sama.
+
+Setiap kandidat diperiksa berdasarkan bentuk istilah (surface form), konteks kalimat, sumber
+dokumen, dan bukti kutipan yang menyertainya.
+
+Proses identifikasi menggunakan pendekatan dictionary-based dan rule-based entity recognition
+dengan memanfaatkan daftar istilah (gazetteer) yang disusun berdasarkan kelas pada ontologi di
+langkah sebelumnya. Implementasi menggunakan library spaCy, khususnya PhraseMatcher dan
+EntityRuler, untuk mencocokkan istilah serta memberikan label berdasarkan kategori entitas.
+
+Kandidat yang tidak ditemukan dalam daftar istilah tetap dipertahankan untuk ditinjau lebih lanjut
+sehingga variasi istilah atau konsep baru tidak langsung terabaikan. Hasil tahap ini berupa daftar
+kandidat entitas yang telah diperiksa dan diklasifikasikan berdasarkan tipe entitas dalam ontologi.
+
+2.2 Normalisasi Entitas (Entity Normalization)
+Normalisasi dilakukan untuk menyeragamkan variasi penulisan, singkatan, dan bentuk istilah yang
+merujuk pada konsep yang sama. Proses ini menggunakan pendekatan text preprocessing dan
+pencocokan istilah berdasarkan kamus sinonim.
+
+Normalisasi dilakukan melalui pembersihan karakter, penyeragaman huruf, penghapusan spasi
+berlebih, perluasan singkatan, serta pencocokan istilah dengan daftar sinonim. Implementasi
+menggunakan Python dengan bantuan library Regex, Pandas, dan RapidFuzz untuk mendukung
+pemrosesan teks serta pencocokan istilah berdasarkan kemiripan karakter.
+
+Istilah asli tetap disimpan sebagai surface form untuk mempertahankan keterlacakan terhadap
+dokumen sumber. Hasil normalisasi digunakan sebagai masukan untuk proses disambiguasi dan
+pemetaan konsep.
+
+2.3 Disambiguasi Entitas (Named Entity Disambiguation)
+
+Disambiguasi dilakukan untuk menentukan makna suatu entitas berdasarkan konteks penggunaannya
+dalam dokumen. Tahap ini diperlukan karena suatu istilah dapat memiliki lebih dari satu makna atau
+digunakan untuk merujuk pada konsep yang berbeda.
+
+Proses disambiguasi dilakukan dengan membandingkan konteks kalimat atau paragraf kandidat
+dengan definisi dan karakteristik konsep yang relevan. Referensi terminologi serta literatur veteriner
+digunakan sebagai dasar untuk memeriksa kesesuaian makna.
+
+Untuk membantu pencarian dan pemeringkatan kandidat konsep, dapat digunakan pendekatan
+semantic similarity menggunakan model text embedding biomedis, seperti SapBERT. Representasi
+vektor istilah dan definisi konsep dibandingkan menggunakan cosine similarity. Skor kemiripan
+digunakan sebagai indikator awal untuk menentukan kandidat konsep yang relevan, bukan sebagai
+dasar tunggal penetapan makna.
+
+Kandidat yang memiliki lebih dari satu kemungkinan makna atau tidak memiliki bukti kontekstual
+yang memadai ditandai sebagai ambigu dan diteruskan ke proses peninjauan peneliti.
+
+B. Tabel keputusan pemetaan entitas
+
+Tabel ini digunakan untuk membuat proses pemetaan dapat diperiksa dan diulang.
+
+
+   Status pemetaan                     Kondisi                              Tindakan
+
+
+                        Kandidat    identik   dengan    konsep Hubungkan        dengan     konsep
+exact_match
+                        kanonis                                tersebut
+
+
+                        Kandidat merupakan sinonim dari Hubungkan dengan konsep yang
+synonym_match
+                        konsep kanonis                  sama dan simpan sinonim
+                        Perbedaan    hanya    pada   variasi
+normalized_matc
+                        penulisan atau singkatan yang telah Hubungkan setelah normalisasi
+h
+                        diverifikasi
+
+
+                        Kandidat memiliki lebih dari satu
+ambiguous                                                 Tinjau konteks dan sumber
+                        kemungkinan makna
+
+
+                                                 Periksa apakah dapat dipetakan
+broader_or_narr Kandidat memiliki cakupan konsep
+                                                 melalui hubungan hierarkis yang
+ower            lebih luas atau lebih spesifik
+                                                 sesuai
+
+
+                        Belum ditemukan konsep kanonis Simpan sebagai kandidat belum
+unmapped
+                        yang sesuai                    terpetakan
+
+
+                        Kandidat tidak relevan, salah ekstraksi,
+rejected                                                         Catat alasan penolakan
+                        atau tidak didukung konteks
+
+
+
+
+2.4 Pengaitan Entitas dengan Konsep Kanonis (Named Entity Linking)
+
+Setelah makna entitas ditentukan, tahap berikutnya adalah menghubungkan kandidat entitas dengan
+konsep kanonis dalam Canonical Entity Registry. Registry tersebut dibangun secara bertahap
+berdasarkan hasil normalisasi, disambiguasi, definisi literatur, serta referensi terminologi yang
+relevan.
+
+Pengaitan dilakukan melalui pencocokan langsung terhadap label kanonis dan daftar sinonim. Apabila
+tidak ditemukan kecocokan, digunakan pencocokan berbasis kemiripan teks dan semantic similarity
+untuk memperoleh kandidat konsep yang paling relevan.
+
+Setiap kandidat kemudian dihubungkan dengan identitas konsep kanonis (canonical entity ID) dan
+kelas ontologi yang sesuai. Apabila tidak ditemukan konsep yang tepat, kandidat diberi status belum
+terpetakan (unmapped) atau ambigu (ambiguous) untuk diperiksa lebih lanjut. Kandidat yang terbukti
+merupakan konsep baru dapat ditambahkan ke registry setelah melalui validasi peneliti dan
+pemeriksaan kesesuaiannya dengan ontologi.
+
+2.5 Validasi Hasil pemetaan entitas
+
+Hasil pengujian setiap proses dicatat dalam matriks evaluasi berikut.
+
+
+       Proses                   Metrik                          Tujuan pengukuran
+NER                  Precision                    Ketepatan mention yang berhasil ditemukan
+
+
+NER                  Recall                       Kelengkapan deteksi mention
+
+
+NER                  F1-score                     Keseimbangan Precision dan Recall
+
+
+Candidate
+                     Recall@k                     Ketersediaan konsep acuan dalam kandidat
+Generation
+
+
+Selain nilai agregat, hasil pengujian dianalisis berdasarkan kelas entitas, seperti Disease, Pathogen,
+ClinicalSign, dan kelas lainnya. Analisis ini digunakan untuk mengidentifikasi kategori yang memiliki
+tingkat kesalahan lebih tinggi serta menentukan kebutuhan perbaikan pada kamus sinonim, aturan
+normalisasi, dan proses disambiguasi.
+
+Hasil evaluasi menjadi dasar untuk menetapkan kualitas Entity Mapping Registry sebelum digunakan
+pada pemetaan relasi. Entitas dengan status ambiguous, unmapped, atau rejected tidak
+diperlakukan sebagai entitas kanonis yang telah tervalidasi.
+
+Langkah 3 — Pemetaan relasi
+
+Pemetaan relasi dilakukan untuk mengubah hubungan semantik di Candidate Knowledge
+Repository menjadi triple yang sesuai dengan skema ontologi Domain KG. Setiap relasi
+direpresentasikan dalam bentuk Subject-Predicate-Object (SPO), yaitu pasangan entitas yang
+dihubungkan oleh suatu predikat. Metode ini mengikuti representasi pembuatan knowledge
+graph yang digunakan oleh Zhang et al. (2026) pada penelitian FARM dan ELSA Knowledge
+Graphs oleh Kalidas et al. (2025).
+
+Berbeda dari pendekatan open relation extraction yang memungkinkan pembentukan jenis
+relasi secara bebas, penelitian ini menerapkan ontology-constrained relation extraction and
+mapping. Pendekatan tersebut membatasi hasil ekstraksi pada 12 predikat yang telah
+didefinisikan dalam skema ontologi pada Langkah 1. Dengan demikian, proses pada tahap ini
+mencakup identifikasi kandidat relasi dari teks, ekstraksi frasa hubungan, pemetaan ke
+predikat ontologi, serta validasi triple.
+
+Ekstraksi relasi menggunakan pendekatan local relation extraction, yaitu mengidentifikasi
+hubungan antar entitas berdasarkan konteks kalimat atau klausa. Pendekatan ini sesuai
+dengan taksonomi Abu-Salih et al. (2023), yang membedakan strategi ekstraksi relasi lokal
+dan global. Implementasi menggunakan pemrosesan sintaksis melalui dependency parsing
+untuk memperoleh hubungan antar mention dan Shortest Dependency Path (SDP) sebagai
+representasi jalur sintaksis yang menghubungkan dua entitas. Penggunaan SDP didukung
+oleh penelitian Enayati dan Vucetic (2024), yang menunjukkan manfaat informasi
+dependency path dalam ekstraksi relasi biomedis, khususnya pada kondisi data berlabel
+terbatas.
+
+
+
+3.1 Identifikasi Kandidat Relasi
+
+Input pada tahap ini berupa klaim pengetahuan dan bukti kalimat atau paragraf yang
+tersimpan dalam Candidate Knowledge Repository, serta Entity Mapping Registry dari
+Langkah 2. Entity Mapping Registry digunakan untuk memperoleh identitas kanonis dari
+mention entitas yang terdapat dalam kalimat. Dengan demikian, proses pemetaan entitas tidak
+dilakukan kembali pada tahap ini.
+
+Identifikasi kandidat relasi dilakukan melalui tahapan berikut.
+
+   1.​ Pengambilan konteks bukti. Sistem mengambil kalimat atau paragraf asli yang
+       menjadi dasar suatu klaim dari Candidate Knowledge Repository. Identitas dokumen
+       dan lokasi bukti tetap dipertahankan.
+   2.​ Pengenalan mention entitas. Mention entitas pada konteks bukti dicocokkan dengan
+       hasil Entity Mapping Registry. Setiap mention yang berhasil dicocokkan memperoleh
+       identitas entitas kanonis.
+   3.​ Pembentukan pasangan kandidat. Entitas yang muncul dalam kalimat atau klausa
+       yang sama dipertimbangkan sebagai pasangan kandidat relasi. Jika Candidate
+       Knowledge Repository telah menyimpan pasangan entitas dalam suatu klaim,
+       pasangan tersebut digunakan sebagai kandidat awal dan diperiksa kembali terhadap
+       kalimat sumber.
+   4.​ Dependency parsing. Kalimat diproses menggunakan parser bahasa pada spaCy
+       untuk membentuk struktur ketergantungan sintaksis antarkata. Struktur ini digunakan
+       untuk mengetahui hubungan gramatikal antara mention entitas.
+   5.​ Ekstraksi jalur ketergantungan. Sistem mengambil Shortest Dependency Path yang
+       menghubungkan kepala kata (head token) dari mention subjek dan objek. Kata atau
+       frasa yang berada pada jalur tersebut, termasuk preposisi, kata kerja, negasi, dan
+       modalitas yang relevan, digunakan sebagai petunjuk awal hubungan semantik.
+
+Sebagai contoh, kalimat:
+
+      Disease A is caused by Pathogen B.
+
+memuat dua mention entitas, yaitu Disease A dan Pathogen B. Setelah kedua mention
+dicocokkan dengan Entity Mapping Registry, diperoleh identitas kanonis D001 dan P004.
+Dependency parsing kemudian digunakan untuk mengidentifikasi hubungan sintaksis antara
+kedua mention. Frasa is caused by diambil sebagai kandidat frasa relasi.
+
+Hasil identifikasi disimpan dalam struktur kandidat berikut:
+[​
+r_i=(m_{s_i},q_i,m_{o_i},c_i)​
+]
+
+Keterangan:
+
+   ●​ (m_{s_i}): mention entitas pertama.
+   ●​ (q_i): frasa relasi yang ditemukan dari konteks kalimat.
+   ●​ (m_{o_i}): mention entitas kedua.
+   ●​ (c_i): konteks kalimat atau bukti sumber.
+
+Representasi tersebut belum menjadi triple kanonis karena frasa relasi dan arah semantiknya
+masih perlu dipetakan terhadap definisi predikat ontologi.
+
+Pasangan entitas tidak langsung dianggap memiliki relasi hanya karena muncul dalam
+dokumen yang sama. Pasangan yang tidak memiliki petunjuk sintaksis atau semantik yang
+mendukung hubungan tidak dimasukkan sebagai kandidat relasi. Strategi ini digunakan untuk
+mengurangi pasangan entitas yang tidak relevan.
+
+3.2 Pemetaan Relasi ke Predikat Ontologi
+
+Setelah kandidat pasangan entitas diperoleh, sistem menentukan makna hubungan
+berdasarkan frasa relasi dan konteks kalimat. Proses ini dilakukan dengan menggabungkan
+pola leksikal dan pola sintaksis (lexical and dependency patterns).
+
+Penelitian ini menggunakan pendekatan berbasis aturan (rule-based relation extraction)
+dengan memanfaatkan fitur dependency parsing. Pendekatan tersebut dipilih karena predikat
+Domain KG telah ditentukan sebelumnya dan jumlah jenis relasinya terbatas. Selain itu,
+penggunaan pola leksikal dan struktur sintaksis merupakan salah satu pendekatan yang telah
+digunakan dalam ekstraksi relasi biomedis, seperti dijelaskan dalam kajian metode relation
+extraction oleh Enayati dan Vucetic (2024) serta penelitian RelEx oleh Fundel et al. (2007).
+
+Implementasi dilakukan melalui komponen berikut:
+
+   1.​ Predicate Lexicon. Kamus frasa atau kata pemicu relasi yang disusun berdasarkan
+       definisi 12 predikat dalam ontologi.
+   2.​ Dependency Pattern. Pola ketergantungan sintaksis yang digunakan untuk
+       mengidentifikasi hubungan antara mention entitas dan frasa relasi.
+   3.​ Semantic Direction Mapping. Aturan untuk menentukan posisi entitas sebagai
+       subject dan object sesuai makna predikat ontologi, bukan semata-mata berdasarkan
+       posisi gramatikal dalam kalimat.
+   4.​ Negation and Modality Check. Pemeriksaan terhadap kata negasi dan modalitas
+       untuk mencegah pembentukan fakta yang bertentangan dengan makna kalimat.
+
+Kamus awal frasa relasi disusun berdasarkan definisi predikat dan variasi ungkapan yang
+ditemukan dalam dokumen literatur. Contoh pola awal ditunjukkan pada tabel berikut.
+  Predikat ontologi    Contoh frasa atau petunjuk relasi               Arah semantik
+
+
+                      caused by, is caused by, etiological
+causedBy                                                   Disease → Pathogen
+                      agent of
+
+
+                      presents with,      characterized     by,
+hasClinicalSign                                                   Disease → ClinicalSign
+                      manifested by
+
+
+affectsBodyPart lesions in, affects, involves                     ClinicalSign → BodyPart
+
+
+hasRiskFactor         risk factor for, predisposes to             Disease → RiskFactor
+
+
+mayIncreaseRisk increases risk of, associated with EnvironmentalFactor                      →
+Of              increased risk of                  Disease
+
+
+hasTransmission                                                   Disease                   →
+                      transmitted via, spread through
+Route                                                             TransmissionRoute
+
+
+targetsPathogen vaccine against, targets                          Vaccine → Pathogen
+
+
+                      prevents, helps      prevent,     reduces PreventionAction            →
+helpsPrevent
+                      incidence of                              Disease
+
+
+helpsControl          controls, helps control, mitigates          ControlAction → Disease
+
+
+mayCoinfectWith coinfected with, co-infection with                Disease ↔ Disease
+
+
+differentialWit differential diagnosis, differential for,
+                                                          Disease ↔ Disease
+h               distinguish from
+
+
+Tabel tersebut merupakan kamus pola awal, bukan daftar seluruh variasi bahasa yang
+mungkin ditemukan. Pengembangan pola dilakukan dengan memeriksa variasi ungkapan
+pada dokumen literatur dan memastikan kesesuaiannya dengan definisi predikat ontologi.
+Sebagai contoh, kalimat:
+
+      Pathogen B causes Disease A.
+
+memiliki struktur gramatikal yang menempatkan Pathogen               B sebagai subjek dan
+Disease A sebagai objek. Namun, definisi predikat causedBy pada ontologi memiliki
+domain Disease dan range Pathogen. Oleh karena itu, sistem harus melakukan normalisasi
+peran semantik sehingga triple yang dihasilkan tetap:
+
+[​
+(D001,\texttt{causedBy},P004)​
+]
+
+Contoh ini menunjukkan bahwa arah triple tidak selalu mengikuti urutan subjek dan objek
+gramatikal dalam kalimat. Penentuan arah dilakukan berdasarkan makna hubungan dan
+batasan domain-range predikat.
+
+Pemeriksaan negasi dan modalitas juga dilakukan sebelum pemetaan diterima. Sebagai
+contoh, kalimat yang menyatakan tidak terdapat bukti hubungan kausal tidak boleh dipetakan
+menjadi fakta causedBy. Demikian pula, pernyataan mengenai kemungkinan peningkatan
+risiko harus dipertahankan sebagai hubungan probabilistik atau potensial dan tidak diubah
+menjadi hubungan kausal yang pasti.
+
+Predikat documentedIn tidak diekstraksi sebagai hubungan semantik antar konsep dari
+kalimat. Relasi tersebut dibentuk melalui pengaitan fakta dengan sumber literatur pada proses
+pemetaan provenance di Langkah 4. Dengan demikian, ekstraksi relasi pada bagian ini
+difokuskan pada hubungan pengetahuan dalam domain kesehatan unggas.
+
+Apabila frasa relasi tidak cocok dengan pola yang tersedia atau memiliki lebih dari satu
+interpretasi, kandidat diberi status ambiguous atau unmapped. Kandidat tersebut tidak
+dipaksakan masuk ke salah satu predikat. Peninjauan dilakukan dengan memeriksa konteks
+kalimat, definisi predikat, serta bukti literatur.
+
+3.3 Pembentukan dan Validasi Triple Kanonis
+
+Setelah frasa relasi dipetakan ke predikat ontologi, sistem membentuk triple kanonis
+menggunakan identitas entitas dari Entity Mapping Registry.
+
+Skema ontologi Domain KG dinyatakan sebagai :
+
+[​
+\mathcal{O}_D=(C_D,P_D,dom,ran)​
+]
+dengan (C_D) merupakan himpunan kelas, (P_D) merupakan himpunan predikat, sedangkan
+(dom(p)) dan (ran(p)) masing-masing menunjukkan kelas subjek dan objek yang
+diperbolehkan untuk suatu predikat.
+
+Dalam penelitian ini, himpunan predikat yang diperbolehkan adalah:
+
+[​
+P_D={p_1,p_2,\ldots,p_{12}}​
+]
+
+Setiap kandidat relasi dipetakan menjadi triple:
+
+[​
+\hat{t}_i=(\hat{s}_i,\hat{p}_i,\hat{o}_i)​
+]
+
+dengan (\hat{s}_i) dan (\hat{o}_i) merupakan ID entitas kanonis dari Entity Mapping
+Registry, sedangkan (\hat{p}_i) merupakan predikat kanonis hasil pencocokan frasa relasi
+dengan Predicate Lexicon dan pola sintaksis.
+
+Triple yang terbentuk selanjutnya melalui tiga pemeriksaan:
+
+   1.​ Validasi entitas. Memastikan subject dan object telah memiliki ID kanonis dan tidak
+       menggunakan entitas berstatus ambiguous, unmapped, atau rejected.
+   2.​ Validasi tipe dan arah relasi. Memastikan tipe kelas subject dan object sesuai
+       dengan domain dan range predikat pada ontologi.
+   3.​ Validasi bukti dan konteks. Memastikan frasa relasi benar-benar didukung oleh
+       kalimat sumber, tidak bertentangan dengan negasi atau modalitas, dan tidak
+       mengubah makna hubungan yang dinyatakan dalam literatur.
+
+Sebagai contoh, predikat causedBy memiliki domain Disease dan range Pathogen. Oleh
+karena itu, triple hanya dapat diterima apabila entitas subject berasal dari kelas Disease dan
+object berasal dari kelas Pathogen. Triple dengan arah sebaliknya tidak diterima untuk
+predikat tersebut.
+
+Hasil   validasi   dicatat   dengan    status      valid,   invalid,    ambiguous,       atau
+insufficient_evidence. Triple berstatus valid dapat diteruskan ke proses
+pembentukan Domain KG, sedangkan triple dengan status lainnya disimpan dalam log
+pemeriksaan untuk ditinjau lebih lanjut.
+
+3.4 Evaluasi Hasil Pemetaan Relasi
+
+Evaluasi dilakukan untuk mengukur ketepatan ekstraksi relasi dan pemetaan predikat
+ontologi. Data acuan dibentuk melalui anotasi memuat identitas entitas subject dan object,
+jenis predikat, arah hubungan, serta bukti kalimat yang mendukung triple.
+Evaluasi menggunakan exact triple matching. Suatu triple dihitung sebagai benar apabila
+ketiga komponennya sesuai dengan anotasi acuan, yaitu identitas subject, predikat, dan
+identitas object. Untuk predikat simetris, perbedaan urutan pasangan entitas dinormalisasi
+sebelum proses perbandingan.
+
+Pengukuran menggunakan Precision, Recall, dan F1-score:
+
+[​
+Precision=\frac{TP}{TP+FP}​
+]
+
+[​
+Recall=\frac{TP}{TP+FN}​
+]
+
+[​
+F1=2\times\frac{Precision\times Recall}{Precision+Recall}​
+]
+
+Keterangan:
+
+   ●​ TP: jumlah triple hasil sistem yang tepat pada subject, predicate, dan object.
+   ●​ FP: jumlah triple hasil sistem yang tidak sesuai dengan anotasi acuan.
+   ●​ FN: jumlah triple pada anotasi acuan yang tidak berhasil dihasilkan oleh sistem.
+
+Evaluasi dilakukan secara keseluruhan dan per jenis predikat. Evaluasi per predikat
+diperlukan untuk mengetahui hubungan yang paling sering mengalami kesalahan pemetaan,
+misalnya kesalahan membedakan causedBy dengan hubungan asosiasi, atau kesalahan
+membedakan mayCoinfectWith dengan differentialWith.
+
+Selain itu, hasil evaluasi dapat dilengkapi dengan pemeriksaan manual terhadap sampel triple
+untuk memastikan bahwa triple yang sesuai secara struktur juga benar secara semantik dan
+didukung oleh bukti literatur.
+
+Pendekatan ini berbeda dari evaluasi relation existence identification pada FARM (Zhang et
+al., 2026), yang menilai keberadaan hubungan antarpasangan entitas tanpa membedakan jenis
+predikat. Karena penelitian ini menggunakan 12 predikat ontologi yang telah ditetapkan,
+evaluasi exact triple matching lebih sesuai untuk mengukur ketepatan hasil pemetaan relasi.
+
+Langkah 4 — Pemetaan atribut dan provenance
+
+
+4.1 Pemetaan Atribut
+Pemetaan atribut bertujuan untuk menghubungkan informasi atribut yang diperoleh dari
+Candidate Knowledge Repository dengan data properties yang telah didefinisikan dalam
+ontologi pada Tahap 1. Proses ini mencakup pemetaan nama atribut, normalisasi nilai, dan
+validasi kesesuaiannya dengan skema ontologi.
+
+Kandidat atribut direpresentasikan sebagai:
+
+[​
+a_i=(e_i,n_i,v_i,d_i,u_i,c_i)​
+]
+
+Keterangan:
+
+    ●​   (e_i): entitas yang memiliki atribut.
+    ●​   (n_i): nama atribut pada sumber.
+    ●​   (v_i): nilai atribut.
+    ●​   (d_i): tipe data nilai.
+    ●​   (u_i): satuan nilai, jika tersedia.
+    ●​   (c_i): konteks atau potongan informasi sumber.
+
+Misalkan (A) merupakan himpunan kandidat atribut, sedangkan (D) merupakan himpunan
+data properties yang telah ditentukan dalam ontologi. Pemetaan dilakukan menggunakan
+fungsi:
+
+[​
+f_A:A\rightarrow D\cup{\text{Unmapped}}​
+]
+
+Fungsi tersebut menghubungkan kandidat atribut dengan data property yang sesuai. Apabila
+tidak ditemukan atribut yang memiliki makna sesuai, kandidat diberi status Unmapped dan
+tidak dipaksakan masuk ke dalam ontologi.
+
+Implementasi pemetaan dilakukan melalui tiga proses sederhana:
+
+    1.​ Pencocokan istilah: membandingkan nama atribut dari sumber dengan label dan
+        sinonim data property yang telah didefinisikan. Pencocokan dapat dilakukan
+        menggunakan pencocokan teks secara langsung setelah normalisasi huruf, spasi,
+        dan variasi penulisan.
+    2.​ Pemeriksaan konteks: apabila terdapat beberapa atribut dengan istilah yang mirip,
+        konteks kalimat dan kelas entitas yang memilikinya diperiksa untuk menentukan
+        atribut yang sesuai.
+    3.​ Penetapan hasil: atribut yang memiliki kesesuaian makna dan sesuai dengan kelas
+        entitas dipetakan ke data property kanonis. Atribut yang tidak sesuai dicatat sebagai
+        Unmapped.
+
+Setelah nama atribut dipetakan, nilai atribut dinormalisasi agar sesuai dengan tipe data dan
+satuan yang ditentukan dalam ontologi. Fungsi normalisasi nilai dirumuskan sebagai:
+
+[​
+v_i'=g(v_i,u_i,d_i)​
+]
+dengan (v_i') merupakan nilai hasil normalisasi, sedangkan (g) merupakan proses
+penyesuaian representasi nilai, satuan, dan tipe datanya.
+
+Sebagai contoh, nilai temperatur dalam Fahrenheit dapat dikonversi menjadi Celsius
+menggunakan persamaan:
+
+[​
+T_C=(T_F-32)\times\frac{5}{9}​
+]
+
+Nilai asli tetap disimpan bersama nilai hasil normalisasi agar proses transformasi dapat
+ditelusuri. Untuk nilai kategorikal, normalisasi dilakukan dengan menyamakan variasi
+penulisan ke label kanonis tanpa mengubah makna informasi sumber.
+
+Selanjutnya, setiap atribut diperiksa berdasarkan tiga kriteria:
+
+   ●​ Validitas domain: kelas entitas yang memiliki atribut sesuai dengan ketentuan
+      ontologi.
+   ●​ Validitas tipe data: tipe data nilai sesuai dengan spesifikasi data property.
+   ●​ Validitas nilai: nilai memenuhi batasan format dan satuan yang telah ditetapkan.
+
+Validasi atribut dirumuskan sebagai:
+
+[​
+V_A(a_i)=I_D(a_i)\times I_T(a_i)\times I_V(a_i)​
+]
+
+dengan setiap indikator bernilai 1 apabila memenuhi kriteria dan 0 apabila tidak memenuhi
+kriteria. Atribut diterima apabila:
+
+[​
+V_A(a_i)=1​
+]
+
+Atribut yang tidak memenuhi kriteria dicatat sebagai Invalid untuk diperiksa kembali. Apabila
+ditemukan informasi yang belum dapat direpresentasikan oleh ontologi, informasi tersebut
+dicatat sebagai usulan evaluasi ontologi dan tidak langsung ditambahkan sebagai atribut
+baru.
+
+Hasil pemetaan dicatat dalam Property/Attribute Mapping Registry dengan struktur
+berikut:
+
+
+       Field              Keterangan
+
+Entity ID           ID entitas kanonis
+
+                    Nama       atribut    dari
+Source attribute
+                    sumber
+Canonical attribute Nama data property
+
+Original value      Nilai asli dari sumber
+
+Normalized value Nilai setelah normalisasi
+
+Datatype            Tipe data nilai
+
+Unit                Satuan nilai
+
+Mapping status      Mapped / Unmapped
+
+Validation status   Valid / Invalid
+
+Evidence ID         Referensi bukti sumber
+
+Dengan demikian, atribut yang dimasukkan ke dalam KG telah disesuaikan dengan skema
+ontologi, sedangkan nilai asli dan bukti sumber tetap dipertahankan untuk keperluan
+penelusuran.
+
+
+4.2 Pemetaan Provenance
+Pemetaan provenance bertujuan untuk memastikan setiap fakta yang dimasukkan ke dalam
+Knowledge Graph memiliki informasi asal-usul yang dapat ditelusuri. Informasi ini diperlukan
+untuk mengetahui sumber fakta, proses yang menghasilkan fakta, serta pihak atau sistem
+yang menjalankan proses tersebut.
+
+Penelitian ini mengacu pada PROV-O dari W3C yang menyediakan tiga konsep utama:
+
+   ●​ prov:Entity: artefak atau sumber informasi, seperti artikel ilmiah, paragraf, foto, dan
+      hasil ekstraksi.
+   ●​ prov:Activity: aktivitas yang menggunakan atau menghasilkan artefak, seperti
+      ekstraksi, normalisasi, pemetaan, dan proses reasoning.
+   ●​ prov:Agent: pihak atau sistem yang bertanggung jawab atas aktivitas, seperti
+      peneliti, peternak, LLM, VLM, atau perangkat lunak.
+
+Ketiga konsep tersebut digunakan untuk merepresentasikan asal-usul fakta dalam Domain
+Knowledge KG maupun Case Knowledge KG (W3C, 2013).
+
+Secara operasional, setiap fakta (f_i) dihubungkan dengan sumber, aktivitas, dan agen yang
+relevan:
+
+[​
+Prov(f_i)=(e_i,a_i,g_i)​
+]
+
+Keterangan:
+   ●​ (e_i): sumber atau artefak yang mendukung fakta.
+   ●​ (a_i): aktivitas yang menghasilkan atau memproses fakta.
+   ●​ (g_i): agen yang menjalankan aktivitas tersebut.
+
+Penerapannya dibedakan berdasarkan jenis KG:
+
+
+  Aspek          Domain Knowledge KG                   Case Knowledge KG
+
+                                               Input peternak, foto, dan pengamatan
+Sumber      Artikel ilmiah dan pedoman resmi
+                                               lingkungan
+
+Unit                                           Input, berkas     foto,   dan   rekaman
+            Dokumen, halaman, dan paragraf
+sumber                                         pengamatan
+
+            Ekstraksi, normalisasi, pemetaan, Input processing, VLM inference, dan
+Aktivitas
+            validasi                          reasoning
+
+Agen        Peneliti, LLM, dan perangkat lunak Peternak, VLM, dan sistem
+
+Provenance dilekatkan pada setiap fakta, bukan hanya pada entitas atau dokumen secara
+umum. Hal ini karena satu dokumen dapat mendukung beberapa fakta, sedangkan satu
+fakta juga dapat didukung oleh beberapa sumber.
+
+Sebagai contoh, apabila sebuah artikel menyatakan bahwa Disease A disebabkan oleh
+Pathogen B, hasil pemetaan relasi pada Tahap 3 menghasilkan triple:
+
+[​
+t_1=(D001,\texttt{causedBy},P001)​
+]
+
+Triple tersebut kemudian dihubungkan dengan bukti sumber yang mendukungnya, misalnya
+paragraf tertentu dari artikel:
+
+[​
+t_1\xrightarrow{\text{supportedBy}}E001​
+]
+
+Dengan demikian, peneliti dapat menelusuri paragraf yang menjadi dasar pembentukan
+triple tersebut. Prinsip yang sama diterapkan pada atribut, sehingga nilai atribut juga
+memiliki referensi sumber.
+
+Untuk implementasi, penelitian ini menggunakan provenance registry eksternal agar
+pengelolaan dan penelusuran sumber dapat dilakukan tanpa menambah kompleksitas
+struktur graph. Setiap fakta diberi Fact ID, sedangkan informasi provenance disimpan
+pada tabel terpisah yang mengacu pada ID tersebut.
+
+Struktur Provenance Registry yang digunakan adalah:
+        Field                       Keterangan
+
+Fact ID          Identitas fakta dalam KG
+
+Source ID        Identitas dokumen atau artefak sumber
+
+Evidence location Halaman, paragraf, kalimat, atau bagian sumber
+
+                 Aktivitas yang menghasilkan atau memproses
+Activity
+                 fakta
+
+Agent            Pihak atau sistem yang menjalankan aktivitas
+
+Timestamp        Waktu aktivitas dilakukan, jika tersedia
+
+Sebagai contoh, satu fakta F001 dapat dihubungkan dengan sumber S001, aktivitas A001,
+dan agen G001. Apabila fakta yang sama didukung oleh sumber lain, dibuat catatan
+provenance tambahan dengan Fact ID yang sama.
+
+Pendekatan ini merupakan penerapan operasional konsep Entity–Activity–Agent dari
+PROV-O. Relasi documentedIn yang telah ditetapkan dalam ontologi dapat digunakan
+untuk menghubungkan konsep Domain KG dengan sumber dokumentasinya pada tahap
+pembentukan graph. Sementara itu, hubungan antara fakta dan bukti spesifik tetap dikelola
+melalui Provenance Registry.
+
+Hasil Langkah 4 berupa Ontology-aligned Knowledge Repository yang berisi entitas,
+relasi, atribut, nilai yang telah dinormalisasi, serta informasi provenance. Hasil tersebut
+selanjutnya digunakan dalam pemeriksaan dan evaluasi pada Langkah 5.
+
+
+
+
+Langkah 5 — Pemeriksaan dan Evaluasi
+Hasil Pemetaan
+Langkah ini bertujuan untuk mengevaluasi kualitas hasil pemetaan sebelum dimasukkan ke
+dalam Knowledge Graph akhir. Evaluasi dilakukan melalui tiga aspek, yaitu validitas
+struktural, kesesuaian fakta dengan bukti sumber, dan kelengkapan pengetahuan berdasarkan
+Competency Questions. Selain itu, dilakukan penilaian oleh satu orang ahli dokter hewan
+untuk meninjau kesesuaian pengetahuan dengan konteks kesehatan unggas.
+
+
+5.1 Structural Validation
+Structural validation bertujuan untuk memeriksa apakah hasil pemetaan telah memenuhi
+struktur dan batasan ontologi yang ditetapkan pada Tahap 1.
+
+Pemeriksaan dilakukan secara otomatis terhadap:
+
+   1.​ Kesesuaian tipe kelas setiap entitas.
+   2.​ Kesesuaian domain dan range setiap predikat.
+   3.​ Kesesuaian tipe data dan batasan nilai atribut.
+   4.​ Penggunaan predikat yang telah didefinisikan dalam ontologi.
+   5.​ Keberadaan identitas kanonis pada entitas yang dipetakan.
+   6.​ Konsistensi referensi antara Domain Knowledge KG dan Case Knowledge KG.
+
+Sebagai contoh, predikat causedBy hanya diperbolehkan menghubungkan entitas bertipe
+Disease dengan entitas bertipe Pathogen.
+
+Pemeriksaan dapat diimplementasikan menggunakan Shapes Constraint Language
+(SHACL). SHACL memungkinkan peneliti mendefinisikan batasan terhadap graph,
+kemudian memeriksa apakah graph memenuhi batasan tersebut. Hasil pemeriksaan berupa
+laporan validasi yang menunjukkan apakah graph memenuhi aturan dan bagian mana yang
+mengalami pelanggaran (W3C, 2017).
+
+Setiap fakta yang diperiksa diberi status valid atau invalid:
+
+[​
+V(t_i)=​
+\begin{cases}​
+1, & \text{jika seluruh batasan struktural terpenuhi}\​
+0, & \text{jika terdapat pelanggaran}​
+\end{cases}​
+]
+
+Tingkat validitas struktural dihitung menggunakan:
+
+[​
+SVR=\frac{N_{\text{valid}}}{N_{\text{total}}}\times100%​
+]
+
+Keterangan:
+
+   ●​ (N_{\text{valid}}): jumlah fakta yang memenuhi seluruh batasan struktural.
+   ●​ (N_{\text{total}}): jumlah seluruh fakta yang diperiksa.
+
+Pemeriksaan dilakukan terhadap seluruh fakta dalam graph. Selain nilai SVR, jumlah dan
+jenis pelanggaran juga dicatat agar kesalahan yang ditemukan dapat diperbaiki secara
+spesifik.
+5.2 Evidence-based Evaluation
+Validitas struktural belum menjamin bahwa fakta yang direpresentasikan benar secara ilmiah.
+Sebuah triple dapat memenuhi domain dan range ontologi, tetapi hubungan yang dinyatakan
+belum tentu didukung oleh sumber ilmiah.
+
+Oleh karena itu, dilakukan pemeriksaan kesesuaian fakta terhadap bukti sumber
+(evidence-based evaluation). Pemeriksaan ini dilakukan dengan menelusuri provenance
+setiap fakta melalui Fact ID pada Provenance Registry.
+
+Tahapan pemeriksaan meliputi:
+
+   1.​ Memilih sejumlah fakta dari Domain Knowledge KG.
+   2.​ Mengambil sumber dan lokasi bukti berdasarkan Fact ID.
+   3.​ Membandingkan subject, predicate, dan object pada fakta dengan informasi yang
+       dinyatakan dalam sumber.
+   4.​ Memberikan status hasil pemeriksaan.
+
+Status pemeriksaan dibagi menjadi tiga kategori:
+
+
+       Status                             Keterangan
+
+
+                      Bukti sumber mendukung fakta yang
+Supported
+                      direpresentasikan
+
+
+Contradicted          Bukti sumber bertentangan dengan fakta
+
+
+Insufficient Evidence Bukti tidak cukup untuk memastikan fakta
+
+
+Sebagai contoh, triple:
+
+[​
+(D001,\texttt{causedBy},P001)​
+]
+
+diberi status Supported apabila sumber secara jelas menyatakan bahwa Pathogen P001
+merupakan penyebab Disease D001. Sebaliknya, kemunculan kedua entitas dalam satu artikel
+saja tidak cukup untuk menyimpulkan adanya hubungan kausal.
+
+Hasil pemeriksaan dapat dihitung menggunakan Evidence Accuracy Rate:
+[​
+EAR=\frac{N_{\text{supported}}}{N_{\text{reviewed}}}\times100%​
+]
+
+Keterangan:
+
+   ●​ (N_{\text{supported}}): jumlah fakta yang dinilai didukung oleh bukti sumber.
+   ●​ (N_{\text{reviewed}}): jumlah fakta yang diperiksa.
+
+Fakta dengan status Contradicted dan Insufficient Evidence tetap dicatat, tetapi tidak dihitung
+sebagai fakta yang didukung. Pemeriksaan ini dapat dilakukan pada sampel fakta yang dipilih
+dari setiap jenis predikat agar proses evaluasi tetap sederhana dan terarah.
+
+Selain itu, apabila ditemukan fakta yang bertentangan, kedua fakta tidak langsung dihapus.
+Masing-masing tetap disimpan bersama provenance-nya untuk diperiksa lebih lanjut. Hal ini
+diperlukan karena perbedaan informasi dapat berasal dari perbedaan konteks, kondisi
+penelitian, atau sumber yang digunakan.
+
+
+5.3 Completeness Evaluation melalui Competency Questions
+Evaluasi kelengkapan dilakukan untuk mengetahui apakah Knowledge Graph mampu
+menyediakan informasi yang dibutuhkan oleh sistem. Evaluasi menggunakan Competency
+Questions (CQ), yaitu pertanyaan yang merepresentasikan kebutuhan informasi yang harus
+dapat dijawab oleh KG.
+
+CQ diturunkan dari fungsi dan ruang lingkup sistem, bukan hanya berdasarkan fakta yang
+kebetulan tersedia dalam graph. Setiap pertanyaan diterjemahkan menjadi query pada graph
+database, kemudian diperiksa apakah informasi yang diperlukan tersedia.
+
+Contoh CQ untuk Domain Knowledge KG:
+
+
+                                                                   Pengetahuan yang
+  ID                   Competency Question
+                                                                      diperlukan
+
+
+CQ-D Apa saja patogen yang diketahui menyebabkan
+                                                              causedBy
+1    penyakit tertentu?
+
+
+CQ-D Apa saja tanda klinis yang berkaitan dengan suatu
+                                                              hasClinicalSign
+2    penyakit?
+CQ-D Bagian tubuh apa yang berkaitan dengan tanda klinis
+                                                         affectsBodyPart
+3    tersebut?
+
+
+CQ-D Faktor risiko apa yang berkaitan dengan penyakit
+                                                         hasRiskFactor
+4    tertentu?
+
+
+CQ-D Faktor lingkungan apa yang dapat meningkatkan
+                                                         mayIncreaseRiskOf
+5    risiko penyakit?
+
+
+CQ-D                                                     hasTransmissionRout
+     Bagaimana penyakit tersebut dapat ditularkan?
+6                                                        e
+
+
+CQ-D
+     Patogen apa yang menjadi target suatu vaksin?       targetsPathogen
+7
+
+
+CQ-D Tindakan pencegahan apa yang berkaitan dengan
+                                                         helpsPrevent
+8    penyakit tersebut?
+
+
+CQ-D Tindakan pengendalian apa yang berkaitan dengan
+                                                         helpsControl
+9    penyakit tersebut?
+
+
+CQ-D
+     Penyakit apa yang memiliki kemungkinan koinfeksi? mayCoinfectWith
+10
+
+
+CQ-D Penyakit apa yang perlu dipertimbangkan sebagai
+                                                         differentialWith
+11   diagnosis banding?
+
+
+Contoh CQ untuk Case Knowledge KG:
+
+
+ ID                Competency Question                  Informasi yang diperlukan
+
+
+CQ-C Observasi apa saja yang tercatat pada suatu
+                                                     ClinicalObservation
+1    ayam?
+CQ-C Bagaimana kondisi lingkungan pada waktu
+                                                      EnvironmentalObservation
+2    pengamatan?
+
+
+CQ-C
+     Apa saja catatan vaksinasi ayam tersebut?        VaccinationRecord
+3
+
+
+CQ-C Penyakit apa saja yang dihasilkan sebagai        ReasoningResult dan
+4    kandidat dari proses reasoning?                  candidateDisease
+
+
+CQ-C Apa rekomendasi inspeksi atau mitigasi yang
+                                                      Recommendation
+5    dihasilkan?
+
+
+CQ-C Bukti apa yang mendukung hasil reasoning dan
+                                                      Provenance dan evidence
+6    rekomendasi?
+
+
+Setiap CQ diterjemahkan menjadi query SPARQL atau query yang sesuai dengan graph
+database yang digunakan. Hasil query kemudian dibandingkan dengan kebutuhan informasi
+yang ditetapkan untuk pertanyaan tersebut.
+
+Suatu CQ dinyatakan answerable apabila graph menyediakan informasi yang diperlukan
+untuk menjawab pertanyaan. Tingkat keterjawaban dihitung menggunakan:
+
+[​
+CQCR=\frac{N_{\text{answerable}}}{N_{\text{total}}}\times100%​
+]
+
+Keterangan:
+
+   ●​ (N_{\text{answerable}}): jumlah CQ yang dapat dijawab oleh KG.
+   ●​ (N_{\text{total}}): jumlah seluruh CQ yang diuji.
+
+Selain memeriksa apakah query menghasilkan jawaban, hasilnya juga diperiksa secara
+sederhana untuk memastikan informasi yang diperoleh sesuai dengan kebutuhan pertanyaan.
+Hal ini penting karena query yang berhasil dijalankan belum tentu menghasilkan jawaban
+yang benar atau lengkap.
+
+
+5.4 Expert Review oleh Ahli Dokter Hewan
+Selain pemeriksaan otomatis dan berbasis bukti, dilakukan expert review untuk meninjau
+kesesuaian pengetahuan yang telah direpresentasikan dalam KG dengan konteks kesehatan
+unggas.
+Penilaian dilakukan oleh satu orang ahli dokter hewan yang memiliki relevansi keahlian
+dengan bidang kesehatan unggas. Ahli diminta meninjau sampel hasil pemetaan, terutama
+fakta yang berkaitan dengan hubungan penyakit, patogen, tanda klinis, faktor risiko,
+koinfeksi, diagnosis banding, serta tindakan pencegahan dan pengendalian.
+
+Penilaian dilakukan menggunakan lembar pemeriksaan sederhana dengan dua kategori:
+
+   ●​ Sesuai: informasi dinilai sesuai dengan pengetahuan dan konteks kesehatan unggas.
+   ●​ Perlu perbaikan: informasi dinilai tidak sesuai, kurang tepat, atau membutuhkan
+      klarifikasi.
+
+Setiap hasil penilaian disertai catatan atau alasan perbaikan apabila diperlukan. Proporsi fakta
+yang dinilai sesuai dapat dihitung menggunakan:
+
+[​
+ER=\frac{N_{\text{sesuai}}}{N_{\text{dinilai}}}\times100%​
+]
+
+Keterangan:
+
+   ●​ (N_{\text{sesuai}}): jumlah fakta yang dinilai sesuai oleh ahli.
+   ●​ (N_{\text{dinilai}}): jumlah seluruh fakta yang dinilai oleh ahli.
+
+Hasil tersebut digunakan sebagai gambaran deskriptif mengenai kesesuaian sampel
+pengetahuan berdasarkan penilaian ahli. Karena penilaian hanya melibatkan satu orang ahli,
+hasilnya tidak digunakan untuk mengukur kesepakatan antarpenilai atau mewakili konsensus
+seluruh ahli di bidang kesehatan unggas.
+
+Masukan ahli digunakan untuk mengidentifikasi fakta yang perlu diperbaiki, diperjelas, atau
+ditinjau kembali berdasarkan sumber aslinya. Dengan demikian, expert review berfungsi
+sebagai pemeriksaan tambahan terhadap kualitas semantik KG, bukan sebagai pengganti
+pemeriksaan struktural maupun verifikasi bukti sumber.
+
+Hasil seluruh pemeriksaan digunakan sebagai dasar penyempurnaan Knowledge Graph. Fakta
+yang mengalami pelanggaran struktural diperbaiki berdasarkan aturan ontologi. Fakta yang
+tidak didukung bukti ditinjau kembali melalui sumber aslinya, sedangkan masukan ahli
+digunakan untuk memperbaiki representasi pengetahuan yang kurang sesuai.
+
+Apabila ditemukan konsep atau atribut yang belum dapat direpresentasikan oleh ontologi,
+temuan tersebut dicatat sebagai usulan perubahan skema dan ditinjau kembali sebelum
+diterapkan.
+
+Setelah proses perbaikan, pemeriksaan struktural dijalankan kembali untuk memastikan
+bahwa graph telah memenuhi batasan ontologi. Hasil akhirnya berupa Domain Knowledge
+KG dan Case Knowledge KG yang telah diperiksa dari aspek struktur, dukungan bukti,
+kelengkapan kebutuhan informasi, serta kesesuaian berdasarkan penilaian ahli.
+3.4.3 Perancangan IndoBERT
+
+   1.​ Kategori NER
+
+Model IndoBERT NER dikembangkan untuk mengidentifikasi dan mengekstraksi entitas
+clinical sign dari teks pengamatan kesehatan ayam yang diinputkan peternak. Dalam
+penelitian ini, NER difokuskan pada ekstraksi temuan pengamatan kesehatan ayam, bukan
+klasifikasi penyakit atau penetapan diagnosis. IndoBERT digunakan sebagai model bahasa
+pralatih berbahasa Indonesia yang diadaptasi untuk tugas ekstraksi entitas melalui pendekatan
+token classification (Koto et al., 2020).
+
+Target ekstraksi mencakup dua kelompok pengamatan, yaitu temuan klinis yang dapat
+diamati pada ayam hidup secara individual, seperti kondisi umum, perubahan pada sistem
+tubuh ayam, ataupun perubahan produksi dan karakteristik telur. Nama penyakit, identitas
+patogen, faktor lingkungan, dan temuan organ internal atau hasil nekropsi tidak termasuk
+dalam target entitas. Pembatasan ini ditetapkan agar model berfokus pada informasi
+pengamatan yang relevan dengan proses inspeksi kesehatan ayam.
+
+Kategori entitas disusun berdasarkan enam kelompok pengamatan yang dijelaskan dalam
+buku Small Flock Poultry Health : Disease Prevention and Good Management (2011) pada
+bagian Basics of Disease, yaitu General abnormalities, Respiratory system, Digestive system,
+Nervous system, Skin and musculoskeletal system, serta Reproductive system. Keenam
+kelompok tersebut diadaptasi menjadi label anotasi GENERAL, RESPIRATORY,
+DIGESTIVE, NERVOUS, SKIN_MUSCULOSKELETAL, dan REPRODUCTIVE.
+
+
+       Kategori                     Label BIO                         Cakupan
+
+
+                                                            Perubahan kondisi umum
+                                                            ayam, seperti kematian
+                                                            mendadak, tingkat kesakitan
+                                                            (morbiditas), lesu, depresi,
+General abnormalities B-GENERAL, I-GENERAL                  nafsu makan menurun, bulu
+                                                            kusam/berdiri, perubahan
+                                                            warna pial dan jengger,
+                                                            dehidrasi, serta kerontokan
+                                                            bulu.
+
+
+                                                            Temuan terkait sistem
+                       B-RESPIRATORY,                       pernapasan, seperti suara
+Respiratory system
+                       I-RESPIRATORY                        lendir pada saluran napas
+                                                            (rales/ngorok),
+                                                         megap-megap, batuk,
+                                                         pembengkakan area sekitar
+                                                         mata, radang sinus, mata
+                                                         berair, serta keluarnya cairan
+                                                         dari hidung.
+
+
+                                                         Temuan terkait sistem
+                                                         pencernaan, seperti kotoran
+Digestive system      B-DIGESTIVE, I-DIGESTIVE           encer, diare, perubahan warna
+                                                         feses yang tidak normal, serta
+                                                         pembesaran pada perut.
+
+
+                                                         Temuan terkait sistem saraf,
+                                                         seperti kepala
+                                                         gemetar/bergoyang, leher
+Nervous system        B-NERVOUS, I-NERVOUS               terpelintir (tortikolis), posisi
+                                                         kaki terentang tidak normal,
+                                                         serta gerakan berjalan
+                                                         berputar.
+
+
+                                               Temuan pada kulit dan sistem
+                                               muskuloskeletal, seperti luka
+                                               gores, perubahan warna kulit,
+Skin and               B-SKIN_MUSCULOSKELETAL,
+                                               benjolan, pincang, kaki
+musculoskeletal system I-SKIN_MUSCULOSKELETAL
+                                               bersisik, kaki
+                                               bengkok/terpelintir, serta
+                                               kelainan lengkung punggung.
+
+
+                                                         Temuan terkait sistem
+                                                         reproduksi, seperti penurunan
+                                                         produksi telur serta
+                      B-REPRODUCTIVE,
+Reproductive system                                      penurunan kualitas telur
+                      I-REPRODUCTIVE
+                                                         meliputi cangkang tipis,
+                                                         maupun bentuk, warna, dan
+                                                         ukuran yang tidak normal.
+
+
+Pengelompokan ini digunakan sebagai kerangka operasional untuk mengkategorikan temuan
+berdasarkan karakteristik pengamatannya, bukan sebagai taksonomi klinis universal. Pada
+kategori GENERAL, temuan yang bersifat tingkat flok, seperti jumlah ayam sakit dan
+kematian tidak dimasukkan.
+Identifikasi entitas dilakukan menggunakan skema Beginning-Inside-Outside (BIO), yaitu
+skema anotasi tingkat token yang menandai posisi setiap token terhadap suatu entitas. Label
+B digunakan untuk token awal entitas, I untuk token lanjutan dalam entitas yang sama,
+sedangkan O digunakan untuk token yang tidak termasuk dalam entitas. Setiap kategori
+entitas memiliki label B dan I masing-masing. Dengan demikian, enam kategori
+menghasilkan dua belas label entitas, ditambah satu label O, sehingga keseluruhan terdapat
+tiga belas kelas label untuk proses token classification. Skema BIO sesuai untuk tugas NER
+dengan entitas berbentuk rentang token yang berurutan (flat NER) (Wang et al., 2022).
+
+Berikut contoh ilustrasi labelling pada kalimat input.
+
+Token​ Label
+
+Ayam​ O
+
+terlihat​O
+
+lesu​   B-GENERAL
+
+dan​    O
+
+mengeluarkan​O
+
+lendir​ B-RESPIRATORY
+
+dari​   I-RESPIRATORY
+
+hidung​I-RESPIRATORY
+
+Setiap entitas yang teridentifikasi diberikan satu kategori berdasarkan kelompok sistem tubuh
+atau karakteristik pengamatan yang paling sesuai. Satu entitas tidak diberikan lebih dari satu
+kategori dalam anotasi. Penentuan kategori dan batas rentang entitas mengikuti pedoman
+anotasi yang disusun berdasarkan definisi operasional setiap kategori.
+
+    2.​ Penyusunan inventaris dan Pemetaan Terminologi
+
+Penyusunan inventaris dan pemetaan terminologi bertujuan menghubungkan clinicalSign
+pada Domain KG dengan istilah bahasa Indonesia yang berpotensi digunakan peternak saat
+menyampaikan pengamatan lapangan. Proses ini dilakukan melalui tahapan berikut :
+
+    1.​ Ekstraksi konsep, yaitu mengambil seluruh konsep pada kelas ClinicalSign dari
+        Domain KG berserta properti nya.
+    2.​ Penyaringan konsep, yaitu menyeleksi konsep berdasarkan batasan target entitas
+        Named Entity Recognition (NER) yang telah ditetapkan sebelumnya.
+    3.​ Pencarian padanan bahasa Indonesia, yaitu menelusuri literatur veteriner berbahasa
+        Indonesia seperti Manual Penyakit Unggas (2014) untuk memperoleh padanan yang
+       sesuai, atau dengan definisi sumber veteriner berbahasa inggris jika padanan tidak
+       tersedia.
+   4.​ Pencatatan variasi dan status pemetaan, yaitu menetapkan padanan utama dan variasi
+       istilah yang setara.
+   5.​ Penyusunan kamus terminologi awal, yaitu seluruh hasil pemetaan akan digabungkan
+       dalam satu inventaris terstruktur sebagai dasar pengayaan untuk tahap wawancara
+       dengan peternak di tahap selanjutnya.
+
+Setiap konsep kanonis memiliki satu padanan utama (preferred term) dan dapat memuat
+beberapa variasi istilah (term variants) yang setara maknanya, sedangkan istilah yang
+berkaitan tetapi berbeda makna tidak dicatat sebagai sinonim. Berdasarkan tingkat kepastian
+kesetaraan maknanya, setiap hasil pemetaan diklasifikasikan ke dalam tiga status berikut
+(Trivedi et al., 2020):
+
+   ●​ Mapped: Padanan bahasa Indonesia telah ditemukan dan kesetaraan maknanya
+      didukung oleh sumber literatur yang relevan.
+   ●​ Provisional: Padanan disusun berdasarkan definisi dan konteks sumber berbahasa
+      Inggris karena belum ditemukan dukungan penggunaan istilah Indonesia yang
+      memadai.
+   ●​ Unmapped: Belum ditemukan padanan yang cukup tepat. Istilah yang memiliki
+      cakupan makna lebih luas atau lebih sempit daripada konsep kanonis tidak
+      diperlakukan sebagai padanan setara, melainkan dicatat dalam kolom keterangan
+      pemetaan.
+
+Seluruh hasil seleksi dan pemetaan didokumentasikan dalam kamus terminologi awal
+menggunakan rancangan struktur field yang disajikan pada tabel berikut (nilai pada kolom
+contoh bersifat ilustratif untuk menggambarkan format pengisian).
+
+     Nama Field                 Keterangan                     Contoh Ilustratif
+
+
+
+                            Identitas unik konsep
+      concept_id                                                    CS_001
+                             dalam Domain KG
+
+
+
+                           Nama konsep kanonis
+   canonical_name                                                  Coughing
+                            berbahasa Inggris
+
+
+
+                           Kategori target entitas
+       category                                                RESPIRATORY
+                                   NER
+                                                          Pengeluaran udara secara
+                          Definisi atau penjelasan
+      definition                                         tiba-tiba dan berbunyi dari
+                                   konsep
+                                                             saluran pernapasan
+
+
+
+                           Padanan utama dalam
+  preferred_id_term                                                 Batuk
+                             bahasa Indonesia
+
+
+
+                           Variasi istilah bahasa       (Diisi jika ditemukan sinonim
+      id_variants
+                           Indonesia yang setara                  yang setara)
+
+
+
+                           Referensi pendukung
+        source                                            Literatur veteriner terkait
+                           konsep atau padanan
+
+
+
+                          Status kesetaraan makna
+   mapping_status        (mapped, provisional, atau                mapped
+                                 unmapped)
+
+
+
+
+3. Pengumpulan dan Pengayaan Korpus
+
+Pengumpulan variasi terminologi bahasa Indonesia dilakukan melalui wawancara
+semi-terstruktur dengan peternak ayam petelur di Surabaya, Jawa Timur. Wawancara
+bertujuan memperoleh ungkapan yang digunakan peternak ketika mengamati kondisi
+kesehatan ayam termasuk istilah sehari-hari. Wawancara semi-terstruktur digunakan karena
+memungkinkan pengumpulan informasi melalui pertanyaan terbuka dengan pertanyaan
+lanjutan yang fleksibel sesuai jawaban partisipan.
+
+Penyusunan panduan wawancara mengacu pada lima tahap pengembangan panduan
+wawancara semi-terstruktur yang dikemukakan oleh Kallio et al. (2016), yaitu penetapan
+prasyarat wawancara, penelaahan pengetahuan awal, penyusunan draf panduan, uji coba
+panduan, dan finalisasi panduan. Pelaksanaan wawancara mengacu pada prinsip wawancara
+semi-terstruktur yang dikemukakan oleh DeJonckheere dan Vaughn (2019), khususnya
+penggunaan pertanyaan terbuka, pertanyaan lanjutan yang fleksibel, dan eksplorasi
+pengalaman partisipan secara mendalam.
+Wawancara dilakukan menggunakan panduan pertanyaan yang mencakup topik perubahan
+kondisi ayam seperti aktivitas, perubahan produksi, dan karakteristik telur. Namun
+pembahasan tidak dibatasi pada kategori NER saja. Pertanyaan lanjutan digunakan untuk
+memperjelas konteks dan makna ungkapan tanpa mengarahkan partisipan pada istilah teknis
+atau diagnosis penyakit tertentu.
+
+Data wawancara direkam dalam bentuk audio setelah memperoleh persetujuan partisipan,
+kemudian ditranskripsikan menjadi teks. Transkripsi mempertahankan istilah asli agar variasi
+terminologi tidak hilang akibat normalisasi bahasa. Transkrip wawancara selanjutnya ditelaah
+untuk mengidentifikasi istilah dan ungkapan yang merepresentasikan pengamatan kesehatan
+ayam. Identifikasi mencakup variasi penyebutan suatu temuan, istilah lokal, serta deskripsi
+yang digunakan peternak untuk menjelaskan perubahan yang diamati. Setiap istilah diperiksa
+berdasarkan konteks tuturan untuk membedakan variasi penyebutan yang memiliki makna
+setara dengan istilah yang hanya berkaitan atau memiliki makna berbeda.
+
+Variasi terminologi yang telah diidentifikasi kemudian dibandingkan dengan kamus
+terminologi awal. Istilah yang memiliki kesetaraan makna dengan konsep kanonis
+ditambahkan sebagai variasi istilah pada konsep terkait. Apabila suatu istilah belum dapat
+dipetakan secara tepat, istilah tersebut dicatat sebagai belum terpetakan dan tidak dipaksakan
+menjadi sinonim dari konsep yang sudah tersedia. Selain digunakan untuk memperkaya
+kamus terminologi, kalimat atau bagian tuturan yang memuat pengamatan kesehatan ayam
+diseleksi sebagai kandidat data untuk penyusunan dataset NER. Kalimat yang terpilih
+mempertahankan konteks tuturan aslinya dan selanjutnya diproses melalui tahapan anotasi
+pada tahap penyusunan dataset.
+
+Kalimat atau bagian tuturan yang memuat pengamatan kesehatan ayam diseleksi dengan
+mempertahankan konteks aslinya, lalu dipecah pada tingkat kata (word-level, berdasarkan
+spasi dan tanda baca) untuk dianotasi secara manual ke dalam skema 13 label token BIO (B-,
+I-, dan O). Pelabelan didasarkan pada makna temuan klinis yang dinyatakan secara eksplisit
+dalam tuturan, bukan berdasarkan dugaan penyakit yang mendasarinya, sedangkan ungkapan
+ambigu diberi label O.
+
+Untuk menjaga konsistensi pelabelan tanpa annotator pembanding, peneliti menerapkan
+mekanisme anotasi dua putaran (two-pass annotation) secara independen dengan jeda waktu
+peninjauan ulang. Apabila ditemukan perbedaan batas rentang token atau kategori antar
+putaran, keputusan akhir ditetapkan melalui pencocokan silang dengan kamus terminologi
+yang telah diperkaya. Hasil tahap ini berupa korpus data wawancara berlabel BIO tingkat
+kata yang siap digabungkan dengan data sintetis.
+
+4. Pembuatan data sintesis
+
+Untuk memperkaya variasi struktur kalimat, penelitian ini menggunakan Large Language
+Model (LLM) untuk menghasilkan data sintesis. Pendekatan ini didasarkan pada penelitian
+Dao et al. (2025) yaitu Entity-Based Synthetic Data Generation yang dipadukan dengan
+konteks hasil wawancara peternak. Hal ini dilakukan agar LLM tidak hanya menyematkan
+entitas gejala klinis, tetapi juga mampu memahami gaya bahasa, diksi lokal, dan pola
+penyampaian yang digunakan peternak ayam petelur di lapangan.
+
+Proses pembuatan data sintesis dilakukan melalui tiga tahapan utama, yaitu :
+
+    1.​ Seleksi entitas benih (seed entites) dan konteks wawancara
+
+       Tahap awal dimulai dengan memilih sekumpulan entitas benih dari kamus terminologi
+       yang sudah dibuat pada tahap sebelumnya. Dalam setiap iterasi, satu hingga tiga
+       entitas dipilih dan dikombinasikan secara acak dari enam kategori ClinicalSign,
+       dengan memprioritaskan kategori minoritas untuk meminimalkan ketimpangan
+       distribusi kelas (class imbalance). Bersamaan dengan pemilihan entitas, diambil pula
+       dua hingga tiga cuplikan tuturan asli dari transkrip wawancara sebagai referensi gaya
+       bahasa dan konteks penyampaian pengamatan klinis.
+
+    2.​ Konstruksi Prompt terstruktur berbasis konteks (Context-Grounded Prompt
+        Construction )
+
+       Untuk menjamin entitas target muncul secara akurat dalam gaya tuturan yang alami,
+       disusun template prompt terstruktur yang mengadopsi kerangka Dao et al. (2025)
+       dengan penambahan konteks wawancara :
+
+           ●​ Spesifikasi Domain (Domain Specification): Menginstruksikan LLM berperan
+              sebagai pakar kesehatan unggas dan peternakan ayam petelur di Indonesia.
+           ●​ Konteks Gaya Bahasa Wawancara (Interview Context Examples):
+              Menyertakan dua hingga tiga contoh tuturan asli peternak dari hasil
+              wawancara sebagai acuan struktur kalimat, pilihan kata sehari-hari, dan cara
+              peternak mendeskripsikan gejala (few-shot prompting).
+           ●​ Pengenalan dan Definisi Entitas (Entity Introduction and Definition):
+              Mencantumkan setiap entitas benih terpilih, kategori targetnya (entity_type),
+              serta deskripsi cakupan kategori tersebut untuk memandu peran semantik
+              entitas.
+           ●​ Instruksi Anotasi Entitas (Entity Annotation Instructions): Menginstruksikan
+              LLM mengapit setiap entitas target menggunakan tag pembuka dan penutup
+              sesuai kategorinya, yaitu <{CATEGORY}> dan </{CATEGORY}>.
+           ●​ Pemformatan Keluaran (Output Formatting): Menginstruksikan LLM
+              mengapit keseluruhan kalimat hasil pembangkitan di dalam tag
+              <start_sentence> dan </end_sentence> guna mempermudah ekstraksi
+              otomatis.
+
+Rancangan template prompt yang digunakan yaitu :
+
+“
+
+Anda adalah pakar kesehatan unggas pada peternakan ayam petelur di Indonesia. Perhatikan
+contoh gaya bahasa lisan peternak dari hasil wawancara berikut:
+Contoh 1: "{contoh_tuturan_wawancara_1}"
+
+Contoh 2: "{contoh_tuturan_wawancara_2}"
+
+Dengan meniru gaya bahasa alami peternak seperti pada contoh di atas, buatlah satu kalimat
+baru berbahasa Indonesia yang memuat entitas berikut:
+
+Entitas pertama adalah "{entity_1}" dengan kategori "{CATEGORY_1}".
+
+{CATEGORY_1} didefinisikan sebagai {definisi_cakupan_1}.
+
+Tandai entitas ini di antara tag <{CATEGORY_1}> dan </{CATEGORY_1}>.
+
+Entitas kedua adalah "{entity_2}" dengan kategori "{CATEGORY_2}". (opsional hingga 3
+entitas)
+
+{CATEGORY_2} didefinisikan sebagai {definisi_cakupan_2}.
+
+Tandai entitas ini di antara tag <{CATEGORY_2}> dan </{CATEGORY_2}>.
+
+Berikan keluaran kalimat di antara tag <start_sentence> dan </end_sentence>.
+
+“
+
+model yang digunakan untuk generasi kalimat sintesis adalah LLaMA-3.2-3B-Instruct.
+
+Data sintetis tidak perlu dilabeli manual dari nol karena sudah memiliki inline tag
+(<CATEGORY>...</CATEGORY>) dari hasil keluaran LLM yang tervalidasi. Tag tersebut
+cukup dikonversi secara terprogram menjadi label BIO (B-, I-, O).
+
+    3.​ Pembangkitan Kalimat dan Pascapemrosesan (Sentence Generation and
+        Post-Processing)
+
+       LLM memproses prompt untuk menghasilkan kalimat sintesis yang menyematkan
+       entitas target dalam konteks tuturan peternak. Setiap keluaran mentah selanjutnya
+       melewati tahap pascapemrosesan (post-processing) berlapis sebelum digabungkan ke
+       dalam dataset:
+
+          ●​ Validasi Tag (Tag Validation): Pemeriksaan otomatis untuk memastikan
+             seluruh tag entitas <{CATEGORY}> dan </{CATEGORY}> terbuka dan
+             tertutup secara berpasangan tanpa kesalahan sintaksis.
+          ●​ Validasi Format Kalimat (Sentence Formatting): Pemeriksaan otomatis untuk
+             memastikan keseluruhan kalimat berada tepat di dalam tag <start_sentence>
+             dan </end_sentence>.
+          ●​ Verifikasi Kualitas Manual (Human-in-the-Loop): Mengacu pada Tan et al.
+             (2024) mengenai pentingnya kendali kualitas pada sintesis data berbasis LLM,
+             peneliti memeriksa kalimat yang lolos validasi sintaksis untuk memastikan
+              kewajaran bahasa peternak, ketepatan makna klinis sesuai konteks wawancara,
+              serta tidak adanya entitas klinis tambahan di luar cakupan yang luput terlabeli.
+              Kalimat yang tidak memenuhi kriteria dieliminasi.
+           ●​ Konversi ke Skema BIO: Kalimat sintetis yang telah tervalidasi diekstrak dari
+              tag <start_sentence> dan dikonversi secara otomatis dari format inline tag
+              <{CATEGORY}>...</{CATEGORY}> ke dalam skema pelabelan token BIO
+              (B-, I-, dan O) agar selaras dengan format anotasi data wawancara pada tahap
+              pelatihan model NER.
+
+       REFERENSI :
+
+1. Dao, A., Teranishi, H., Matsumoto, Y., Boudin, F., & Aizawa, A. (2025). Overcoming data
+scarcity in named entity recognition: Synthetic data generation with large language models.
+In Proceedings of the 24th Workshop on Biomedical Language Processing (pp. 328–340).
+Association for Computational Linguistics. https://doi.org/10.18653/v1/2025.bionlp-1.28
+
+2. Tan, Z., Li, D., Wang, S., Beigi, A., Jiang, B., Bhattacharjee, A., Karami, M., Li, J., Cheng,
+L., & Liu, H. (2024). Large language models for data annotation and synthesis: A survey. In
+Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing
+(pp. 930–957). Association for Computational Linguistics.
+https://doi.org/10.18653/v1/2024.emnlp-main.54
+
+       5. Pengembangan Model IndoBERT
+
+       Dataset hasil anotasi disimpan dalam format terstruktur yang memuat urutan token
+       kata, urutan label BIO tervalidasi, serta metadata sumber data (wawancara atau
+       sintetis), identitas anonim responden, dan identitas konsep pemicu (concept_id).
+       Sebelum pembagian dilakukan, seluruh korpus melalui tahap deduplikasi
+       menggunakan normalisasi huruf kecil (case-folding) dan penghapusan spasi berlebih
+       untuk mencegah munculnya kalimat identik di lebih dari satu himpunan data.
+
+           ●​ Korpus bersih selanjutnya dibagi menjadi tiga himpunan saling
+              lepas—training set, validation set, dan test set—dengan proporsi 70% : 15% :
+              15% dari total keseluruhan korpus melalui alur berikut:
+           ●​ Pemisahan Berdasarkan Sumber Data: Seluruh data sintetis dialokasikan ke
+              dalam training set, sedangkan validation set dan test set diambil secara
+              eksklusif dari data wawancara asli. Pemisahan ini memastikan evaluasi model
+              mengukur kemampuan generalisasi pada tuturan peternak di dunia nyata
+              sekaligus meminimalkan risiko data leakage akibat kemiripan pola kalimat
+              sintetis (Kapoor & Narayanan, 2023).
+           ●​ Pengambilan Sampel Terstratifikasi (Stratified Random Sampling):
+              Pengambilan sampel dari data wawancara asli untuk membentuk validation set
+              (15% dari total korpus) dan test set (15% dari total korpus) dilakukan secara
+              terstratifikasi berdasarkan distribusi enam kategori ClinicalSign agar seluruh
+              kategori gejala terwakili secara proporsional.
+           ●​ Pembentukan Himpunan Pelatihan Akhir: Sisa data wawancara asli yang tidak
+              masuk ke dalam validation set dan test set digabungkan dengan seluruh data
+              sintetis untuk membentuk training set akhir (70% dari total korpus).
+
+Pemodelan ekstraksi entitas gejala klinis mengadopsi arsitektur dan prosedur fine-tuning
+model pra-latih IndoBERT (base, 12 lapisan Transformer Encoder, dimensi tersembunyi
+768) sebagaimana diusulkan oleh Koto et al. (2020) untuk tugas pelabelan sekuens (token
+classification) berbahasa Indonesia.
+
+1. Penyelarasan Subword Tokenization Setiap kalimat pada himpunan data
+diproses menggunakan WordPiece tokenizer milik IndoBERT yang memecah kata
+utuh—termasuk istilah lokal peternak—menjadi unit subword, serta menyisipkan
+token khusus [CLS] di awal urutan dan [SEP] di akhir urutan (Koto et al., 2020).
+Penyelarasan label BIO dari tingkat kata ke tingkat subword diterapkan dengan
+aturan berikut:
+
+   ●​ Subword pertama dari sebuah kata memperoleh label BIO asli kata tersebut.
+   ●​ Subword lanjutan dari kata yang sama serta token khusus [CLS] dan [SEP]
+      diberikan nilai indeks pengabaian (ignore index) sebesar − 100.
+
+2. Susunan Lapisan (Layers) dan Klasifikasi Token Arsitektur model tersusun
+atas tiga komponen utama secara berurutan dari masukan hingga keluaran (Koto et
+al., 2020):
+
+   ●​ Lapisan Embedding: Mengonversi setiap token subword menjadi vektor
+      representasi berdimensi 768 yang merupakan penjumlahan dari token
+      embedding, segment embedding, dan positional embedding.
+   ●​ Tumpukan Transformer Encoder: Terdiri atas 12 blok Transformer Encoder
+      identik, di mana setiap blok memiliki 12 attention heads (masing-masing
+      berdimensi 64) untuk menangkap konteks dua arah (bidirectional) serta
+      lapisan feed-forward network berdimensi 3. 072.
+   ●​ Kepala Klasifikasi Token (Token Classification Head): Vektor representasi
+                                  768
+       kontekstual akhir ℎ𝑖 ∈ 𝑅         diteruskan ke lapisan dropout (0, 1) untuk
+       regularisasi dan satu lapisan klasifikasi linear dengan fungsi aktivasi Softmax
+       guna memprediksi distribusi probabilitas terhadap 13 kelas label BIO (Koto et
+       al., 2020):
+
+$$P(y_i \mid h_i) = \text{softmax}(W h_i + b)$$
+
+                13×768                                                       13
+dengan 𝑊 ∈ 𝑅             adalah matriks bobot lapisan klasifikasi dan 𝑏 ∈ 𝑅       adalah
+vektor bias.
+
+3. Fungsi Kerugian (Loss Function) dan Alur Pelatihan Selama tahap pelatihan
+pada training set (70%), pembaruan bobot model dioptimalkan dengan
+meminimalkan Cross-Entropy Loss yang hanya dihitung pada indeks token subword
+valid (𝑉, di mana 𝑦𝑖 ≠− 100) (Koto et al., 2020):
+
+$$\mathcal{L}_{\text{CE}} = -\frac{1}{N_{\text{valid}}} \sum_{i \in \mathcal{V}} \log
+P(y_i \mid x_i)$$
+
+dengan $N_{\text{valid}} = \vert{}\mathcal{V}\vert{}$ menyatakan jumlah token valid
+dalam satu batch, dan $P(y_i \mid x_i)$ merupakan probabilitas prediksi model
+untuk label yang benar pada token ke-𝑖. Mekanisme pengabaian indeks − 100
+mencegah bias pembobotan gradien terhadap istilah panjang yang terpecah menjadi
+banyak subword.
+
+Pada setiap akhir epoch, performa model dievaluasi menggunakan validation set
+(15% data wawancara asli) untuk memantau konvergensi dan menyimpan bobot
+model terbaik (best checkpoint). Model terbaik tersebut selanjutnya diuji secara final
+pada test set (15% data wawancara asli) untuk mengukur kemampuan generalisasi
+model pada tuturan peternak.
+
+4. Konfigurasi Hyperparameter Pelatihan Proses fine-tuning model IndoBERT
+dijalankan menggunakan konfigurasi hyperparameter standar yang mengacu pada
+prosedur eksperimen Koto et al. (2020), sebagaimana dirangkum pada tabel berikut.
+
+                         Nilai
+ Hyperparameter                               Keterangan
+                         Konfigurasi
+
+
+
+                                              Algoritma optimasi dengan
+ Optimizer               AdamW
+                                              decoupled weight decay
+
+
+
+                                              Laju pembelajaran untuk mencegah
+                                −5
+ Learning Rate           3 × 10               kerusakan bobot pra-latih
+                                              (catastrophic forgetting)
+
+
+
+                                              Peningkatan laju pembelajaran pada
+                         Linear decay +
+ LR Scheduler                                 10% langkah awal, diikuti penurunan
+                         warmup 10%
+                                              linear hingga 0
+                                              Jumlah sampel kalimat per
+ Batch Size              16
+                                              pembaruan gradien
+
+
+
+                                              Dikombinasikan dengan early
+                         Maksimal 10
+ Jumlah Epoch                                 stopping berdasarkan nilai F1-score
+                         epoch
+                                              pada validation set
+
+
+
+ Max Sequence                                 Batas maksimal panjang urutan
+                         128 token
+ Length                                       subword per kalimat
+
+
+
+                                              Parameter regularisasi untuk
+ Weight Decay            0, 01                mengendalikan besaran bobot
+                                              model
+
+
+
+                                              Probabilitas penonaktifan neuron
+ Dropout Rate            0, 1                 pada lapisan hidden dan attention
+                                              untuk mencegah overfitting
+
+
+
+Kemudian Pengukuran performa menggunakan tiga metrik standar klasifikasi entitas, yaitu
+Precision, Recall, dan F1-score (Koto et al., 2020)
+
+3.4.4 Perancangan VLM
+
+   1.​ Model dan Konfigurasi Inferensi
+
+Penelitian ini menggunakan MiniCPM-V 4.6 sebagai Vision-Language Model (VLM) untuk
+mengekstraksi temuan visual dari gambar ayam petelur. Model ini merupakan model
+multimodal yang mengintegrasikan vision encoder dan language model untuk memahami
+informasi visual serta menghasilkan respons berbasis teks. MiniCPM-V-4.6 memiliki
+arsitektur multimodal yang mengintegrasikan encoder visual SigLIP2-400M dan language
+model Qwen3.5-0.8B dengan jumlah parameter sekitar 1,3 miliar
+
+Adaptasi model dilakukan melalui pendekatan supervised fine-tuning menggunakan
+Low-Rank Adaptation (LoRA). Pendekatan ini dipilih untuk mengurangi kebutuhan sumber
+daya komputasi dengan mempertahankan bobot utama model yang telah dilatih sebelumnya
+dan melatih parameter tambahan berperingkat rendah (Hu et al., 2021). Proses adaptasi
+diarahkan agar model mampu menghasilkan informasi berupa nama phenotype, deskripsi
+visual, dan lokasi anatomis berdasarkan anotasi pada dataset penelitian. Model tidak
+diarahkan untuk mengidentifikasi atau mendiagnosis penyakit, melainkan menghasilkan
+temuan visual yang digunakan sebagai masukan dalam proses penelusuran pengetahuan.
+
+Inferensi model dilakukan menggunakan konfigurasi Thinking mode nonaktif dan mode
+visual downsampling 4x. Konfigurasi tersebut digunakan untuk mempertahankan informasi
+visual yang lebih detail selama pemrosesan gambar, sesuai dengan kebutuhan penelitian
+dalam mengamati kelainan pada bagian anatomi ayam petelur.
+
+   2.​ Phenotype Taxonomy
+
+Penyusunan phenotype taxonomy dilakukan untuk menentukan karakteristik visual yang
+menjadi target ekstraksi VLM. Taksonomi disusun berdasarkan manifestasi klinis dari lima
+penyakit yang menjadi cakupan penelitian, yaitu Chronic Respiratory Disease (CRD), Avian
+Metapneumovirus (aMPV), Infectious Coryza, Infectious Bronchitis (IB), dan Newcastle
+Disease (ND). Sumber penyusunannya berasal dari literatur veteriner dan publikasi resmi
+yang membahas gejala klinis penyakit pada unggas.
+
+Setiap phenotype didefinisikan berdasarkan lokasi anatomi dan karakteristik visual dari
+kondisi sakit/abnormal. Sementara kondisi normal direpresentasikan sebagai negasi dari
+karakteristik abnormal tersebut. Kedua kondisi ini akan menjadi anotasi deskripsi pada
+referensi visual yang digunakan. Pemetaan phenotype terhadap penyakit juga disusun dengan
+mempertimbangkan kemungkinan satu karakteristik visual berkaitan dengan lebih dari satu
+penyakit. Manifestasi klinis yang diperoleh selanjutnya diseleksi berdasarkan bagian yang
+terlihat melalui citra. Proses ini menghasilkan sejumlah phenotype yang dikelompokkan
+berdasarkan lokasi anatomi, meliputi kepala, mata, sinus infraorbital, leher, paruh, jengger,
+pial, dan hidung.
+
+                    CRD                 Coryza        ND           IB            aMPV
+
+ Kepala             Area wajah          Pembengk      Mengalami                  Pembengk
+                    bagian atas         akan wajah    pembengk                   akan
+                    tampak              parah         akan                       kepala
+                    membesar akibat     (facial       (termasuk                  hebat
+                    pembengkakan        edema)        area                       (Swollen
+                    sinus di bawah                    wajah) dan                 Head
+                    mata.                             posisi                     Syndrome)
+                                                      kepala
+                                                      sering
+                                                      tertunduk.
+
+ Mata               Terdapat cairan     Bengkak                    Terlihat      Berair
+                    berbusa atau        hebat                      berair        (lakrimasi)
+                    eksudat kental      hingga                     (lakrimasi)   ,konjungti
+                    seperti keju        kelopak                    dan           vitis,
+                    (caseous            mata                       mengeluar     kelopak
+                    exudates).          tertutup                   kan cairan    bengkak
+                                     rapat                        (discharge
+                                     (merem)                      ) bening
+                                     atau                         hingga
+                                     lengket                      keruh.
+                                     akibat
+                                     eksudat.
+
+Sinus Infraorbital Mengalami         Pembengk                     Mengalami    Pembengk
+                   pembengkakan      akan                         pembengk     akan sinus
+                   yang jelas pada   menonjol                     akan pada    infraorbital
+                   rongga di bawah   bersama                      area sinus   yang jelas
+                   mata.             area                         di bawah
+                                     sekitar                      mata.
+                                     mata.
+
+Leher                                              Terdampak                   Leher
+                                                   gangguan                    terpelintir
+                                                   saraf                       (tortikolis)
+                                                   sehingga                    pada kasus
+                                                   leher                       berat
+                                                   terpelintir
+                                                   (tortikolis)
+                                                   dan
+                                                   gemetar
+                                                   (tremor).
+
+Paruh                                Terdapat      Berkaitan      Paruh
+                                     cairan        dengan         terbuka
+                                     kental atau   peningkata     lebar
+                                     kerak         n              terus-mene
+                                     kekuninga     lendir/muk     rus karena
+                                     n yang        us             kesulitan
+                                     menempel      berlebihan     bernapas
+                                     di sekitar    dari           (gasping).
+                                     paruh.        saluran
+                                                   pernapasan
+                                                   .
+
+Jengger                                            jengger
+                                                   dan pial
+                                                   sianotik
+                                                   (kebiruan/
+                                                   keunguan
+                                                   akibat
+                                                   kurang
+                                                   oksigen)
+
+Pial                                 Mengalami
+                                     pembengk
+                                     akan dan
+                                        terlihat
+                                        membesar
+                                        (wattle
+                                        edema).
+
+ Hidung              Keluar cairan      Cairan                     Keluar       Keluar
+                     dari lubang        encer lalu                 cairan       cairan
+                     hidung             mengental,                 bening       bening
+                                        berbau                     hingga       hingga
+                                        busuk,                     keruh        kental
+                                        mengerak                                (nasal
+                                        kuning                                  discharge)
+
+Kemudian standardisasi istilah dilakukan mengacu pada terminologi yang digunakan oleh
+World Organization for Animal Health (WOAH) dan Merck Veterinary Manual. Apabila
+istilah yang sesuai tidak ditemukan secara langsung, penamaan phenotype mengikuti
+deskripsi manifestasi klinis dari sumber penyakit yang digunakan. Setiap istilah kemudian
+ditetapkan dalam bentuk kanonis berbahasa Inggris untuk menjaga konsistensi
+penggunaannya pada proses selanjutnya.
+
+
+ Istilah Indonesia      Istilah klinis Inggris    Definisi singkat
+
+
+
+                                                  Pembengkakan jaringan lunak
+ Pembengkakan           Facial edema / facial
+                                                  wajah, sering terutama di sekitar
+ wajah                  swelling
+                                                  mata dan sinus. merckvetmanual+1
+
+
+
+                                                  Edema periorbital dan kepala yang
+ Pembengkakan           Swollen head              menonjol; pada ayam sering
+ kepala hebat           syndrome (SHS)            dikaitkan dengan aMPV, terutama
+                                                  bila ada infeksi sekunder. woah+1
+
+
+
+                                                  Sekresi mata berbusa akibat
+ Cairan berbusa         Foamy/frothy ocular
+                                                  konjungtivitis dan iritasi saluran air
+ pada mata              discharge
+                                                  mata. woah+1
+
+
+
+ Eksudat seperti                                  Eksudat putih-kuning,
+                        Caseous exudate
+ keju                                             padat/kaseosa, khas infeksi sinus
+                                            atau saluran napas atas.
+                                            merckvetmanual
+
+
+
+                     Eyelids closed /
+                                            Pembengkakan berat sekitar mata
+Mata                 stuck eyelids;
+                                            menyebabkan kelopak tertutup atau
+merem/lengket        severe periorbital
+                                            lengket. woah+1
+                     swelling
+
+
+
+                     Lacrimation /          Produksi atau keluarnya air mata
+Lakrimasi
+                     epiphora               berlebih. woah
+
+
+
+                                            Peradangan konjungtiva, dapat
+Konjungtivitis       Conjunctivitis         disertai kemerahan, sekresi, dan
+                                            pembengkakan kelopak. woah+1
+
+
+
+                                            Pembesaran rongga sinus di bawah
+Pembengkakan         Infraorbital sinus
+                                            mata, dapat unilateral atau bilateral.
+sinus infraorbital   swelling / sinusitis
+                                            woah+1
+
+
+
+                                            Leher terpelintir/terpuntir akibat
+Tortikolis           Torticollis
+                                            gangguan saraf. woah+1
+
+
+
+                                            Gemetar tidak terkendali, dapat
+Tremor               Tremor
+                                            muncul pada bentuk saraf ND. woah
+
+
+
+                     Excessive mucus /      Lendir berlebih pada saluran napas
+Mukus berlebihan     mucoid nasal           atas, sering keluar dari nostril.
+                     discharge              merckvetmanual+1
+                                                  Buka paruh lebar dan napas sulit
+ Gasping               Gasping / dyspnoea         akibat obstruksi atau peradangan
+                                                  saluran napas. woah+1
+
+
+
+                                                  Warna kebiruan/keunguan pada
+ Sianosis jengger      Cyanosis of comb
+                                                  jengger dan pial akibat
+ dan pial              and wattles
+                                                  sirkulasi/oksigenasi buruk. woah+1
+
+
+
+                                                  Pembengkakan pial, khususnya
+                       Wattle edema /             dapat meluas ke ruang
+ Edema pial
+                       swollen wattles            intermandibular pada coryza.
+                                                  merckvetmanual+1
+
+
+
+                                                  Cairan keluar dari lubang hidung;
+ Nasal discharge       Nasal discharge            dapat serous, mucoid, purulent,
+                                                  atau berbau. merckvetmanual+1
+
+
+Hasil dari tahap ini berupa phenotype dictionary yang memuat identifier, nama phenotype,
+lokasi anatomi, definisi visual, referensi kondisi normal, serta keterkaitannya dengan
+penyakit. Taksonomi tersebut selanjutnya digunakan sebagai dasar kurasi gambar,
+penyusunan anotasi, dan instruksi ekstraksi visual pada MiniCPM-V 4.6.
+
+
+ Gejala /        CRD (M.
+                               Coryza                                            aMPV /
+ label           galliseptic                 ND               IB
+                               menular                                           SHS
+ checklist       um)
+
+
+
+                 Kadang,
+ Kepala:                                     Bisa, edema      Bisa, terutama     Ya,
+                 terutama
+ facial                        Ya, khas      periorbital/ke   bila sinusitis     khas
+                 bila sinus
+ edema                                       pala             sekunder           SHS
+                 membesar
+Kepala:        Tidak
+                                                                         Ya,
+swollen        sebagai      Tidak
+                                        Tidak khas    Tidak khas         sangat
+head           istilah      khas
+                                                                         khas
+syndrome       utama
+
+
+
+                                                      Ya, eksudat
+                                                                         Bisa,
+               Bisa,        Bisa,                     serous/katarrha
+Mata:                                                                    terutam
+               terutama     eksudat                   l hingga
+caseous                                 Tidak khas                       a bila
+               infeksi      mata/nasa                 kaseosa pada
+exudate                                                                  komplik
+               sekunder     l                         sinus dan
+                                                                         asi
+                                                      trakea
+
+
+
+                            Ya,
+               Ya, sinus
+Mata:                       kelopak
+               bengkak                  Bisa pada     Bisa bila          Ya,
+kelopak                     membeng
+               dapat                    edema         konjungtivitis/e   khas
+tertutup/me                 kak dan
+               menutup                  periorbital   dema               SHS
+rem                         dapat
+               kelopak
+                            tertutup
+
+
+
+Mata:
+lakrimasi,                              Bisa;                            Ya,
+               Ya, sangat
+konjungtivi                 Ya, khas    kemerahan     Ya                 sangat
+               khas
+tis, kelopak                            konjungtiva                      khas
+bengkak
+
+
+
+Sinus                                                 Bisa bila          Ya,
+               Ya, sangat               Tidak
+infraorbital                Ya, khas                  sinusitis          sangat
+               khas                     khusus
+bengkak                                               sekunder           khas
+
+
+
+                                        Ya, sangat                       Bisa
+Leher:                                                                   pada
+                            Tidak       khas pada
+tortikolis     Tidak khas                             Tidak khas         SHS
+                            khas        bentuk
+dan tremor                                                               berat
+                                        neurotropik
+                                                                         akibat
+                                                                        infeksi
+                                                                        telinga
+
+
+
+                                                                        Bisa,
+                                                                        terutam
+                            Ya,
+Paruh:                                   Bisa bila       Bisa bila      a
+               Bisa bila    sekresi
+kerak/eksu                               nasal           eksudat        eksuda
+               sekunder     kental/ber
+dat kuning                               discharge       trakea/sinus   t nasal
+                            bau
+                                                                        berkera
+                                                                        k
+
+
+
+Paruh:
+                                                         Ya, sangat
+mukus          Ya           Ya           Ya                             Ya
+                                                         khas
+berlebihan
+
+
+
+                            Bila
+Paruh:                      saluran                      Ya, sangat
+               Bisa                      Ya                             Bisa
+gasping                     napas                        khas
+                            tersumbat
+
+
+
+                                         Ya, terutama
+Jengger:                    Tidak        kasus                          Tidak
+               Tidak khas                                Tidak khas
+sianosis                    khas         berat/septise                  khas
+                                         mik
+
+
+
+                            Ya,
+Pial: wattle                                                            Tidak
+               Tidak khas   sangat       Tidak khas      Tidak khas
+edema                                                                   khas
+                            khas
+
+
+
+Hidung:                     Ya,                                         Ya,
+nasal          Ya           sangat       Ya              Ya             sangat
+discharge                   khas                                        khas
+ Hidung:                          Ya,
+ cairan                           sangat          Bisa, tetapi                    Bisa
+                 Bisa bila
+ encer lalu                       khas;           bau tidak      Bisa bila        bila
+                 komplikasi
+ kental,                          discharge       menjadi ciri   komplikasi       komplik
+                 bakteri
+ berbau,                          sering          utama                           asi
+ kuning                           berbau
+
+
+   3.​ Pembentukan Data Visual
+
+Pembentukan data visual dilakukan untuk menyediakan dataset gambar ayam petelur yang
+digunakan dalam proses ekstraksi temuan visual menggunakan Vision-Language Model
+(VLM). Dataset disusun dari gambar yang diperoleh melalui sumber literatur veteriner,
+seperti buku kedokteran hewan dan artikel ilmiah. Gambar yang dikumpulkan mencakup
+kondisi normal dan abnormal. Gambar normal digunakan sebagai referensi karakteristik
+visual anatomis tanpa kelainan yang teridentifikasi, sedangkan gambar abnormal digunakan
+sebagai referensi karakteristik fenotipe yang relevan dengan taksonomi yang telah disusun
+pada tahap sebelumnya.
+
+
+
+
+   (a)​ gambar normal​        ​      ​        ​        (b) gambar abnormal (IB)
+
+Gambar (a) adalah ayam petelur yang diamati langsung di futechi farm, sementara gambar (b)
+adalah ayam petelur dengan penyakit Infectious Bronchitis yang diperoleh dari buku Manual
+Penyakit Unggas (2014).
+
+Gambar yang diperoleh kemudian diseleksi berdasarkan relevansinya terhadap ruang lingkup
+penelitian, keterlihatan bagian anatomis, serta kualitas visual yang memungkinkan
+pengamatan terhadap karakteristik yang diperlukan. Gambar abnormal dipilih berdasarkan
+keberadaan fenotipe yang sesuai dengan taksonomi, sedangkan gambar normal dipilih
+sebagai pembanding visual untuk mengenali karakteristik anatomis yang tidak menunjukkan
+kelainan pada area yang dapat diamati. Gambar yang tidak memperlihatkan bagian anatomis
+secara memadai atau memiliki kualitas visual yang menghambat pengamatan tidak
+digunakan.
+
+Setiap gambar terpilih selanjutnya didokumentasikan melalui pencatatan metadata dan
+anotasi visual. Metadata digunakan untuk mencatat identitas gambar, lokasi berkas, kategori
+gambar, serta informasi sumber publikasi agar asal data dapat ditelusuri. Deskripsi umum
+gambar juga dicatat dalam bahasa Inggris untuk menjaga konsistensi representasi data dengan
+bahasa yang digunakan pada taksonomi dan keluaran terstruktur VLM. Atribut metadata
+gambar meliputi :
+
+image_id, image_path, source_id, source_reference, image_category, image_description
+
+Anotasi visual digunakan untuk mendokumentasikan temuan yang dapat diamati pada
+gambar. Setiap anotasi memiliki identitas tersendiri dan terhubung dengan gambar asal
+melalui image_id. Atribut anotasi meliputi annotation_id, image_id, phenotype,
+anatomical_region, visual_description, dan status. Istilah fenotipe dan lokasi anatomis
+mengikuti taksonomi yang telah ditetapkan, sedangkan deskripsi visual ditulis dalam bahasa
+Inggris secara objektif berdasarkan karakteristik yang terlihat. Status pengamatan terdiri atas
+PRESENT, UNCERTAIN, dan NOT_OBSERVED. Status NOT_OBSERVED digunakan
+ketika fenotipe tidak terlihat pada bagian anatomis yang dapat diamati, sedangkan bagian
+yang tidak dapat dinilai karena keterbatasan visibilitas tidak dianggap sebagai bukti bahwa
+fenotipe tersebut tidak ada. Satu gambar dapat memiliki lebih dari satu anotasi apabila
+memuat beberapa temuan visual.
+
+table metadata temuan visual
+
+Mencatat temuan yang terlihat pada gambar abnormal, atau status pengamatan untuk gambar
+normal jika relevan dengan fenotipe yang dinilai.
+
+
+       Atribut                          Fungsi
+
+
+annotation_id Identitas unik anotasi
+
+
+image_id             Referensi gambar asal
+
+
+phenotype            Istilah fenotipe
+
+
+anatomical_re
+                     Lokasi anatomis
+gion
+visual_descri Deskripsi objektif dalam bahasa
+ption         Inggris
+
+
+                     PRESENT, UNCERTAIN, atau
+status
+                     NOT_OBSERVED
+
+
+Setelah pencatatan metadata dan anotasi, dilakukan pemotongan gambar secara manual
+(manual cropping) pada area anatomis yang relevan. Proses ini bertujuan menyediakan
+tampilan area yang lebih spesifik agar karakteristik visual dapat diamati secara lebih terarah.
+Pemotongan dilakukan terhadap gambar yang memiliki area fenotipe yang relevan. Area
+yang dipotong ditentukan berdasarkan lokasi anatomis dan temuan yang menjadi perhatian,
+dengan tetap mempertahankan keterkaitannya terhadap gambar asli.
+
+
+
+
+gambar ayam dengan penyakit New Castle Disease Guo et, al. (2025)
+
+Setiap gambar hasil pemotongan dicatat sebagai data turunan yang memiliki identitas crop_id
+dan terhubung dengan gambar asal melalui parent_image_id. Informasi tambahan yang
+dicatat mencakup annotation_id apabila crop berkaitan dengan anotasi tertentu,
+specific_region untuk menunjukkan area anatomis yang lebih spesifik, crop_coordinates
+untuk menyimpan koordinat pemotongan berdasarkan piksel gambar asli, serta crop_path
+sebagai lokasi berkas hasil pemotongan. Pencatatan tersebut memungkinkan setiap area hasil
+cropping ditelusuri kembali ke gambar asal dan anotasi yang berkaitan.
+
+Pemisahan dataset dilakukan berdasarkan sumber publikasi dan gambar induk untuk
+mengurangi risiko kebocoran data (data leakage). Gambar asli beserta seluruh crop
+turunannya ditempatkan pada subset yang sama. Identifikasi duplikasi dilakukan sebelum
+pembagian data, sedangkan augmentasi hanya diterapkan pada subset training.
+
+3. Persiapan data Pelatihan
+Dataset hasil kurasi dan anotasi dipersiapkan dalam bentuk sampel multimodal yang terdiri
+atas gambar, instruksi ekstraksi, dan target keluaran.
+
+Augmentasi diterapkan pada subset training untuk menambah variasi visual dan mengurangi
+ketergantungan model terhadap karakteristik tampilan gambar tertentu. Transformasi dipilih
+dengan mempertimbangkan karakteristik phenotype yang menjadi target ekstraksi, terutama
+perubahan warna dan bentuk anatomis. Oleh karena itu, augmentasi dibatasi pada
+transformasi ringan yang tidak mengubah makna visual.
+
+Transformasi yang direncanakan meliputi horizontal flipping, rotasi ringan, translasi, serta
+penyesuaian kecerahan dan kontras dalam rentang terbatas.Penerapan transformasi dilakukan
+secara acak pada data training dengan kombinasi terbatas untuk menghindari perubahan
+gambar yang berlebihan.
+
+Pada mekanisme ini, citra masukan dipartisi secara adaptif menjadi kisi-kisi
+potongan lokal (local slices) berukuran dasar 448 × 448 piksel sesuai rasio aspek
+aslinya, disertai satu citra rangkuman global (global thumbnail) yang diubah
+ukurannya menjadi 448 × 448 piksel untuk mempertahankan konteks spasial
+keseluruhan. Dalam penelitian ini, batas maksimum potongan lokal ditetapkan
+sebesar max_slice_nums = 4 . Pembatasan ini dipilih untuk mengenali detail fitur
+anatomis berukuran kecil.
+
+Dataset dibagi menjadi tiga himpunan saling lepas—training set, validation set, dan
+test set—dengan proporsi 70% : 15% : 15% sebelum tahap augmentasi dijalankan,
+sehingga seluruh variasi hasil transformasi hanya terdapat pada training set. Untuk
+mencegah data leakage akibat kemiripan latar belakang, pencahayaan, maupun
+identitas individu ayam (Kapoor & Narayanan, 2023), pembagian dieksekusi
+menggunakan strategi pengelompokan sumber (source-grouped split) dengan
+aturan seluruh citra yang berasal dari satu sumber publikasi yang sama ditempatkan
+secara utuh dalam satu subset yang sama. Citra induk beserta seluruh turunan hasil
+manual cropping-nya juga dikunci pada subset yang sama.
+
+4. Konfigurasi Pelatihan LoRA
+
+Pelatihan model dilakukan menggunakan pendekatan supervised fine-tuning (SFT)
+berbasis Low-Rank Adaptation (LoRA) pada MiniCPM-V-4.6 untuk mengadaptasi
+kemampuan ekstraksi temuan visual ayam petelur tanpa memperbarui seluruh
+parameter model dasar. LoRA mempertahankan matriks bobot pra-latih 𝑊 dan
+menyuntikkan dekomposisi matriks berperingkat rendah yang dapat dilatih, sehingga
+pembaruan bobot dinyatakan sebagai (Hu et al., 2022):
+
+
+                                                         α
+                              𝑊' = 𝑊 + ∆𝑊 = 𝑊 + 𝑟 𝐵𝐴
+dengan 𝐴 dan 𝐵 adalah matriks parameter adapter yang dilatih, 𝑟 adalah nilai rank,
+dan α adalah faktor skala LoRA.
+
+1. Konfigurasi Komponen ArsitekturAdapter LoRA disisipkan secara eksklusif
+pada seluruh lapisan linear komponen language model, sedangkan komponen vision
+encoder dan penghubung visual-teks (aligner) dibekukan (frozen) guna
+mempertahankan representasi fitur visual hasil pra-pelatihan. Pada framework
+ms-swift, konfigurasi ini diimplementasikan melalui parameter tuner_type=lora,
+freeze_vit=true, freeze_aligner=true, freeze_llm=false, dan target_modules=all-linear
+(ModelScope, n.d.). Sebelum pelatihan utama dijalankan, penerapan adapter pada
+struktur MiniCPM-V-4.6 diverifikasi terlebih dahulu melalui pemeriksaan modul
+target, status pembekuan bobot, serta rasio jumlah parameter terlatih terhadap total
+parameter model (OpenBMB, n.d.).
+
+2. Penetapan Hyperparameter dan Komputasi Konfigurasi LoRA menggunakan
+𝑟 = 8, lora_alpha = 16 (rasio skala α/𝑟 = 2), dan lora_dropout = 0, 05 untuk
+menjaga kapasitas adapter tetap ringan serta mencegah overfitting pada ukuran
+dataset yang terbatas. Optimasi dijalankan menggunakan optimizer AdamW dengan
+                         −5
+learning rate awal 5 × 10 (mengacu pada pengaturan kompetitif eksperimen
+LVLM oleh Nguyen et al., 2025), penjadwalan cosine learning rate decay, warm-up
+sebesar $5\%$ dari total langkah pelatihan, weight decay 0, 01, serta maximum
+gradient norm 1, 0.
+
+Pelatihan dieksekusi pada satu unit GPU Google Colab selama 2 epoch dengan
+ukuran batch per perangkat (𝐵𝑝𝑒𝑟𝑎𝑛𝑔𝑘𝑎𝑡) sebesar 1 dan gradient accumulation (
+𝑁𝑎𝑘𝑢𝑚𝑢𝑙𝑎𝑠𝑖) sebanyak 8 langkah, sehingga menghasilkan ukuran batch efektif
+sebesar:
+
+
+             𝐵𝑒𝑓𝑒𝑘𝑡𝑖𝑓 = 𝐵𝑝𝑒𝑟𝑎𝑛𝑔𝑘𝑎𝑡 × 𝑁𝑎𝑘𝑢𝑚𝑢𝑙𝑎𝑠𝑖 × 𝑁𝐺𝑃𝑈 = 1 × 8 × 1 = 8
+Untuk efisiensi memori GPU, pelatihan mengaktifkan gradient checkpointing dan
+presisi campuran BF16 (atau FP16 menyesuaikan dukungan perangkat keras).
+Panjang maksimum sekuens ditetapkan sebesar 4. 096 token dengan menonaktifkan
+fitur packing guna menghindari ketidaksesuaian pemrosesan token multimodal
+sesuai dokumentasi resmi model (OpenBMB, n.d.). Ringkasan konfigurasi pelatihan
+disajikan pada tabel berikut.
+
+
+ Parameter                            Nilai Konfigurasi
+Metode dan Tuner                Supervised Fine-Tuning (SFT) — LoRA
+
+
+
+                                Vision encoder, aligner, dan bobot dasar
+Komponen Dibekukan (Frozen)
+                                language model
+
+
+
+Modul Target LoRA               all-linear pada language model
+
+
+
+LoRA Rank (𝑟) / Alpha (α) /
+                                8 / 16 / 0, 05 (bias=none)
+Dropout
+
+
+
+                                                 −5
+Optimizer dan Learning Rate     AdamW, 5 × 10
+
+
+
+Scheduler dan Warm-up Ratio     Cosine decay, 0, 05
+
+
+
+Weight Decay / Max Gradient
+                                0, 01 / 1, 0
+Norm
+
+
+
+Batch Size / Gradient           1 / 8 (𝐵𝑒𝑓𝑒𝑘𝑡𝑖𝑓 = 8 pada 1 GPU)
+Accumulation
+
+
+
+Jumlah Epoch                    2
+
+
+
+Presisi dan Optimasi Memori     BF16/FP16, gradient checkpointing aktif
+
+
+
+Max Sequence Length / Packing   4. 096 token / Nonaktif
+ Random Seed                           42
+
+
+3. Fungsi Kerugian, Pemantauan, dan Verifikasi Adapter Selama pelatihan pada
+training set ($70\%$), pembaruan parameter adapter dioptimalkan dengan
+meminimalkan causal language modeling loss berbasis cross-entropy yang dihitung
+secara spesifik pada token keluaran target (peran assistant):
+
+$$\mathcal{L}_{\text{SFT}} = -\sum_{t \in \mathcal{T}} \log P_\theta(y_t \mid
+x_{\text{img}}, x_{\text{inst}}, y_{<t})$$
+dengan 𝑇 adalah himpunan indeks token keluaran JSON target, 𝑥𝑖𝑚𝑔 adalah
+masukan citra, 𝑥𝑖𝑛𝑠𝑡 adalah teks instruksi, dan 𝑦<𝑡 adalah urutan token keluaran
+sebelumnya.
+
+Nilai training loss dan validation loss dicatat secara berkala, dengan penyimpanan
+checkpoint dan evaluasi pada validation set ($15\%$) di setiap akhir epoch.
+Checkpoint terbaik dipilih berdasarkan ketepatan ekstraksi phenotype dan validitas
+struktur JSON pada data validasi tanpa melibatkan test set. Setelah pelatihan
+selesai, bobot adapter LoRA disimpan secara terpisah dari model dasar dan
+diverifikasi ulang melalui pemuatan serta uji inferensi sampel, disertai dokumentasi
+log pelatihan, versi perangkat lunak, dan spesifikasi GPU untuk menjamin
+reproduksibilitas.
+
+
+
+.5 Implementasi Inferensi VLM
+Tahap implementasi inferensi bertujuan mengintegrasikan model dasar
+MiniCPM-V-4.6 dengan adapter LoRA hasil pelatihan ke dalam fungsi ekstraksi
+temuan visual ayam petelur secara terstruktur. Modul ini menerima masukan citra
+tunggal dan menghasilkan representasi phenotype yang teramati secara langsung
+tanpa melakukan penyimpulan diagnosis penyakit.
+
+1. Pemuatan Model dan Pra-pemrosesan Citra Inferensi menggunakan varian
+MiniCPM-V-4.6 Instruct yang digabungkan dengan bobot adapter LoRA terpilih.
+Varian Instruct dipilih untuk menghasilkan respons ekstraksi langsung sesuai
+instruksi tanpa keluaran penalaran panjang (chain-of-thought). Setelah dimuat,
+model diatur ke mode evaluasi (eval()) dan dijalankan di dalam konteks
+torch.inference_mode() guna menonaktifkan komputasi gradien serta menghemat
+memori selama inferensi.
+
+Setiap berkas citra masukan diverifikasi keterbacaannya dan dikonversi ke ruang
+warna RGB sebelum diteruskan ke image processor bawaan model tanpa
+perubahan ukuran manual. Untuk mempertahankan detail visual pada area anatomis
+berukuran kecil (seperti pembengkakan wajah, eksudat hidung, atau kelainan mata),
+konfigurasi pemrosesan visual menggunakan downsample_mode=4x (yang
+mempertahankan kepadatan token visual lebih tinggi dibandingkan mode 16x)
+dengan batas potongan max_slice_nums=4 selaras dengan tahap pra-pemrosesan
+pelatihan dan batasan memori perangkat edge.
+
+2. Konstruksi Prompt dan Eksekusi Generasi Citra dipasangkan dengan templat
+instruksi standar yang membatasi model agar hanya melaporkan bukti visual objektif
+dan tidak mengasumsikan area anatomis yang tertutup sebagai kondisi normal:
+
+Plaintext
+  None‎
+
+
+  Carefully examine the provided chicken image.
+
+  Identify only directly observable visual phenotypes.
+
+  Do not infer or diagnose diseases.
+
+  Do not report symptoms that cannot be visually observed.
+
+  Do not assume that an anatomical region is normal when it is not
+  visible.
+
+  Return all observable findings using the required JSON structure.
+
+  If no target phenotype can be identified, return an empty phenotypes
+  array.
+
+
+Pasangan citra dan instruksi diformat menjadi masukan multimodal menggunakan
+apply_chat_template(), lalu diproses melalui fungsi model.generate(). Strategi
+deterministic decoding diterapkan melalui parameter do_sample=false dan
+num_beams=1 untuk menjamin konsistensi keluaran pada masukan yang identik,
+dengan batas panjang generasi max_new_tokens=512 guna mengakomodasi
+ekstraksi lebih dari satu temuan dalam satu citra.
+
+3. Skema Keluaran JSON, Validasi, dan Pencatatan Log Keluaran teks hasil
+dekode distandardisasi ke dalam objek JSON dengan kunci utama phenotypes yang
+memuat daftar objek temuan (phenotype, visual_description, anatomical_region, dan
+observation_status):
+
+JSON
+ None‎
+
+
+ {
+
+     "phenotypes": [
+
+         {
+
+             "phenotype": "facial_swelling",
+
+             "visual_description": "Visible swelling around the facial
+ region",
+
+             "anatomical_region": "face",
+
+             "observation_status": "PRESENT"
+
+         }
+
+     ]
+
+ }
+
+
+
+
+Nilai observation_status dibatasi pada PRESENT (temuan terlihat jelas) dan
+UNCERTAIN (indikasi visual belum dapat dipastikan), sedangkan label
+NOT_OBSERVED tidak digunakan karena ketidaktampakan suatu fitur pada citra
+tidak menjamin kondisi normal apabila bagian tubuh terkait tidak terpotret. Citra
+tanpa temuan target direpresentasikan sebagai {"phenotypes": []}.
+
+Sebelum diteruskan ke modul integrasi berikutnya, setiap respons menjalani
+pemeriksaan teknis melalui JSON parser dan validator skema yang memverifikasi
+keberadaan kunci wajib, kelengkapan keempat atribut, kesesuaian nama phenotype
+dengan taksonomi kamus terminologi, serta validitas observation_status. Keluaran
+yang gagal diurai atau menyimpang dari skema ditandai sebagai tidak valid dan
+diisolasi. Seluruh proses inferensi—mencakup identitas citra, respons mentah,
+status validasi, waktu eksekusi, dan informasi galat—dicatat ke dalam log sistem
+untuk mendukung penelusuran dan evaluasi model. Ringkasan parameter inferensi
+disajikan pada Tabel 3.x.
+ Parameter                     Konfigurasi
+ Model dasar dan adapter      MiniCPM-V-4.6 Instruct + LoRA adapter
+
+
+
+ Mode eksekusi                eval() dengan torch.inference_mode()
+
+
+
+ Masukan dan format
+                              Citra tunggal (RGB) + prompt ekstraksi
+ warna
+
+
+
+ Downsample mode / Max
+                              4x / 4
+ slice
+
+
+
+ Strategi decoding            Deterministik (do_sample=false, num_beams=1)
+
+
+
+ Max new tokens               512
+
+
+
+ Format dan status            JSON (PRESENT, UNCERTAIN, atau
+ keluaran                     {"phenotypes": []})
+
+
+
+6. Evaluasi Model VLM
+Evaluasi dilakukan untuk mengukur kemampuan model dalam mengekstraksi
+temuan visual pada citra ayam petelur dengan membandingkan dua konfigurasi
+pada test set yang sama guna mengisolasi kontribusi pelatihan LoRA:
+
+
+ Kode     Konfigurasi Model
+
+
+
+ E0       MiniCPM-V-4.6 pretrained tanpa adapter LoRA (baseline)
+
+
+
+          MiniCPM-V-4.6 dengan adapter LoRA hasil supervised
+ E1
+          fine-tuning
+
+
+3.x.1 Protokol dan Konfigurasi Pengujian
+Pengujian menggunakan test set (15%) hasil pemisahan terkelompok
+(source-grouped split) pada tahap persiapan data, yang berisi citra terkonfirmasi
+ayam petelur tanpa augmentasi. Setiap citra dipasangkan dengan anotasi acuan
+(ground truth) yang memuat nama phenotype, deskripsi visual, wilayah anatomis,
+dan status pengamatan.
+
+Kedua model dijalankan secara terpisah pada lingkungan perangkat keras dan
+perangkat lunak yang identik dengan pengaturan berikut:
+
+   ●​ Konfigurasi Inferensi: Menggunakan prompt ekstraksi, image processor
+      (max_slice_nums = 4), ukuran batch 1, serta parameter deterministic decoding
+      (do_sample=false, num_beams=1, dan max_new_tokens=512) agar
+      perbandingan berfokus pada pengaruh adapter LoRA.
+   ●​ Pencatatan Log: Sebelum pengukuran waktu dimulai, dilakukan tahap
+      pemanasan (warm-up) untuk menstabilkan inisialisasi GPU. Setiap hasil
+      inferensi dicatat beserta identitas citra, konfigurasi model, keluaran mentah,
+      hasil parsing JSON, waktu inferensi, dan memori puncak GPU untuk
+      keperluan analisis kesalahan dan reproduksibilitas.
+3.x.2 Metrik Evaluasi Ekstraksi Phenotype
+Karena satu citra dapat memuat lebih dari satu temuan, evaluasi ekstraksi
+dirumuskan sebagai klasifikasi multi-label pada pasangan (citra, phenotype) setelah
+nama phenotype dinormalisasi ke istilah kanonis kamus terminologi. Prediksi
+dikategorikan sebagai True Positive (𝑇𝑃) jika sesuai anotasi acuan pada citra yang
+sama, False Positive (𝐹𝑃) jika tidak tercantum pada anotasi acuan, dan False
+Negative (𝐹𝑁) jika gagal dideteksi model. Citra dengan anotasi kosong ([]) tetap
+diujikan untuk mengukur ketahanan model dalam menekan halusinasi visual (𝐹𝑃).
+
+Performa ekstraksi diukur menggunakan Precision, Recall, dan F1-score per
+kategori phenotype, lalu dirangkum menggunakan Macro-F1 sebagai metrik utama
+agar setiap kelas berbobot setara meskipun frekuensi kemunculannya (support)
+berbeda (Koto et al., 2020):
+
+
+                          𝑇𝑃                𝑇𝑃              𝑃𝑟𝑒𝑐𝑖𝑠𝑖𝑜𝑛×𝑅𝑒𝑐𝑎𝑙𝑙
+           𝑃𝑟𝑒𝑐𝑖𝑠𝑖𝑜𝑛 = 𝑇𝑃+𝐹𝑃 , 𝑅𝑒𝑐𝑎𝑙𝑙 = 𝑇𝑃+𝐹𝑁 , 𝐹1 = 2 × 𝑃𝑟𝑒𝑐𝑖𝑠𝑖𝑜𝑛+𝑅𝑒𝑐𝑎𝑙𝑙
+
+                                                     𝐾
+                                                 1
+                               𝑀𝑎𝑐𝑟𝑜 − 𝐹1 = 𝐾 ∑ 𝐹1𝑘
+                                                     𝑘=1
+dengan 𝐾 adalah jumlah kategori phenotype yang dievaluasi. Selain itu, digunakan
+Exact Match Ratio (subset accuracy) untuk mengukur proporsi citra yang seluruh
+himpunan prediksi phenotype-nya identik dengan anotasi acuan (scikit-learn, n.d.):
+                                      𝐽𝑢𝑚𝑙𝑎ℎ𝑐𝑖𝑡𝑟𝑎𝑑𝑒𝑛𝑔𝑎𝑛ℎ𝑖𝑚𝑝𝑢𝑛𝑎𝑛𝑝𝑟𝑒𝑑𝑖𝑘𝑠𝑖𝑡𝑒𝑝𝑎𝑡
+                 𝐸𝑥𝑎𝑐𝑡𝑀𝑎𝑡𝑐ℎ𝑅𝑎𝑡𝑖𝑜 =          𝐽𝑢𝑚𝑙𝑎ℎ𝑠𝑒𝑙𝑢𝑟𝑢ℎ𝑐𝑖𝑡𝑟𝑎𝑝𝑒𝑛𝑔𝑢𝑗𝑖𝑎𝑛
+3.x.3 Evaluasi Atribut dan Validitas Struktur Keluaran
+Untuk mengevaluasi kelengkapan informasi terstruktur tanpa mencampurkannya
+dengan kesalahan deteksi phenotype, penilaian atribut hanya dihitung pada
+pasangan phenotype yang berhasil dicocokkan (𝑇𝑃):
+
+     1.​ Akurasi Wilayah Anatomis dan Status Pengamatan: Dihitung berdasarkan
+         rasio kesesuaian nilai anatomical_region serta ketepatan klasifikasi biner
+         observation_status (PRESENT atau UNCERTAIN) terhadap anotasi acuan.
+     2.​ Kualitas Deskripsi Visual: Nilai visual_description pada setiap pasangan 𝑇𝑃
+         dinilai menggunakan rubrik skala 0 −− 2 berikut, lalu dirangkum dalam
+         bentuk distribusi skor dan nilai rata-rata:
+ Skor      Kriteria Penilaian Deskripsi Visual
+
+
+
+           Tidak sesuai dengan bukti visual atau memuat informasi spekulatif di
+ 0
+           luar citra
+
+
+
+           Sebagian sesuai dengan citra, tetapi kurang lengkap atau terdapat
+ 1
+           ketidaktepatan detail
+
+
+
+           Sepenuhnya sesuai dengan bukti visual dan menggambarkan temuan
+ 2
+           secara memadai
+
+
+    3.​ Validitas Struktur JSON: Diukur menggunakan JSON Validity Rate untuk
+        memastikan keluaran dapat diurai (parsed), memuat kunci phenotypes
+        beserta atribut wajib, serta mematuhi taksonomi nama phenotype dan nilai
+        observation_status:
+$$\text{JSON Validity Rate} = \frac{\text{Jumlah keluaran JSON valid}}{\text{Jumlah
+seluruh citra pengujian}} \times 100\%$$
+Keluaran yang gagal diurai dicatat secara terpisah sebagai kegagalan format dan
+tidak diperlakukan sebagai prediksi kosong ([]).
+
+3.x.4 Evaluasi Efisiensi Inferensi dan Analisis Kesalahan
+Efisiensi komputasi E0 dan E1 dibandingkan berdasarkan waktu inferensi per citra
+(dirangkum dengan nilai rata-rata dan median, dihitung sejak masukan diproses
+hingga token selesai dibangkitkan tanpa menyertakan waktu pemuatan model) serta
+penggunaan memori puncak GPU (peak GPU memory).
+Selanjutnya, dilakukan analisis kesalahan kualitatif dan kuantitatif dengan
+mengelompokkan kegagalan model ke dalam enam kategori: (1) false positive, (2)
+false negative, (3) kesalahan wilayah anatomis, (4) kesalahan status pengamatan,
+(5) ketidaktepatan deskripsi visual, dan (6) kegagalan struktur JSON. Hasil evaluasi
+ini dimaknai sebagai tingkat kesesuaian ekstraksi visual terhadap anotasi acuan
+penelitian yang disusun oleh peneliti—bukan sebagai ukuran akurasi diagnosis klinis
+veteriner—serta mempertimbangkan perbedaan karakteristik visual antara citra
+sumber literatur dan kondisi pencahayaan kandang lapangan.
+
+
+
+"lanjutkan metodolgi fix vlm"
+
+Note * alasan menggunakan label sistem di ner tetapi menggunakan fenotip di vlm adalah
+untuk skalabilitas sistem sehingga mudah untuk pengembangan selanjutnya, karena ner
+nantinya tidak hanya dari satu sistem untuk banyak penyakit, sementara vlm di fenotip lebih
+khusus dan unik, pasti memiliki gejala unik di setiap penyakit nya, tinggal di perbarui di
+repository fenotip nya.
+
+3.4.5 Perancangan Entity Linking dan Normalization
+
+3.4.6 Perancangan Logic Collision Handling
+
+3.4.7 Perancangan Structured Query Representation
+
+3.4.8 Perancangan Hybrid Retrieval
+
+3.4.9 Perancangan Context Fusion dan Answer Generation
+
+3.4.10 Implementasi dan Integrasi Sistem [SABTU INI TARGET]
+
+Membangun sistem, mulai dari pengetahuan, model, modul pemrosesan, hingga sistem
+terintegrasi.
+
+3.5 Demonstrasi (Demonstration)
+
+   ●​ 3.5.1 Skenario Penggunaan Text-only
+   ●​ 3.5.2 Skenario Penggunaan Image-only
+   ●​ 3.5.3 Skenario Penggunaan Multimodal
+   ●​ 3.5.4 Skenario Konflik dan Ketidakpastian
+
+Menjalankan pada kasus-kasus yang merepresentasikan kebutuhan inspeksi kesehatan ayam
+petelur.
+
+3.6 Evaluasi (Evaluation)
+
+   ●​ 3.6.6 Evaluasi Keluaran Sistem oleh Dokter Hewan
+   ●​ 3.6.7 Ablation Study
+
+Mengukur performa setiap komponen dan kualitas keseluruhan keluaran sistem, termasuk
+analisis hasil pengujian.
+
+3.7 Komunikasi (Communication)
+
+   ●​ Penyajian penelitian.
+   ●​ Penyampaian hasil evaluasi dan kontribusi penelitian.
+
+
+
+
+        NOTE :
+
+   -​   di bab 3 perlu dijelaskan label data nya (kalau jadi multimodal berarti buat label untuk teks
+        dan image)
+   -​   perlu ada flowchart dan contoh data nya, agar pembaca paham
+   -​   pastikan penjelasan alurnya jelas
+   -​   revisi flowchart DSRM bagian arrow untuk iterasi (dan flowchart nya harus sesuai if else)
+   -​   SUMBER DATA (ini penting), pastikan dari banyak sumber dan nanti di validasi KG nya
+        oleh vet, bisa scrapping dari internet tapi pastikan valid, atau mencari sumber dari buku tapi
+        yang banyak.
+
+
+
+        tanyakan apakah data dari CEVA valid sebagai acuan dasar ?
+
+        apkaah alur pembuatan knowledge graph diperlukan?
+
+        apakah ner untuk entity extraction dan knowledge graph builder sama? [tidak, soalnya bahasa
+        nya beda, yang sama nanti penyusunan canonical library nya]
+
+        kan ada konteks lingkungan, terus NER nya bagaimana?
+
+        [TIDAK PERLU PAKAI MTL, INTENT CLASSIFICATION TIDAK URGENT, DAN
+        CUKUP PAKAI NER]
+
+        [FIX VLM DI FINE TUNE HANYA BAGIAN TEKS ENCODER, SEPERTI CHICK VLM,
+        DAN DI BANDINGKAN HASILNYA DENGAN BASE, QUANTIZE, DAN HASIL
+        QUANTIZE + FINE TUNE]
+3.4.2 Perancangan Knowledge Graph
+
+jadi perancangan knowledge graph mengacu pada penelitian ini :
+https://arxiv.org/html/2309.17255v1. pada penelitian tersebut membahas terkait,​
+Menyatakan bahwa KG development memiliki fase data source selection, ontology
+construction, knowledge extraction, knowledge ingestion and validation
+

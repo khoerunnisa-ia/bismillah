@@ -1,0 +1,108 @@
+metadata:
+  generated: "2026-12-03"
+  source_spec: "Permintaan pengguna dan temuan audit dalam percakapan; tidak tersedia spec.md formal"
+  target_plan: "plan.md"
+
+summary:
+  total_requirements: 6
+  covered_requirements: 6
+  missing_requirements: 0
+  coverage_percentage: 100.0
+
+requirements:
+  - req_id: "REQ-001"
+    req_description: "Membetulkan evaluasi Bab 2.9 dan menyelaraskan evaluasi Bab 3."
+    priority: "P1"
+    plan_mapping:
+      phase: "Tahap-2 dan Tahap-3"
+      phase_name: "Evaluasi"
+      items:
+        - item_id: "2.1"
+          description: "Memperbaiki definisi dan notasi evaluasi Bab 2.9."
+        - item_id: "3.3"
+          description: "Menyelaraskan evaluasi fase 2C dengan Bab 2.9."
+    notes: "FSR tidak disamakan dengan precision; Macro-F1 menggunakan notasi per kelas."
+  - req_id: "REQ-002"
+    req_description: "Memvalidasi metodologi Bab 3 fase 2A–2C terhadap verbatim dan sumber final."
+    priority: "P1"
+    plan_mapping:
+      phase: "Tahap-3"
+      phase_name: "Validasi Bab 3"
+      items:
+        - item_id: "3.1"
+          description: "Memvalidasi fase 2A."
+        - item_id: "3.2"
+          description: "Memvalidasi fase 2B."
+        - item_id: "3.3"
+          description: "Menyelaraskan fase 2C."
+    notes: ""
+  - req_id: "REQ-003"
+    req_description: "Menyelaraskan Bab 2 bagian 2.1–2.8 dan 2.10 dengan metodologi tervalidasi."
+    priority: "P1"
+    plan_mapping:
+      phase: "Tahap-4"
+      phase_name: "Penyelarasan Bab 2"
+      items:
+        - item_id: "4.1"
+          description: "Menyelaraskan subbab 2.1–2.8."
+        - item_id: "4.2"
+          description: "Merampingkan subbab 2.10."
+    notes: ""
+  - req_id: "REQ-004"
+    req_description: "Menjaga hierarki sumber, sitasi terverifikasi, dan bib final tanpa perubahan."
+    priority: "P1"
+    plan_mapping:
+      phase: "Semua tahap"
+      phase_name: "Validasi sumber"
+      items:
+        - item_id: "1.1"
+          description: "Menetapkan matriks sumber dan batas perubahan."
+        - item_id: "2.1"
+          description: "Memperbaiki evaluasi berdasarkan sumber."
+        - item_id: "3.1"
+          description: "Memvalidasi fase 2A."
+        - item_id: "3.2"
+          description: "Memvalidasi fase 2B."
+        - item_id: "3.3"
+          description: "Memvalidasi fase 2C."
+        - item_id: "4.1"
+          description: "Menyelaraskan Bab 2.1–2.8."
+        - item_id: "4.2"
+          description: "Menyelaraskan Bab 2.10."
+        - item_id: "5.1"
+          description: "Mengintegrasikan perubahan tanpa mengubah bib."
+    notes: "Daftar pustaka final diperlakukan sebagai berkas baca-saja."
+  - req_id: "REQ-005"
+    req_description: "Menerapkan format LaTeX dan bahasa ilmiah, mencatat perubahan, serta memvalidasi kompilasi."
+    priority: "P1"
+    plan_mapping:
+      phase: "Tahap-5"
+      phase_name: "Integrasi dan validasi"
+      items:
+        - item_id: "5.1"
+          description: "Mengintegrasikan perubahan yang disetujui."
+        - item_id: "5.2"
+          description: "Mencatat perubahan dan memvalidasi hasil."
+    notes: ""
+  - req_id: "REQ-006"
+    req_description: "Menjelaskan perubahan substantif dan menunggu persetujuan sebelum menyunting naskah utama."
+    priority: "P1"
+    plan_mapping:
+      phase: "Tahap-1 dan Tahap-5"
+      phase_name: "Gerbang persetujuan"
+      items:
+        - item_id: "1.1"
+          description: "Menetapkan matriks sumber dan gerbang persetujuan."
+        - item_id: "5.1"
+          description: "Mengintegrasikan perubahan setelah persetujuan."
+    notes: ""
+
+missing_requirements: []
+orphan_plan_items: []
+
+validation:
+  passed: true
+  errors: []
+  warnings:
+    - "Tidak tersedia spec.md formal; REQ-001–REQ-006 diturunkan dari permintaan pengguna dan temuan audit."
+    - "Tidak ditemukan constitution.md; aturan v4 dan skills/formatting.md digunakan sebagai acuan."

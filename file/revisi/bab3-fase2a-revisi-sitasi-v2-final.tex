@@ -1,0 +1,26 @@
+% Revisi Bab 3 fase 2A: justifikasi penyakit, konstruksi KG, dan VLM.
+% Klaim bersumber dicocokkan dengan verifikasi-verbatim-fase2a.md.
+
+\subsubsection*{Justifikasi Pemilihan Penyakit Target}
+
+Penyakit pernapasan pada unggas dapat menyebar cepat, memiliki tingkat morbiditas tinggi, dan kerap disertai infeksi campuran yang menimbulkan kerugian ekonomi (Liu et al., 2025). Patogen yang menjadi cakupan penelitian meliputi virus \textit{Infectious Bronchitis}, virus \textit{Newcastle Disease}, \textit{Avian Metapneumovirus}, \textit{Haemophilus paragallinarum} penyebab \textit{Infectious Coryza}, serta \textit{Mycoplasma gallisepticum} penyebab \textit{Chronic Respiratory Disease} (Liu et al., 2025).
+
+Penelitian ini membatasi cakupan pada lima penyakit tersebut. Rekapitulasi peneliti yang dirujuk pada Bab 2 mencatat 495 dari 1.037 laporan Ceva Poultry Indonesia pada Januari 2024--Juli 2026 (47,73%); angka tersebut belum diverifikasi melalui sumber langsung sehingga digunakan sebagai konteks awal, bukan sebagai estimasi prevalensi. Rubrik prioritas penelitian mencakup keparahan klinis, ketersediaan mitigasi, penularan, prevalensi lokal, dan dampak ekonomi. Tema kriteria tersebut sejalan dengan praktik umum prioritisasi patogen yang dibahas oleh Pulik et al. (2026).
+
+\subsection*{3.4.2 Perancangan Knowledge Graph}
+
+Ontologi mendefinisikan konsep, relasi, tipe entitas, properti, dan aturan yang membentuk struktur semantik \textit{Knowledge Graph} (KG) (Hofer et al., 2024). Berdasarkan skema tersebut, penelitian ini memisahkan \textit{Domain KG} untuk pengetahuan veteriner umum dan \textit{Case KG} untuk observasi serta konteks kasus. Pemisahan pengetahuan umum dan informasi kasus ini sejalan dengan penggunaan ontologi sebagai model umum yang dapat dilengkapi informasi kasus spesifik (Xu et al., 2023).
+
+Konstruksi KG mengikuti kerangka \textit{Extract, Define, Canonicalize} (EDC), yang memisahkan ekstraksi terbuka, pendefinisian skema, dan kanonisasi pascaekstraksi (Zhang \& Soh, 2024). Dalam penelitian ini, hasil ekstraksi dipetakan ke entitas dan relasi kanonis sesuai ontologi; rincian \textit{entity linking} dijelaskan pada Subbab 3.4.5.
+
+Fakta direpresentasikan sebagai triple hubungan antarentitas atau triple atribut sesuai bentuk representasi yang digunakan dalam konstruksi KG (Xu et al., 2023). Setiap fakta yang dimasukkan ke dalam graf ditautkan ke catatan sumber agar asal-usulnya dapat ditelusuri. Metadata \textit{provenance} pada tingkat pernyataan dapat membantu menelusuri asal fakta dan mengidentifikasi nilai yang keliru (Hofer et al., 2024). Evaluasi kualitas KG dijelaskan pada Subbab 3.6.1 dan mengikuti metrik pada Bab 2 Subbab 2.9.1.
+
+\subsection*{3.4.4 Perancangan VLM}
+
+Penelitian ini menggunakan MiniCPM-V-4.6 sebagai VLM dan membandingkan model dasar pralatih (\textbf{E0}) dengan model yang diadaptasi menggunakan LoRA (\textbf{E1}) pada \textit{test set} yang sama. LoRA membekukan bobot pralatih dan menambahkan matriks dekomposisi berperingkat rendah yang dapat dilatih untuk mengurangi jumlah parameter yang diperbarui (Hu et al., 2022).
+\begin{equation}
+    W' = W + \Delta W = W + \frac{\alpha}{r}BA
+\end{equation}
+dengan $W$ merupakan bobot pralatih, $A$ dan $B$ matriks parameter LoRA, $r$ peringkat matriks, dan $\alpha$ faktor penskalaan (Hu et al., 2022). Pada konfigurasi penelitian ini, LoRA diterapkan pada lapisan linear komponen \textit{language model}, sedangkan \textit{vision encoder} dan \textit{aligner} dibekukan. Pelatihan dan inferensi menggunakan presisi BF16/FP16 tanpa kuantisasi.
+
+Model menghasilkan temuan \textit{phenotype} dan atribut terkait dalam format JSON sesuai skema keluaran penelitian. Metrik dan prosedur evaluasi E0 dan E1 dijelaskan pada Bab 2 Subbab 2.9.2 dan Bab 3 Subbab 3.6.2.

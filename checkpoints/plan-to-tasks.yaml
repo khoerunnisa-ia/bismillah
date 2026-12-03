@@ -1,0 +1,129 @@
+metadata:
+  generated: "2026-12-03"
+  source_plan: "plan.md"
+  target_tasks: "task.md"
+
+summary:
+  total_plan_items: 9
+  covered_plan_items: 9
+  missing_plan_items: 0
+  coverage_percentage: 100.0
+  total_tasks_generated: 9
+  orphan_tasks: 0
+
+phases:
+  - phase_id: "Tahap-1"
+    phase_name: "Mengunci Acuan dan Batas Perubahan"
+    items:
+      - item_id: "1.1"
+        description: "Menetapkan matriks sumber, isu, dan gerbang persetujuan."
+        tasks:
+          - task_id: "T001"
+            description: "Petakan isu audit, sumber bukti, dan batas persetujuan."
+        notes: ""
+  - phase_id: "Tahap-2"
+    phase_name: "Mengunci Evaluasi Bab 2.9"
+    items:
+      - item_id: "2.1"
+        description: "Memperbaiki definisi dan notasi evaluasi."
+        tasks:
+          - task_id: "T002"
+            description: "Koreksi FSR, notasi Macro-F1, dan markup."
+        notes: ""
+  - phase_id: "Tahap-3"
+    phase_name: "Memvalidasi Metodologi Bab 3"
+    items:
+      - item_id: "3.1"
+        description: "Memvalidasi fase 2A."
+        tasks:
+          - task_id: "T003"
+            description: "Validasi fase 2A terhadap verbatim."
+        notes: ""
+      - item_id: "3.2"
+        description: "Memvalidasi fase 2B."
+        tasks:
+          - task_id: "T004"
+            description: "Validasi fase 2B terhadap verbatim."
+        notes: ""
+      - item_id: "3.3"
+        description: "Menyelaraskan fase 2C dengan Bab 2.9."
+        tasks:
+          - task_id: "T005"
+            description: "Selaraskan fase 2C dan tinjau metrik serta pembagian data."
+        notes: ""
+  - phase_id: "Tahap-4"
+    phase_name: "Menyelaraskan Bagian Bab 2 Lainnya"
+    items:
+      - item_id: "4.1"
+        description: "Menyelaraskan subbab 2.1–2.8."
+        tasks:
+          - task_id: "T006"
+            description: "Selaraskan subbab 2.1–2.8 dengan Bab 3 tervalidasi."
+        notes: ""
+      - item_id: "4.2"
+        description: "Merampingkan subbab 2.10."
+        tasks:
+          - task_id: "T007"
+            description: "Hilangkan pengulangan dan klaim yang tidak sesuai."
+        notes: ""
+  - phase_id: "Tahap-5"
+    phase_name: "Integrasi dan Validasi Naskah"
+    items:
+      - item_id: "5.1"
+        description: "Mengintegrasikan perubahan yang disetujui."
+        tasks:
+          - task_id: "T008"
+            description: "Integrasikan revisi yang disetujui ke naskah utama."
+        notes: "Persetujuan pengguna telah diberikan; integrasi selesai."
+      - item_id: "5.2"
+        description: "Mencatat perubahan dan memvalidasi hasil."
+        tasks:
+          - task_id: "T009"
+            description: "Lengkapi log, tinjau diff, validasi, dan kompilasi."
+        notes: ""
+
+missing_plan_items: []
+orphan_tasks: []
+
+upstream_trace:
+  - plan_item: "1.1"
+    source_requirements: ["REQ-004", "REQ-006"]
+    tasks: ["T001"]
+    full_trace: "REQ-004,REQ-006 → Tahap-1.1 → T001"
+  - plan_item: "2.1"
+    source_requirements: ["REQ-001", "REQ-004"]
+    tasks: ["T002"]
+    full_trace: "REQ-001,REQ-004 → Tahap-2.1 → T002"
+  - plan_item: "3.1"
+    source_requirements: ["REQ-002", "REQ-004"]
+    tasks: ["T003"]
+    full_trace: "REQ-002,REQ-004 → Tahap-3.1 → T003"
+  - plan_item: "3.2"
+    source_requirements: ["REQ-002", "REQ-004"]
+    tasks: ["T004"]
+    full_trace: "REQ-002,REQ-004 → Tahap-3.2 → T004"
+  - plan_item: "3.3"
+    source_requirements: ["REQ-001", "REQ-002", "REQ-004"]
+    tasks: ["T005"]
+    full_trace: "REQ-001,REQ-002,REQ-004 → Tahap-3.3 → T005"
+  - plan_item: "4.1"
+    source_requirements: ["REQ-003", "REQ-004"]
+    tasks: ["T006"]
+    full_trace: "REQ-003,REQ-004 → Tahap-4.1 → T006"
+  - plan_item: "4.2"
+    source_requirements: ["REQ-003", "REQ-004"]
+    tasks: ["T007"]
+    full_trace: "REQ-003,REQ-004 → Tahap-4.2 → T007"
+  - plan_item: "5.1"
+    source_requirements: ["REQ-004", "REQ-005", "REQ-006"]
+    tasks: ["T008"]
+    full_trace: "REQ-004,REQ-005,REQ-006 → Tahap-5.1 → T008"
+  - plan_item: "5.2"
+    source_requirements: ["REQ-005"]
+    tasks: ["T009"]
+    full_trace: "REQ-005 → Tahap-5.2 → T009"
+
+validation:
+  passed: true
+  errors: []
+  warnings: []

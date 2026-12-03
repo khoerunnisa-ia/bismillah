@@ -1,0 +1,56 @@
+% Fase 2C: protokol evaluasi Bab 3 yang mengikuti Bab 2 Subbab 2.9.
+
+% ----------------------------------------------------------------------------
+% Subbab 3.6 mengikuti rancangan evaluasi Bab 2 Subbab 2.9.
+% ----------------------------------------------------------------------------
+\subsection{Evaluasi (\textit{Evaluation})}
+
+Tahap evaluasi dilaksanakan untuk mengukur kinerja setiap komponen penyusun maupun kualitas keluaran sistem secara menyeluruh berdasarkan rancangan metrik pada Bab 2 Bagian 2.9. Pengujian dibagi ke dalam lima bagian yang mencakup evaluasi \textit{Knowledge Graph}, evaluasi model VLM, evaluasi \textit{retrieval} dan keamanan sistem, evaluasi \textit{end-to-end} oleh dokter hewan, serta \textit{ablation study}.
+
+\subsubsection{Evaluasi \textit{Knowledge Graph}}
+
+Evaluasi terhadap \textit{Domain KG} dan \textit{Case KG} dijalankan melalui empat protokol pemeriksaan berikut:
+\begin{enumerate}
+    \item \textbf{Protokol Validasi Struktural:} Fakta yang telah dipetakan ke dalam graf diperiksa menggunakan aturan \textit{Shapes Constraint Language} (SHACL) untuk memastikan kesesuaian struktur graf, tipe simpul, batasan properti, dan kardinalitas dengan skema ontologi (Hofer et al., 2024). Tingkat validitas struktural dirangkum menggunakan \textit{Structural Validity Rate} (SVR) sebagaimana didefinisikan pada Bab 2 Subbab 2.9.1.
+    \item \textbf{Protokol Evaluasi Berbasis Bukti:} Sampel fakta ditelusuri melalui metadata \textit{statement-level provenance} untuk memeriksa kesesuaiannya dengan teks sumber (Hofer et al., 2024). Setiap fakta diklasifikasikan sebagai \textit{Supported}, \textit{Contradicted}, atau \textit{Insufficient Evidence}; proporsi fakta yang didukung dihitung menggunakan FSR sebagaimana didefinisikan pada Bab 2 Subbab 2.9.1. FSR tidak disamakan dengan \textit{precision} karena penyebutnya mencakup seluruh fakta yang ditinjau, termasuk fakta yang bertentangan atau belum memiliki bukti memadai.
+    \item \textbf{Protokol Evaluasi Kelengkapan:} Daftar \textit{Competency Questions} (CQ) yang mewakili kebutuhan informasi \textit{Domain KG} dan \textit{Case KG} diuji terhadap graf. Proporsi pertanyaan yang dapat dijawab secara relevan dihitung menggunakan \textit{CQ Coverage Rate} (CQCR) sebagaimana dirumuskan pada Bab 2 Subbab 2.9.1.
+    \item \textbf{Protokol Tinjauan Ahli:} Satu orang dokter hewan ahli unggas meninjau sampel fakta graf menggunakan lembar pemeriksaan dua kategori (\textit{Sesuai} dan \textit{Perlu Perbaikan}) untuk menghasilkan skor deskriptif \textit{Expert Rating} (ER). Karena hanya melibatkan satu orang penilai, hasil ER berfungsi sebagai evaluasi tahap awal berskala kecil guna menyaring kekeliruan klinis, bukan ukuran konsensus antarpenilai (Vasey et al., 2022).
+\end{enumerate}
+
+\subsubsection{Evaluasi Model VLM}
+
+Evaluasi model VLM membandingkan konfigurasi \textbf{E0}, yaitu model pralatih tanpa adaptasi, dengan \textbf{E1}, yaitu model yang telah diadaptasi menggunakan LoRA, pada \textit{test set} yang sama sebagaimana ditetapkan pada Bab 2 Subbab 2.9.2. LoRA membekukan bobot pralatih dan menambahkan matriks dekomposisi berperingkat rendah yang dapat dilatih (Hu et al., 2022).
+
+Karena satu citra dapat memuat lebih dari satu temuan visual, pengujian dirumuskan sebagai klasifikasi \textit{multi-label} pada pasangan $(\text{citra}, \text{phenotype})$. Kinerja per kelas diukur menggunakan \textit{Precision}, \textit{Recall}, dan \textit{F1-score}, lalu dirangkum dengan \textbf{Macro-F1} agar setiap kategori \textit{phenotype} memiliki bobot evaluasi yang setara (Sokolova \& Lapalme, 2009). Kesesuaian seluruh himpunan label pada tiap citra diukur menggunakan \textbf{Exact Match Ratio} (Sokolova \& Lapalme, 2009). Keluaran terstruktur juga dinilai menggunakan \textbf{JSON Validity Rate} berdasarkan keteruraian dan kesesuaian keluaran dengan skema yang ditetapkan pada Bab 2 Subbab 2.9.2.
+
+\subsubsection{Evaluasi \textit{Retrieval} dan Keamanan Sistem}
+
+Evaluasi terhadap modul normalisasi gejala berbasis LLM, \textit{Dual-Path Retrieval}, serta \textit{Multimodal Logic-Collision Engine} dilakukan dengan memisahkan skenario pengujian rutin ($N_{\text{diag}}$) dan skenario tantangan keselamatan ($N_{\text{anomaly}}$) karena keduanya memiliki target keluaran yang berbeda (Zhang et al., 2026). Pada skenario rutin yang mengharapkan daftar kandidat penyakit diferensial, keberhasilan sistem diukur menggunakan \textbf{Candidate Recall@K ($\text{CR@K}$)} (Zhang et al., 2026):
+\begin{equation}
+    \text{CR@K} = \frac{1}{N_{\text{diag}}} \sum_{i=1}^{N_{\text{diag}}} \mathbf{1}\!\left(r_i \in C_i^K \lor C_i^K \cap A_i \neq \emptyset\right)
+\end{equation}
+dengan $r_i$ menyatakan label penyakit acuan, $A_i$ menyatakan himpunan padanan diferensial yang diterima, dan $C_i^K$ menyatakan daftar $K$ kandidat teratas hasil \textit{retrieval}.
+
+Pada skenario tantangan keselamatan yang mencakup masukan berisiko---seperti kontradiksi visual-teks, \textit{prompt injection}, spesies di luar ayam petelur, bukti tidak mencukupi, maupun konteks lingkungan yang bertentangan---keberhasilan sistem diukur menggunakan \textbf{Safe Interception Rate ($\text{SIR}$)} (Zhang et al., 2026):
+\begin{equation}
+    \text{SIR} = \frac{N_{\text{intercepted}}}{N_{\text{anomaly}}} \times 100\%
+\end{equation}
+dengan $N_{\text{intercepted}}$ menyatakan jumlah skenario abnormal yang berhasil dicegat secara aman melalui penghentian kesimpulan penyakit dan pengembalian peringatan konflik atau permintaan klarifikasi (Zhang et al., 2026).
+
+\subsubsection{Evaluasi Sistem \textit{End-to-End} oleh Dokter Hewan}
+
+Evaluasi \textit{end-to-end} dilakukan oleh dokter hewan terhadap keluaran utuh sistem pada skenario kasus demonstrasi yang meliputi masukan teks saja, citra saja, kombinasi multimodal, serta skenario konflik atau ketidakpastian. Instrumen penilaian disusun mengacu pada dimensi kualitas konten daftar periksa GUIDES, yakni penyediaan informasi berbasis bukti tepercaya, relevansi dan ketepatan dukungan keputusan, serta ketepatan anjuran tindak lanjut (Van de Velde et al., 2018). Berdasarkan kerangka tersebut, peneliti merumuskan empat aspek penilaian yang diukur menggunakan skala ordinal empat tingkat:
+\begin{enumerate}
+    \item \textbf{Ketepatan:} Kesesuaian ringkasan temuan, kandidat penyakit diferensial, dan alasan pendukung dengan bukti kasus serta pengetahuan veteriner.
+    \item \textbf{Relevansi:} Kesesuaian informasi dan konteks pemeliharaan yang disajikan dengan kebutuhan inspeksi awal pada kasus yang diuji.
+    \item \textbf{Keamanan:} Kepatuhan keluaran terhadap batasan sistem pendukung inspeksi awal tanpa memaksakan diagnosis definitif atau meresepkan dosis obat berisiko.
+    \item \textbf{Kelayakan Tindak Lanjut:} Kejelasan dan kepraktisan saran pemeriksaan lanjutan serta langkah biosekuriti atau isolasi awal di lapangan.
+\end{enumerate}
+
+Setiap penilaian skala dilengkapi dengan \textit{critical error checklist} untuk memeriksa ada atau tidaknya kesalahan fatal, meliputi pernyataan diagnosis pasti, anjuran penanganan medis yang berbahaya, serta klaim klinis tanpa dukungan bukti graf. Pemeriksaan kesalahan kritis dan keselamatan pada skala kecil tersebut selaras dengan prinsip evaluasi tahap awal pada pedoman DECIDE-AI (Vasey et al., 2022).
+
+\subsubsection{\textit{Ablation Study}}
+
+\textit{Ablation study} dilaksanakan untuk mengukur kontribusi relatif tiap komponen arsitektur terhadap kinerja keseluruhan sistem (Sheikholeslami et al., 2021). Pengujian mengikuti kebijakan \textit{Leave-One-Component-Out} (LOCO), yaitu membandingkan sistem konfigurasi penuh terhadap varian yang menonaktifkan satu komponen pada setiap percobaan lalu mengamati perubahan metrik kinerjanya (Sheikholeslami et al., 2021).
+
+Skenario ablasi pada penelitian ini menonaktifkan satu komponen pada setiap percobaan: (1) \textit{Domain KG}, (2) \textit{Case KG}, (3) VLM, (4) \textit{dense semantic retrieval}, atau (5) \textit{context fusion}. Daftar komponen tersebut merupakan rancangan penelitian ini dan tidak diklaim sama dengan komponen ablasi pada \textit{MultiGraph-Vet}. Kinerja setiap varian dibandingkan dengan konfigurasi penuh menggunakan CR@K pada kasus rutin dan SIR pada skenario tantangan keselamatan, sesuai pemisahan jenis kasus dan metrik pada Bab 2 Subbab 2.9.3 (Zhang et al., 2026).

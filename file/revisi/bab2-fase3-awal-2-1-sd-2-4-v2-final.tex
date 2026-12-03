@@ -1,0 +1,75 @@
+% ============================================================================
+% BAB 2 - FASE 3 BAGIAN AWAL: SUB-BAB 2.1 s/d 2.4 (FINAL SIAP COPY-PASTE)
+% Menyelesaikan Tracker: T3.1 & T3.2 (Error Log: E8, E10)
+% Aturan Sitasi v4:
+% 1. Setiap kalimat fakta/argumen sumber diakhiri (Penulis, Tahun) sebelum titik.
+% 2. Dilarang menumpuk beberapa sitasi di akhir paragraf.
+% 3. Kalimat transisi/rancangan peneliti sendiri TIDAK diberi sitasi.
+% 4. Seluruh klaim telah diverifikasi verbatim pada verifikasi-verbatim-fase3-awal.md.
+% 5. Seluruh sitasi luar yang tidak terdaftar di notebook telah dihapus/diganti.
+% ============================================================================
+
+\subsection{Landasan Penelitian}
+
+\subsubsection{Ayam Petelur}
+
+Di Indonesia, sektor perunggasan masih melibatkan banyak peternakan skala kecil dan menengah yang beroperasi dengan tingkat biosekuriti rendah sehingga memicu risiko muncul dan menyebarnya penyakit (Chapot et al., 2024). Penyakit endemik berdampak tinggi seperti \textit{Newcastle Disease} (ND) terus menimbulkan kerugian ekonomi yang besar di lapangan (Chapot et al., 2024). Selain itu, sebagian besar kajian terdahulu lebih banyak berfokus pada ayam pedaging (\textit{broiler}), sedangkan sektor ayam petelur (\textit{laying hens}) masih menyimpan kesenjangan penelitian yang perlu ditangani (Chapot et al., 2024).
+
+Untuk menjawab kebutuhan pengambilan keputusan yang cepat di tingkat peternakan, diperlukan sistem data dan surveilans terintegrasi beserta standar data industri yang menjamin interoperabilitas dan keandalan informasi (Chapot et al., 2024). Sejalan dengan konteks tersebut, penelitian ini memusatkan perhatian pada dukungan inspeksi kesehatan ayam petelur dengan memadukan temuan visual citra, keluhan klinis tekstual, serta konteks pemeliharaan untuk menghasilkan panduan pemeriksaan lanjutan dan mitigasi awal.
+
+\subsubsection{Penyakit Target pada Ayam Petelur}
+
+Penentuan lima penyakit target pada penelitian ini---\textit{Chronic Respiratory Disease} (CRD), \textit{Avian Metapneumovirus} (aMPV), \textit{Infectious Coryza}, \textit{Infectious Bronchitis} (IB), dan \textit{Newcastle Disease} (ND)---didasarkan pada rekap laporan kasus lapangan \textit{Ceva Poultry Indonesia} periode Januari 2024 hingga Juli 2026 yang mencatat $495$ laporan dari total $1.037$ laporan penyakit ($47{,}73\%$), sebagaimana disajikan pada Tabel 2.X.
+
+Secara klinis, sindrom pernapasan pada unggas menyebabkan kerugian ekonomi signifikan karena ditandai oleh penularan yang cepat, tingkat morbiditas tinggi, serta seringnya kemunculan infeksi campuran (\textit{mixed infections}) (Liu et al., 2025). Agen infeksius utama yang sering memicu sindrom pernapasan unggas mencakup \textit{Infectious Bronchitis Virus} (IBV), \textit{Newcastle Disease Virus} (NDV), \textit{Avian Metapneumovirus} (aMPV), \textit{Haemophilus paragallinarum} (penyebab \textit{Infectious Coryza}), serta \textit{Mycoplasma gallisepticum} (penyebab CRD) (Liu et al., 2025). Selain faktor patogen, kondisi lingkungan yang tidak menguntungkan dan kesalahan manajemen pemeliharaan turut memicu atau memperburuk gangguan pernapasan tersebut (Liu et al., 2025). Upaya pengendalian juga semakin menantang karena vaksin yang ada belum selalu memberikan pencegahan efektif dan penggunaan obat yang berlebihan berisiko meningkatkan resistensi bakteri (Liu et al., 2025).
+
+Karena kelima penyakit tersebut menunjukkan gejala yang saling tumpang tindih dan kerap muncul sebagai infeksi campuran, satu tanda klinis saja tidak memadai untuk menetapkan diagnosis tunggal. Oleh sebab itu, sistem yang dikembangkan dalam penelitian ini memadukan bukti visual dan tekstual untuk menyusun daftar kandidat penyakit diferensial beserta panduan pemeriksaan lanjutan oleh dokter hewan.
+
+\subsubsection{Fenotipe dan Gejala Klinis}
+
+Dalam penelitian deteksi penyakit ayam berbasis citra, fitur fenotipik eksternal pada bagian kepala---seperti jengger (\textit{comb}), mata (\textit{eyes}), pial (\textit{wattles}), dan leher---dimanfaatkan sebagai indikator visual utama untuk membedakan kondisi kesehatan ayam (Guo et al., 2025). Pada penelitian ini, fenotipe visual dibatasi pada karakteristik eksternal ayam petelur yang dapat diamati langsung melalui citra guna menghindari penyimpulan kondisi organ internal yang tidak terlihat.
+
+Di sisi lain, gejala klinis dari laporan peternak di lapangan umumnya disampaikan menggunakan ungkapan bahasa sehari-hari (\textit{colloquial}), bersifat ambigu, dan sangat bergantung pada konteks (Zhang et al., 2026). Fenotipe visual dan gejala klinis tersebut saling melengkapi sebagai bukti pengamatan dari modalitas yang berbeda sehingga keduanya perlu direpresentasikan dan diselaraskan ke dalam konsep klinis baku pada \textit{Knowledge Graph}.
+
+\subsubsection{Inspeksi dan Mitigasi Kesehatan}
+
+Inspeksi kesehatan bertujuan mengidentifikasi tanda-tanda gangguan pada ayam secara dini guna menekan risiko penyebaran penyakit dan kerugian produksi di peternakan. Sistem pendukung keputusan veteriner berbasis kecerdasan buatan dirancang untuk membantu penilaian awal dan pengambilan keputusan yang sadar risiko, bukan untuk menggantikan diagnosis profesional dokter hewan (Zhang et al., 2026). Dalam penelitian ini, sistem menyajikan ringkasan temuan, daftar kandidat penyakit diferensial, saran isolasi atau biosekuriti awal, serta anjuran pemeriksaan klinis atau laboratorium oleh dokter hewan.
+
+\subsubsection{\textit{Decision Support System} dan Sistem Pakar}
+
+Pada domain kesehatan unggas di Indonesia, sejumlah sistem pakar konvensional telah dikembangkan menggunakan metode \textit{Forward Chaining} untuk mendiagnosis penyakit ayam berdasarkan aturan gejala yang diinputkan pengguna (Suranta et al., 2024). Pendekatan berbasis aturan serupa juga diterapkan pada aplikasi bergerak untuk membantu identifikasi dini penyakit ayam petelur guna mencegah penyebaran wabah di peternakan (Veliyanti \& Sasmoko, 2024). Meskipun efektif untuk skenario aturan statis, sistem berbasis aturan konvensional sulit menangani variasi bahasa alami peternak maupun bukti visual citra secara langsung.
+
+Perkembangan mutakhir mengarah pada \textit{Decision Support System} (DSS) veteriner berbasis pengetahuan multimodal, seperti kerangka \textit{MultiGraph-Vet} yang memadukan penguraian lesi visual, normalisasi gejala kolokial, fusi konteks lingkungan, graf pengetahuan veteriner, dan gerbang keselamatan multimodal (Zhang et al., 2026). Mengadopsi prinsip arsitektur tersebut tanpa modul pelabelan NLP terpisah, penelitian ini mengintegrasikan VLM untuk ekstraksi fenotipe visual, LLM untuk normalisasi gejala dan penalaran terkendala, \textit{Knowledge Graph} veteriner, serta mekanisme \textit{Dual-Path Retrieval} untuk mendukung inspeksi kesehatan ayam petelur.
+
+% ============================================================================
+\subsection{Pemrosesan Informasi Multimodal}
+
+\subsubsection{Multimodalitas}
+
+Berbeda dari model unimodal yang hanya memproses satu jenis masukan, model multimodal memproses lebih dari satu modalitas secara bersamaan sehingga menghasilkan pemahaman yang lebih menyeluruh (Liang et al., 2026). Dalam penelitian ini, pemrosesan multimodal difokuskan pada integrasi citra ayam petelur dan deskripsi teks gejala klinis, dengan dukungan data konteks pemeliharaan dan lingkungan sebagai informasi tambahan.
+
+\subsubsection{Komplementaritas Informasi Citra dan Teks}
+
+Pengamatan berbasis citra semata memiliki keterbatasan karena sensitif terhadap kondisi pencahayaan dan kemiripan visual antarpenyakit pada kondisi tertentu (Yang et al., 2025). Penelitian \textit{Multimodal Chicken-feces Diagnosis} (MMCD) membuktikan bahwa pemanfaatan komplementaritas semantik antara citra dan teks deskripsi ahli mampu meningkatkan akurasi klasifikasi penyakit ayam sebesar $8{,}69\%$ serta skor F1 sebesar $8{,}72\%$ dibandingkan pendekatan unimodal (Yang et al., 2025). Mengacu pada temuan tersebut, penelitian ini memadukan bukti fenotipe visual dari citra tubuh/kepala ayam dengan keterangan gejala tekstual dari peternak agar saling melengkapi dalam proses penelusuran pengetahuan.
+
+\subsubsection{Integrasi Hasil Ekstraksi Citra dan Teks}
+
+Integrasi bukti visual dan tekstual tanpa pemeriksaan konsistensi pradiagnosis berisiko menimbulkan halusinasi lintas modalitas ketika kedua masukan saling bertentangan (Zhang et al., 2026). Oleh karena itu, dalam kerangka \textit{MultiGraph-Vet}, bukti lesi visual dan deskripsi gejala teks terlebih dahulu dipetakan ke konsep klinis terstandar lalu diperiksa kesesuaiannya melalui gerbang konsistensi multimodal sebelum proses penelusuran graf dijalankan (Zhang et al., 2026). Mekanisme penyelarasan dan pemeriksaan konflik tersebut diterapkan dalam penelitian ini untuk memastikan bukti citra dan teks merujuk pada simpul ontologi yang konsisten serta dapat ditelusuri sumbernya.
+
+% ============================================================================
+\subsection{\textit{Vision-Language Model} (VLM) dan Adaptasi LoRA}
+
+\subsubsection{Arsitektur \textit{Vision-Language Model}}
+
+Pada intinya, arsitektur VLM generatif mengikuti alur tiga komponen utama, yaitu \textit{visual encoder}, modul penghubung (\textit{connector} atau \textit{projector}), dan \textit{language model backbone} (Liang et al., 2026). \textit{Visual encoder} bertugas mengekstraksi fitur spasial dan semantik dari citra masukan, modul \textit{connector} memproyeksikan fitur visual tersebut ke ruang representasi yang kompatibel dengan model bahasa, dan \textit{language model backbone} menghasilkan keluaran teks atau label terstruktur berdasarkan kedua modalitas tersebut (Liang et al., 2026). Dalam penelitian ini, VLM digunakan secara spesifik untuk mengekstraksi temuan fenotipe visual ayam petelur dalam format JSON terstruktur, bukan untuk menetapkan diagnosis penyakit secara langsung.
+
+\subsubsection{Adaptasi Model VLM dengan LoRA}
+
+Untuk menyesuaikan model pra-latih ke tugas spesifik tanpa biaya komputasi yang besar, teknik penyetelan efisien parameter seperti \textit{Low-Rank Adaptation} (LoRA) banyak diterapkan pada MLLM (Liang et al., 2026). Metode LoRA membekukan bobot model pra-latih dan menyisipkan matriks dekomposisi berperingkat rendah yang dapat dilatih sehingga jumlah parameter terlatih berkurang secara signifikan (Hu et al., 2022). Pada domain kesehatan ayam, pendekatan serupa diterapkan pada \textit{ChickVLM} dengan menyisipkan modul LoRA ke blok transformer pilihan pada komponen \textit{language model} sembari mempertahankan sebagian besar bobot pra-latih untuk menekan kebutuhan komputasi (He et al., 2026). Mengikuti prinsip tersebut, penelitian ini menerapkan LoRA pada komponen \textit{language model} dari \textit{MiniCPM-V-4.6} guna menghasilkan keluaran fenotipe visual yang akurat dan patuh skema.
+
+% ============================================================================
+\subsection{\textit{Large Language Model} (LLM)}
+
+\textit{Large Language Model} (LLM) telah banyak dimanfaatkan untuk mengekstraksi pengetahuan terstruktur dari teks bebas, termasuk melalui kerangka tiga tahap \textit{Extract-Define-Canonicalize} (EDC) yang memisahkan ekstraksi informasi terbuka, pendefinisian skema, dan kanonisasi pasca-ekstraksi (Zhang \& Soh, 2024). Selain konstruksi basis pengetahuan, LLM juga berperan sebagai agen penulisan ulang kueri dan normalisasi gejala berbasis \textit{prompt} terstruktur untuk menjembatani ungkapan kolokial peternak ke istilah klinis baku pada ontologi (Zhang et al., 2026).
+
+Meskipun memiliki kemampuan pemrosesan bahasa yang kuat, generasi teks yang hanya mengandalkan memori parametrik internal model rentan terhadap ketidakakuratan pada tugas berbasis pengetahuan spesifik (Lewis et al., 2020). Penggabungan LLM dengan \textit{Knowledge Graph} dalam kerangka \textit{GraphRAG} memungkinkan pemanfaatan struktur relasional graf untuk mendukung penalaran yang lebih terarah (Osipjan et al., 2025). Dalam penelitian ini, LLM berperan ganda sebagai ekstraktor klaim literatur untuk pembangunan KG, agen normalisasi gejala dari masukan peternak, serta pembangkit respons panduan inspeksi awal berbahasa Indonesia yang dibatasi secara ketat pada bukti subgraf hasil \textit{retrieval}.

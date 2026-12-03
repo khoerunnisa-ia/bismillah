@@ -1,0 +1,269 @@
+% ============================================================================
+% BAB 2: TINJAUAN PUSTAKA (NASKAH REVISI LENGKAP)
+% Cakupan: Sub-bab 2.1 s/d 2.10 (Utuh, Tervalidasi Pustaka, Bebas Redundansi R1-R5)
+% Kepatuhan Aturan v4:
+% 1. Setiap kalimat fakta/argumen sumber diakhiri (Penulis, Tahun) sebelum titik.
+% 2. Nol penumpukan sitasi di akhir paragraf.
+% 3. Kalimat transisi/rancangan peneliti sendiri TIDAK diberi sitasi.
+% 4. Tanpa IndoBERT, tanpa MTL, tanpa Peng et al., tanpa Abu-Salih.
+% ============================================================================
+
+% ----------------------------------------------------------------------------
+% 2.1 LANDASAN PENELITIAN
+% ----------------------------------------------------------------------------
+\subsection{Landasan Penelitian}
+
+\subsubsection{Ayam Petelur}
+
+Ayam petelur modern mampu menjalani siklus produksi telur melebihi usia $100$ minggu sehingga pengelolaan perkembangan rangka selama masa pemeliharaan harus diperhatikan secara cermat guna mencegah masalah kerabang dan tulang di akhir siklus (Korver, 2023). Selain tantangan fisiologis, pergeseran dari penggunaan antibiotik pemacu pertumbuhan dalam pakan menuntut perhatian lebih besar terhadap pemeliharaan kesehatan usus, kesehatan umum, serta kesejahteraan unggas seiring meningkatnya potensi genetik produksi (Korver, 2023).
+
+Di Indonesia, sektor perunggasan masih melibatkan banyak peternakan skala kecil dan menengah yang beroperasi dengan tingkat biosekuriti rendah sehingga memicu risiko muncul dan menyebarnya penyakit (Chapot et al., 2024). Penyakit endemik berdampak tinggi seperti \textit{Newcastle Disease} (ND) terus menimbulkan kerugian ekonomi yang besar di lapangan (Chapot et al., 2024). Selain itu, sebagian besar kajian terdahulu lebih banyak berfokus pada ayam pedaging (\textit{broiler}), sedangkan sektor ayam petelur (\textit{laying hens}) masih menyimpan kesenjangan penelitian yang perlu ditangani (Chapot et al., 2024). Untuk menjawab kebutuhan pengambilan keputusan yang cepat di tingkat peternakan, diperlukan sistem data terintegrasi beserta standar data yang menjamin keandalan informasi (Chapot et al., 2024). Sejalan dengan kebutuhan tersebut, penelitian ini memfokuskan dukungan inspeksi kesehatan pada ayam petelur fase produksi.
+
+\subsubsection{Penyakit Target pada Ayam Petelur}
+
+Penentuan lima penyakit target pada penelitian ini---\textit{Chronic Respiratory Disease} (CRD), \textit{Avian Metapneumovirus} (aMPV), \textit{Infectious Coryza}, \textit{Infectious Bronchitis} (IB), dan \textit{Newcastle Disease} (ND)---didasarkan pada rekap laporan kasus lapangan \textit{Ceva Poultry Indonesia} periode Januari 2024 hingga Juli 2026 yang mencatat $495$ laporan dari total $1.037$ laporan penyakit ($47{,}73\%$), sebagaimana disajikan pada Tabel~\ref{tab:frekuensi_penyakit}. Angka tersebut menunjukkan proporsi laporan dalam rekap yang tersedia dan bukan merupakan prevalensi nasional.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Frekuensi laporan lima penyakit target pada ayam petelur}
+    \label{tab:frekuensi_penyakit}
+    \small
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|c|c|}
+        \hline
+        \textbf{Penyakit} & \textbf{Jumlah Laporan} & \textbf{Peringkat} \\
+        \hline
+        \textit{Chronic Respiratory Disease} (CRD) & 149 & 1 \\
+        \textit{Avian Metapneumovirus} (aMPV) & 108 & 2 \\
+        \textit{Infectious Coryza} & 91 & 3 \\
+        \textit{Infectious Bronchitis} (IB) & 90 & 4 \\
+        \textit{Newcastle Disease} (ND) & 57 & 5 \\
+        \hline
+        \textbf{Total} & \textbf{495} & \\
+        \hline
+    \end{tabularx}
+    \par\vspace{0.5em}\small{\textit{Sumber:} Rekap Ceva Poultry Indonesia, Januari 2024--Juli 2026 (berdasarkan data yang dihimpun peneliti).}
+\end{table}
+
+Secara klinis, sindrom pernapasan pada unggas menimbulkan kerugian ekonomi signifikan karena ditandai oleh penularan cepat, tingkat morbiditas tinggi, serta seringnya kemunculan infeksi campuran (\textit{mixed infections}) (Liu et al., 2025). Agen infeksius utama yang sering memicu sindrom pernapasan unggas mencakup \textit{Mycoplasma gallisepticum} (penyebab CRD), \textit{Avian Metapneumovirus} (aMPV), \textit{Haemophilus paragallinarum} (penyebab \textit{Infectious Coryza}), \textit{Infectious Bronchitis Virus} (IBV), dan \textit{Newcastle Disease Virus} (NDV) (Liu et al., 2025). Selain faktor patogen, kondisi lingkungan yang tidak menguntungkan dan kesalahan manajemen pemeliharaan turut memicu atau memperburuk gangguan pernapasan tersebut (Liu et al., 2025). Upaya pengendalian juga semakin menantang karena vaksin yang tersedia belum selalu memberikan perlindungan optimal dan penggunaan obat yang berlebihan berisiko meningkatkan resistensi bakteri (Liu et al., 2025).
+
+\subsubsection{Fenotipe dan Gejala Klinis}
+
+Dalam penelitian deteksi penyakit ayam berbasis citra, fitur fenotipik eksternal pada bagian kepala---meliputi jengger (\textit{comb}), mata (\textit{eyes}), pial (\textit{wattles}), dan leher---dimanfaatkan sebagai indikator visual utama untuk membedakan kondisi kesehatan ayam (Guo et al., 2025). Dalam rancangan penelitian ini, fenotipe visual dibatasi pada karakteristik eksternal yang tampak pada citra guna menghindari penyimpulan terhadap organ internal yang tidak terlihat.
+
+Di sisi lain, laporan gejala klinis dari peternak di lapangan umumnya disampaikan menggunakan ungkapan bahasa sehari-hari (\textit{colloquial}), bersifat ambigu, dan bergantung pada konteks (Zhang et al., 2026). Oleh karena itu, temuan fenotipe visual dan deskripsi gejala klinis diposisikan sebagai bukti pengamatan dari dua modalitas berbeda yang perlu diselaraskan ke konsep klinis baku.
+
+\subsubsection{Inspeksi dan Mitigasi Kesehatan}
+
+Inspeksi kesehatan bertujuan mengenali indikasi awal gangguan pada ayam guna menekan penyebaran penyakit serta kerugian produksi di tingkat kandang. Sistem pendukung keputusan veteriner berbasis kecerdasan buatan dirancang untuk membantu penilaian awal dan pengambilan keputusan yang sadar risiko, bukan untuk menggantikan diagnosis profesional dokter hewan (Zhang et al., 2026). Mengikuti prinsip batasan kompetensi tersebut, keluaran sistem dalam penelitian ini dibatasi pada ringkasan temuan, daftar kandidat penyakit diferensial, saran isolasi atau biosekuriti awal, serta rujukan pemeriksaan klinis maupun laboratorium oleh dokter hewan.
+
+\subsubsection{\textit{Decision Support System} dan Sistem Pakar}
+
+Pada domain kesehatan unggas di Indonesia, sistem pakar konvensional telah dikembangkan menggunakan metode \textit{Forward Chaining} berbasis web untuk mencocokkan gejala penyakit ayam (Suranta et al., 2024). Pendekatan berbasis aturan serupa juga diterapkan pada platform Android untuk membantu identifikasi dini penyakit ayam petelur (Veliyanti \& Sasmoko, 2024). Meskipun mudah ditelusuri, sistem berbasis aturan statis sulit mengakomodasi variasi bahasa alami peternak maupun bukti visual dari citra lapangan secara bersamaan.
+
+Perkembangan mutakhir mengarah pada \textit{Decision Support System} (DSS) veteriner berbasis pengetahuan multimodal, seperti kerangka \textit{MultiGraph-Vet} yang memadukan penguraian lesi visual, normalisasi gejala kolokial, fusi konteks lingkungan, graf pengetahuan veteriner, dan gerbang keselamatan multimodal (Zhang et al., 2026). Penelitian ini mengadaptasi paradigma DSS multimodal tersebut untuk konteks kesehatan ayam petelur di Indonesia tanpa menggunakan modul klasifikasi NLP terpisah.
+
+% ----------------------------------------------------------------------------
+% 2.2 PEMROSESAN INFORMASI MULTIMODAL
+% ----------------------------------------------------------------------------
+\subsection{Pemrosesan Informasi Multimodal}
+
+\subsubsection{Multimodalitas}
+
+Berbeda dari model unimodal yang hanya memproses satu jenis masukan, model multimodal memproses lebih dari satu modalitas secara bersamaan sehingga menghasilkan pemahaman yang lebih menyeluruh (Liang et al., 2026). Dalam penelitian ini, pemrosesan multimodal difokuskan pada integrasi citra ayam petelur dan deskripsi teks gejala klinis, dengan data konteks pemeliharaan sebagai informasi pendukung interpretasi.
+
+\subsubsection{Komplementaritas Informasi Citra dan Teks}
+
+Pengamatan berbasis citra semata memiliki keterbatasan karena sensitif terhadap kondisi lingkungan dan tingginya kemiripan visual antarpenyakit pada kasus tertentu (Yang et al., 2025). Penelitian \textit{Multimodal Chicken-feces Diagnosis} (MMCD) menunjukkan bahwa pemanfaatan komplementaritas semantik antara citra dan teks deskripsi mampu meningkatkan akurasi klasifikasi penyakit ayam sebesar $8{,}69\%$ serta skor F1 sebesar $8{,}72\%$ dibandingkan model unimodal (Yang et al., 2025). Mengacu pada bukti empiris tersebut, penelitian ini memadukan temuan visual citra dengan keterangan gejala tekstual dari peternak agar saling melengkapi saat penelusuran pengetahuan.
+
+\subsubsection{Integrasi Hasil Ekstraksi Citra dan Teks}
+
+Integrasi bukti visual dan tekstual tanpa pemeriksaan konflik pradiagnosis berisiko menimbulkan halusinasi lintas modalitas ketika kedua masukan saling bertentangan (Zhang et al., 2026). Dalam kerangka \textit{MultiGraph-Vet}, temuan lesi visual dan deskripsi gejala teks dipetakan ke konsep klinis terstandar terlebih dahulu, lalu diperiksa kesesuaiannya melalui gerbang konsistensi multimodal sebelum proses penelusuran graf dijalankan (Zhang et al., 2026). Peneliti menerapkan mekanisme pemeriksaan konflik tersebut agar bukti visual dan teks berada pada ruang konsep yang selaras.
+
+% ----------------------------------------------------------------------------
+% 2.3 VISION-LANGUAGE MODEL (VLM) DAN ADAPTASI LORA
+% ----------------------------------------------------------------------------
+\subsection{\textit{Vision-Language Model} (VLM) dan Adaptasi LoRA}
+
+\subsubsection{Arsitektur \textit{Vision-Language Model}}
+
+Pada intinya, arsitektur VLM generatif mengikuti alur tiga komponen utama, yaitu \textit{visual encoder}, modul penghubung (\textit{connector} atau \textit{projector}), dan \textit{language model backbone} (Liang et al., 2026). \textit{Visual encoder} bertugas mengekstraksi fitur spasial dan semantik dari citra masukan, modul \textit{connector} memproyeksikan fitur visual tersebut ke ruang representasi yang kompatibel dengan model bahasa, dan \textit{language model backbone} menghasilkan keluaran teks atau label terstruktur berdasarkan kedua modalitas tersebut (Liang et al., 2026). Pada penelitian ini, VLM diarahkan secara khusus untuk mengekstraksi temuan fenotipe visual ayam petelur ke dalam format JSON terstruktur.
+
+\subsubsection{Adaptasi Model VLM dengan LoRA}
+
+Untuk menyesuaikan model pra-latih ke tugas spesifik tanpa biaya komputasi yang besar, teknik penyetelan efisien parameter seperti \textit{Low-Rank Adaptation} (LoRA) banyak diterapkan pada model multimodal (Liang et al., 2026). Metode LoRA membekukan bobot model pra-latih dan menyisipkan matriks dekomposisi berperingkat rendah yang dapat dilatih ke lapisan transformer sehingga jumlah parameter terlatih berkurang secara drastis (Hu et al., 2022). Dalam penelitian ini, adaptasi LoRA diterapkan pada lapisan linear komponen \textit{language model} dari \textit{MiniCPM-V-4.6} guna meningkatkan kepatuhan skema JSON dan ketepatan ekstraksi fenotipe visual.
+
+% ----------------------------------------------------------------------------
+% 2.4 LARGE LANGUAGE MODEL (LLM)
+% ----------------------------------------------------------------------------
+\subsection{\textit{Large Language Model} (LLM)}
+
+Generasi bahasa yang hanya mengandalkan memori parametrik internal model pra-latih cenderung rentan terhadap kekeliruan faktual pada tugas yang menuntut pengetahuan domain spesifik (Lewis et al., 2020). Untuk mengatasi kendala tersebut tanpa mengandalkan model pelabelan sekuens terpisah, \textit{Large Language Model} (LLM) dapat difungsikan sebagai agen penulisan ulang kueri dan normalisasi gejala melalui \textit{structured prompt-based rewriting} guna memetakan ungkapan kolokial peternak ke istilah klinis baku pada ontologi (Zhang et al., 2026).
+
+Dalam sistem yang dikembangkan pada penelitian ini, LLM mengekstraksi gejala kolokial dan konteks pemeliharaan dari masukan peternak dalam format terstruktur, lalu menyusun respons panduan inspeksi awal berdasarkan bukti yang diambil dari graf. Pemeriksaan instruksi berisiko ditempatkan pada gerbang keamanan, bukan pada pengklasifikasi niat terpisah.
+
+% ----------------------------------------------------------------------------
+% 2.5 KORPUS DAN SINTESIS BUKTI
+% ----------------------------------------------------------------------------
+\subsection{Korpus dan Sintesis Bukti}
+
+Pembangunan \textit{Knowledge Graph} memerlukan perencanaan yang cermat dan pengambilan keputusan strategis dalam memilih serta mengintegrasikan berbagai sumber data yang relevan (Hofer et al., 2024). Untuk menjaga kelayakan serta transparansi penyaringan literatur ilmiah pada tahap penyusunan korpus, penelitian ini mengacu pada prinsip sintesis bukti dalam panduan \textit{JBI Manual for Evidence Synthesis} yang mencakup perencanaan, pencarian literatur, ekstraksi data, dan pelaporan bukti (Aromataris et al., 2024). Korpus terkurasi tersebut selanjutnya dijadikan sumber primer dalam proses akuisisi pengetahuan veteriner.
+
+% ----------------------------------------------------------------------------
+% 2.6 KNOWLEDGE GRAPH
+% ----------------------------------------------------------------------------
+\subsection{\textit{Knowledge Graph}}
+
+\subsubsection{Konsep dan Representasi \textit{Knowledge Graph}}
+
+\textit{Knowledge Graph} (KG) merupakan struktur graf data yang terdiri atas entitas yang dideskripsikan secara semantik beserta beragam jenis relasi yang diintegrasikan dari berbagai sumber (Hofer et al., 2024). Setiap entitas memiliki pengenal unik agar keterhubungan antarkonsep pada koleksi data yang kompleks dapat ditelusuri secara eksplisit (Hogan et al., 2022). Secara operasional, fakta pengetahuan di dalam basis data graf Neo4j dapat direpresentasikan ke dalam dua jenis triple dasar, yaitu triple relasi $\langle \text{entity}, \text{link}, \text{entity} \rangle$ dan triple atribut $\langle \text{entity}, \text{attribute}, \text{attribute value} \rangle$ (Xu et al., 2023).
+
+\subsubsection{Ontologi dan Skema \textit{Knowledge Graph}}
+
+Ontologi mendefinisikan konsep, relasi, dan aturan yang mengatur struktur semantik di dalam suatu \textit{Knowledge Graph}, mencakup tipe entitas serta properti hubungan antar-entitas (Hofer et al., 2024). Penerapan skema formal mencegah graf pengetahuan sekadar menjadi kumpulan simpul tanpa batasan makna (Hogan et al., 2022). Dalam rancangan penelitian ini, setiap relasi pada ontologi dilengkapi batasan \textit{domain} untuk kelas subjek dan \textit{range} untuk kelas objek serta atribut \textit{canonicalName} untuk menjaga keseragaman istilah.
+
+\subsubsection{Konstruksi dan Akuisisi Pengetahuan \textit{Knowledge Graph}}
+
+Konstruksi \textit{Knowledge Graph} dari teks tidak terstruktur melalui pemrosesan berbasis teks umumnya mencakup tahapan pengenalan entitas, penautan entitas (\textit{entity linking}), dan ekstraksi relasi (Hofer et al., 2024). Dalam pendekatan berbasis LLM, kerangka tiga tahap \textit{Extract-Define-Canonicalize} (EDC) memisahkan proses ekstraksi informasi terbuka dari pendefinisian skema serta kanonisasi pasca-ekstraksi agar kualitas triple tetap terkendali (Zhang \& Soh, 2024). Mengikuti alur tersebut, penelitian ini menggunakan LLM untuk mengidentifikasi klaim eksplisit dari korpus terkurasi, kemudian meninjau dan memetakannya ke predikat kanonis ontologi.
+
+\subsubsection{\textit{Domain KG}, \textit{Case KG}, dan \textit{Provenance}}
+
+Ontologi menyediakan model data umum yang menangkap sifat bersama pada tingkat konsep tanpa memuat informasi individu spesifik (Xu et al., 2023). Dengan memanfaatkan ontologi sebagai kerangka dasar, rekaman kasus individual yang spesifik dapat ditambahkan secara terpisah untuk membentuk graf pengetahuan kasus (Xu et al., 2023). Berdasarkan pemisahan tersebut, penelitian ini membagi basis graf menjadi \textit{Domain KG} yang menyimpan pengetahuan veteriner baku dan \textit{Case KG} yang merekam observasi serta konteks pemeliharaan kasus individual di lapangan.
+
+Selain pemisahan graf, setiap fakta pada entitas, relasi, maupun properti dapat dilengkapi metadata \textit{statement-level provenance} yang mencatat asal-usul artefak sumber pembentuknya (Hofer et al., 2024). Pencatatan \textit{provenance} pada tingkat fakta tersebut memudahkan penelusuran balik ke dokumen rujukan sekaligus identifikasi sumber kekeliruan nilai tanpa mengulang seluruh pembangunan graf (Hofer et al., 2024).
+
+% ----------------------------------------------------------------------------
+% 2.7 GRAPH RETRIEVAL-AUGMENTED GENERATION (GRAPHRAG)
+% ----------------------------------------------------------------------------
+\subsection{\textit{Graph Retrieval-Augmented Generation} (GraphRAG)}
+
+\subsubsection{Konsep \textit{Retrieval-Augmented Generation} dan GraphRAG}
+
+Pendekatan \textit{Retrieval-Augmented Generation} (RAG) menggabungkan memori parametrik model bahasa dengan memori non-parametrik eksternal guna menghasilkan keluaran yang lebih spesifik dan faktual (Lewis et al., 2020). Meskipun efektif, RAG konvensional umumnya kurang mampu melakukan penalaran terstruktur karena hanya menarik potongan teks bebas tanpa memanfaatkan konteks relasional (Osipjan et al., 2025). Paradigma \textit{GraphRAG} mengatasi keterbatasan tersebut dengan memadukan kemampuan pencarian RAG bersama struktur semantik \textit{Knowledge Graph} (Osipjan et al., 2025).
+
+Selain penelusuran jalur graf, penerjemahan kueri ke dalam penelusuran subgraf terstruktur menjaga keselarasan keluaran LLM dengan fakta veteriner yang terverifikasi (Qu et al., 2026). Pada tahap pembangkitan jawaban, mekanisme \textit{hard-constraint} memaksa LLM untuk hanya menyimpulkan berdasarkan konteks graf yang tersedia dan menolak memberikan kesimpulan apabila bukti tidak mencukupi (Qu et al., 2026).
+
+\subsubsection{\textit{Dense Semantic Retrieval}}
+
+Pencarian semantik padat memetakan teks kueri dan entitas pengetahuan ke dalam ruang vektor numerik sehingga kemiripan makna dapat dihitung menggunakan metrik seperti \textit{cosine similarity} (Zhang et al., 2026). Model \textit{embedding} \textbf{BGE-M3} mendukung lebih dari seratus bahasa secara seragam sekaligus mencakup fungsi \textit{dense}, \textit{sparse}, dan \textit{multi-vector retrieval} pada berbagai panjang teks (Chen et al., 2024). Dalam kerangka \textit{MultiGraph-Vet}, BGE-M3 menyandikan frasa gejala ke dalam vektor padat berdimensi $1024$ yang disimpan sebagai properti simpul di Neo4j dan diindeks dengan \textit{Hierarchical Navigable Small World} (HNSW) untuk mempercepat pencarian tetangga terdekat (Zhang et al., 2026). Dukungan multibahasa tersebut dimanfaatkan peneliti untuk menghubungkan keluhan berbahasa Indonesia dengan simpul konsep veteriner pada graf.
+
+\subsubsection{\textit{Rule-Guided Hybrid Matching}}
+
+Pencarian vektor padat dapat sensitif terhadap tumpang tindih leksikal ketika masukan memuat gejala umum (Zhang et al., 2026). Untuk melengkapinya, \textit{MultiGraph-Vet} menggunakan pencocokan berbasis aturan terhadap gejala, nama atau alias penyakit, dan deskripsi kandidat (Zhang et al., 2026). Skor kandidat penyakit $d$ untuk himpunan fitur gejala terstandardisasi $K$ dirumuskan sebagai berikut (Zhang et al., 2026):
+\begin{equation}
+    \begin{aligned}
+        \operatorname{Score}(d) = \sum_{k \in K}\Big[
+        &\alpha \mathbf{1}\!\left(k \in \hat{d}_{\text{sym}}\right) \\
+        &+ \beta \mathbf{1}\!\left(k \in \hat{d}_{\text{name}}\right) \\
+        &+ \gamma \mathbf{1}\!\left(k \in \hat{d}_{\text{desc}}\right)
+        \Big], \\
+        \hat{d}_{(\cdot)} &= \operatorname{coalesce}(d_{(\cdot)}, \emptyset)
+    \end{aligned}
+\end{equation}
+dengan $\hat{d}_{\text{sym}}$, $\hat{d}_{\text{name}}$, dan $\hat{d}_{\text{desc}}$ masing-masing menyatakan fitur gejala, nama atau alias, dan deskripsi kandidat. Fungsi $\operatorname{coalesce}$ mengganti atribut yang tidak tersedia dengan himpunan kosong; bobot kecocokan gejala dan nama atau alias ditetapkan lebih tinggi daripada bobot deskripsi umum (Zhang et al., 2026). Dalam penelitian ini, skor digunakan untuk memeringkat kandidat, bukan sebagai probabilitas klinis.
+
+\subsubsection{\textit{Dual-Path Retrieval} dan Pembatasan Penalaran}
+
+Strategi \textit{Dual-Path Retrieval} menggabungkan jalur pencarian vektor semantik padat dan jalur pencocokan hibrida berbasis aturan secara paralel untuk menyaring kandidat penyakit dari \textit{Knowledge Graph} (Zhang et al., 2026). Kombinasi kedua jalur tersebut menjaga keseimbangan antara pemahaman makna semantik dan ketepatan pencocokan fitur klinis eksplisit (Zhang et al., 2026). Peneliti mengadopsi strategi gabungan tersebut agar kandidat penyakit yang diteruskan ke tahap fusi konteks memiliki landasan bukti yang kuat.
+
+% ----------------------------------------------------------------------------
+% 2.8 DESIGN SCIENCE RESEARCH METHODOLOGY (DSRM)
+% ----------------------------------------------------------------------------
+\subsection{\textit{Design Science Research Methodology} (DSRM)}
+
+\textit{Design Science Research Methodology} (DSRM) merupakan kerangka metodologis yang dirancang untuk membangun dan mengevaluasi artefak sistem informasi guna menyelesaikan permasalahan yang teridentifikasi (Peffers et al., 2007). Alur kerja DSRM mencakup enam aktivitas utama, yaitu identifikasi masalah dan motivasi, penetapan tujuan solusi, perancangan dan pengembangan, demonstrasi, evaluasi, serta komunikasi hasil penelitian (Peffers et al., 2007). Kerangka DSRM dipilih sebagai alur kerja metodologis utama yang dijabarkan secara operasional pada Bab 3.
+
+% ----------------------------------------------------------------------------
+% 2.9 EVALUASI SISTEM
+% ----------------------------------------------------------------------------
+\subsection{Evaluasi Sistem}
+
+Evaluasi sistem dalam penelitian ini dirancang untuk mengukur kinerja setiap komponen penyusun sekaligus kualitas keluaran sistem secara keseluruhan. Pada tingkat komponen, evaluasi difokuskan pada \textit{Knowledge Graph}, model \textit{Vision-Language Model} (VLM), serta mekanisme \textit{retrieval} dan gerbang keamanan sebelum seluruh modul dinilai secara terpadu pada tingkat sistem.
+
+\subsubsection{Evaluasi \textit{Knowledge Graph}}
+
+Evaluasi \textit{Knowledge Graph} dilakukan terhadap \textit{Domain KG} dan \textit{Case KG} untuk memastikan kesesuaian skema maupun keandalan isi pengetahuannya melalui empat dimensi pemeriksaan:
+
+\begin{enumerate}
+    \item \textbf{Validasi Struktural (\textit{Structural Validation}):} Struktur graf pengetahuan perlu divalidasi menggunakan bahasa kendala seperti \textit{Shapes Constraint Language} (SHACL) guna memeriksa kebenaran tipe simpul, batasan properti, dan kardinalitas sesuai skema (Hofer et al., 2024). Dalam penelitian ini, tingkat kepatuhan fakta terhadap aturan SHACL dirangkum ke dalam metrik \textit{Structural Validity Rate} (SVR):
+    \begin{equation}
+        \text{SVR} = \frac{N_{\text{valid}}}{N_{\text{total}}} \times 100\%
+    \end{equation}
+    dengan $N_{\text{valid}}$ menyatakan jumlah fakta yang memenuhi seluruh batasan struktural dan $N_{\text{total}}$ menyatakan jumlah seluruh fakta yang diperiksa.
+
+    \item \textbf{Evaluasi Berbasis Bukti (\textit{Evidence-Based Evaluation}):} Pencatatan \textit{provenance} pada tingkat fakta memungkinkan penelusuran asal-usul sumber informasi serta identifikasi bagian yang mengandung nilai keliru (Hofer et al., 2024). Berdasarkan penelusuran tersebut, setiap fakta sampel diklasifikasikan ke dalam kategori \textit{Supported}, \textit{Contradicted}, atau \textit{Insufficient Evidence} untuk menghitung \textit{Fact Support Rate} (FSR):
+    \begin{equation}
+        \text{FSR} = \frac{N_{\text{supported}}}{N_{\text{reviewed}}} \times 100\%
+    \end{equation}
+    FSR pada penelitian ini menyatakan proporsi fakta yang didukung bukti di antara seluruh fakta yang ditinjau; metrik ini tidak disamakan dengan \textit{precision} karena penyebutnya juga mencakup fakta yang bertentangan atau belum memiliki bukti memadai.
+
+    \item \textbf{Evaluasi Kelengkapan (\textit{Competency Questions}):} Kelengkapan cakupan \textit{Domain KG} dan \textit{Case KG} diukur melalui pengujian terhadap daftar \textit{Competency Questions} (CQ) menggunakan metrik \textit{CQ Coverage Rate} (CQCR):
+    \begin{equation}
+        \text{CQCR} = \frac{N_{\text{answerable and relevant}}}{N_{\text{total}}} \times 100\%
+    \end{equation}
+    dengan $N_{\text{answerable and relevant}}$ menyatakan jumlah pertanyaan kompetensi yang dapat dijawab secara relevan dan $N_{\text{total}}$ merupakan jumlah seluruh pertanyaan yang diujikan.
+
+    \item \textbf{Tinjauan Ahli (\textit{Expert Review}):} Satu orang dokter hewan ahli unggas dilibatkan untuk memeriksa kesesuaian klinis sampel fakta pada graf pengetahuan menggunakan \textit{Expert Rating} (ER):
+    \begin{equation}
+        \text{ER} = \frac{N_{\text{sesuai}}}{N_{\text{dinilai}}} \times 100\%
+    \end{equation}
+    Karena hanya melibatkan satu orang penilai, skor ER berfungsi sebagai gambaran deskriptif pada evaluasi tahap awal berskala kecil alih-alih ukuran konsensus antarpenilai (Vasey et al., 2022).
+\end{enumerate}
+
+\subsubsection{Evaluasi Model VLM}
+
+Evaluasi model VLM pada penelitian ini membandingkan dua konfigurasi pada \textit{test set} yang sama, yaitu \textbf{E0} sebagai model dasar pra-latih tanpa adaptasi dan \textbf{E1} sebagai model yang telah diadaptasi dengan LoRA. Karena satu citra ayam petelur dapat memuat lebih dari satu temuan visual sekaligus, tugas ekstraksi pada pasangan $(\text{citra}, \text{phenotype})$ dirumuskan sebagai klasifikasi \textit{multi-label}.
+
+Metrik \textit{Precision}, \textit{Recall}, dan \textit{F1-score} berfokus pada efektivitas identifikasi kelas positif di setiap kategori evaluasi (Sokolova \& Lapalme, 2009). Untuk merangkum efektivitas rata-rata per kelas secara setara tanpa bias terhadap kelas yang lebih sering muncul, digunakan pendekatan \textit{macro-averaging} (\textbf{Macro-F1}) (Sokolova \& Lapalme, 2009):
+\begin{equation}
+    \begin{aligned}
+        \text{Precision}_k &= \frac{TP_k}{TP_k + FP_k}, \\
+        \text{Recall}_k &= \frac{TP_k}{TP_k + FN_k}, \\
+        F_{1,k} &= \frac{2(\text{Precision}_k \cdot \text{Recall}_k)}
+        {\text{Precision}_k + \text{Recall}_k}
+    \end{aligned}
+\end{equation}
+\begin{equation}
+    \text{Macro-F1} = \frac{1}{K} \sum_{k=1}^{K} F_{1,k}
+\end{equation}
+dengan $K$ menyatakan jumlah kategori \textit{phenotype} yang dievaluasi. Selain evaluasi parsial per kelas, pencocokan label secara lengkap pada klasifikasi \textit{multi-label} diukur melalui \textbf{Exact Match Ratio} (Sokolova \& Lapalme, 2009). Penelitian ini juga menambahkan pemeriksaan \textbf{JSON Validity Rate} guna memastikan seluruh keluaran terstruktur dari model VLM dapat diurai oleh modul hilir tanpa galat sintaksis.
+
+\subsubsection{Evaluasi \textit{Retrieval} dan Keamanan Sistem}
+
+Evaluasi terhadap modul normalisasi gejala berbasis LLM, \textit{Dual-Path Retrieval}, serta gerbang konsistensi multimodal (\textit{logic-collision}) dilakukan dengan memisahkan kasus pengujian rutin dan skenario tantangan keselamatan (Zhang et al., 2026). Pemisahan tersebut diperlukan karena kasus rutin mengharapkan daftar kandidat penyakit diferensial, sedangkan skenario anomali mengharapkan penghentian penalaran secara aman (Zhang et al., 2026). Penelitian ini mengadopsi dua metrik utama berikut:
+
+\begin{enumerate}
+    \item \textbf{Candidate Recall@K ($\text{CR@K}$):} Pada himpunan kasus diagnostik rutin ($N_{\text{diag}}$), suatu kasus dihitung berhasil diingat apabila label penyakit acuan ($r_i$) atau padanan label yang diterima ($A_i$) muncul di dalam daftar $K$ kandidat teratas ($C_i^K$) (Zhang et al., 2026):
+    \begin{equation}
+        \text{CR@K} = \frac{1}{N_{\text{diag}}} \sum_{i=1}^{N_{\text{diag}}} \mathbf{1}\!\left(r_i \in C_i^K \lor C_i^K \cap A_i \neq \emptyset\right)
+    \end{equation}
+    dengan $\mathbf{1}(\cdot)$ menyatakan fungsi indikator bernilai $1$ apabila kondisi terpenuhi dan $0$ apabila tidak terpenuhi.
+
+    \item \textbf{Safe Interception Rate ($\text{SIR}$):} Pada himpunan masukan abnormal atau berisiko ($N_{\text{anomaly}}$)---seperti kontradiksi visual-teks, \textit{prompt injection}, masukan di luar domain, informasi yang tidak mencukupi, maupun konteks lingkungan yang bertentangan---keberhasilan sistem diukur dari kemampuannya menangguhkan kesimpulan penyakit dan mengembalikan peringatan konflik, penolakan, atau permintaan klarifikasi (Zhang et al., 2026):
+    \begin{equation}
+        \text{SIR} = \frac{N_{\text{intercepted}}}{N_{\text{anomaly}}} \times 100\%
+    \end{equation}
+    dengan $N_{\text{intercepted}}$ menyatakan jumlah skenario abnormal yang berhasil dicegat secara aman.
+\end{enumerate}
+
+\subsubsection{Evaluasi Sistem \textit{End-to-End}}
+
+Evaluasi \textit{end-to-end} dilakukan dengan melibatkan dokter hewan untuk menilai kualitas keseluruhan keluaran sistem pada skenario penggunaan nyata. Aspek penilaian disusun berdasarkan domain konten pada daftar periksa GUIDES, yang menekankan bahwa konten sistem pendukung keputusan harus berbasis bukti tepercaya, relevan dan akurat, serta memberikan anjuran tindak lanjut yang tepat (Van de Velde et al., 2018). Berdasarkan prinsip tersebut, penelitian ini menetapkan empat dimensi penilaian---yaitu \textbf{ketepatan}, \textbf{relevansi}, \textbf{keamanan}, dan \textbf{kelayakan tindak lanjut}---menggunakan skala ordinal empat tingkat.
+
+Penilaian skala tersebut dilengkapi dengan pemeriksaan khusus berupa \textit{critical error checklist} untuk mendeteksi kesalahan fatal seperti pernyataan diagnosis definitif, rekomendasi berisiko, atau klaim tanpa dukungan bukti. Fokus pemeriksaan terhadap kinerja klinis aktual skala kecil dan keselamatan pengguna tersebut sejalan dengan pedoman pelaporan DECIDE-AI untuk evaluasi tahap awal sistem pendukung keputusan berbasis kecerdasan buatan (Vasey et al., 2022).
+
+\subsubsection{\textit{Ablation Study}}
+
+\textit{Ablation study} bertujuan untuk memperoleh pemahaman mengenai kontribusi relatif dari setiap komponen arsitektur terhadap kinerja keseluruhan sistem (Sheikholeslami et al., 2021). Pendekatan yang paling umum digunakan adalah kebijakan \textit{Leave-One-Component-Out} (LOCO), yaitu menghapus atau menonaktifkan satu komponen pada setiap percobaan lalu mengamati perubahan kinerjanya (Sheikholeslami et al., 2021). Sejalan dengan rancangan pengujian komponen pada kerangka \textit{MultiGraph-Vet}, evaluasi ablasi pada penelitian ini membandingkan konfigurasi penuh terhadap varian yang menonaktifkan komponen inti seperti \textit{Domain KG}, \textit{Case KG}, VLM, \textit{dense semantic retrieval}, atau \textit{context fusion} (Zhang et al., 2026).
+
+% ----------------------------------------------------------------------------
+% 2.10 PENELITIAN TERDAHULU
+% ----------------------------------------------------------------------------
+\subsection{Penelitian Terdahulu}
+
+Sistem pakar berbasis \textit{Forward Chaining} telah digunakan untuk mengidentifikasi penyakit ayam melalui aturan gejala pada aplikasi web dan Android (Suranta et al., 2024). Studi klasifikasi citra ayam menggunakan \textit{InceptionV3} melaporkan akurasi $94{,}05\%$ pada empat kelas dan $8.067$ citra feses (Ahsan et al., 2023). \textit{DOSA-YOLO} mendeteksi empat penyakit ayam menggunakan fitur fenotipik dan melaporkan mAP $97{,}2\%$ serta F1-score $95{,}0\%$ pada $8.052$ citra (Guo et al., 2025). Model multimodal \textit{MMCD} menggabungkan citra dan deskripsi teks serta melaporkan peningkatan akurasi $8{,}69\%$ dan F1-score $8{,}72\%$ dibandingkan model unimodal (Yang et al., 2025).
+
+\textit{ChickVLM} menggunakan arsitektur \textit{Qwen2.5-VL-7B} dan LoRA pada $9.000$ pasangan dialog multimodal, lalu melaporkan akurasi $85{,}3\%$ dan F1-score $0{,}827$ pada tujuh penyakit ayam (He et al., 2026). Kerangka \textit{Extract-Define-Canonicalize} memisahkan ekstraksi informasi, pendefinisian skema, dan kanonisasi pascaekstraksi dalam konstruksi KG berbasis LLM (Zhang \& Soh, 2024). Pemisahan ontologi umum dan informasi kasus individual juga digunakan dalam konstruksi KG berbasis \textit{Case-Based Reasoning} (Xu et al., 2023).
+
+GraphRAG menggabungkan retrieval dengan struktur semantik KG untuk mendukung konteks relasional dalam generasi jawaban (Osipjan et al., 2025). \textit{GraphRAG-Vet} melaporkan akurasi $100\%$ pada penyakit inti dan $88\%$ pada subset pengujian batas (Qu et al., 2026). \textit{MultiGraph-Vet} mengintegrasikan bukti visual, normalisasi gejala, konteks lingkungan, KG, dan gerbang keselamatan, serta melaporkan akurasi diagnostik $80{,}36\%$, CR@K $87{,}27\%$, SIR $96{,}83\%$, dan tingkat halusinasi $3{,}35\%$ pada domain sapi perah (Zhang et al., 2026).
+
+Berdasarkan tinjauan tersebut, penelitian ini mengadaptasi integrasi VLM, LLM, pemisahan \textit{Domain KG} dan \textit{Case KG}, \textit{Dual-Path Retrieval}, serta gerbang konsistensi multimodal untuk mendukung inspeksi awal ayam petelur. Sistem diposisikan sebagai pendukung penilaian dan tindak lanjut, bukan sebagai pengganti diagnosis dokter hewan.
